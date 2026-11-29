@@ -1,0 +1,12 @@
+✔ v8 resumes a legacy-shaped candidate draft and protects a draft older than a deletion (12474.6613ms)
+✔ new optional workspace records validate and old records remain writable (108.8837ms)
+✔ library and calendar create edit search plan and persist in both guest and account workspaces (17747.8129ms)
+✔ first exam continues after creating a subject (18738.5108ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52395.7724

@@ -1,0 +1,62 @@
+{
+  "figma": {
+    "fileKey": "llIVLXcLQuUpEWbZO9UwWI",
+    "pageId": "5:2",
+    "screens": {
+      "desktop-today-light": {
+        "id": "8:62",
+        "width": 1440,
+        "height": 1000
+      },
+      "phone-today-light": {
+        "id": "8:309",
+        "width": 390,
+        "height": 844
+      },
+      "desktop-focus-light": {
+        "id": "8:455",
+        "width": 1440,
+        "height": 1000
+      },
+      "phone-focus-light": {
+        "id": "8:501",
+        "width": 390,
+        "height": 844
+      },
+      "desktop-today-dark": {
+        "id": "8:565",
+        "width": 1440,
+        "height": 1000
+      },
+      "phone-today-dark": {
+        "id": "8:820",
+        "width": 390,
+        "height": 844
+      },
+      "desktop-focus-dark": {
+        "id": "8:974",
+        "width": 1440,
+        "height": 1000
+      },
+      "phone-focus-dark": {
+        "id": "8:1020",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "fonts": [
+      "Geist",
+      "Instrument Serif"
+    ]
+  },
+  "magicpath": {
+    "projectId": "474219863167107072",
+    "componentId": "474582894455693312",
+    "revisionId": "474591055631753216",
+    "generatedName": "vibrantly-grass-8684"
+  },
+  "prototype": "docs/prepdesk-3/prototype.html",
+  "architecture": "docs/superpowers/specs/2026-11-20-prepdesk-3-design.md",
+  "status": "awaiting architecture approval",
+  "productionChanged": false
+}

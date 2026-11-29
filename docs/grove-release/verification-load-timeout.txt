@@ -1,0 +1,95 @@
+✔ dashboard, timers, workspace pages, privacy and install assets at desktop and phone sizes in both themes (37013.7836ms)
+✔ draft recovery after reload and lost response, isolation, concurrent edits and deletion (18567.2225ms)
+✔ focus renders one clock and preserves the timer transition controls (35.0098ms)
+✔ insights use seven days of real logs with a daily totals table and study evidence (673.9824ms)
+✔ activity pagination and search retain editable access to older records (7.8536ms)
+✔ local preferences validate stored values and update density and idle timer default (39.2371ms)
+✔ changing the default never replaces a running session and failed storage is reported (6.2126ms)
+✔ running, paused and elapsed focus retain task and measured time through reload (7069.3164ms)
+✔ two partial logs keep the task; cancel keeps focus; explicit completion logs exactly once (3839.8867ms)
+✔ other tabs can log a removed task once without restoring its queue entry (9529.0716ms)
+✔ focus stays with its account and generation, including when a log acknowledgement is lost (10094.1685ms)
+✔ an unbound quick timer never claims a queued task (7369.944ms)
+✔ global search selects the exact note and interview in their detail panes (6253.2406ms)
+✔ keyboard selection in the desktop library restores meaningful reading focus (3998.8702ms)
+✔ small phones retain manual logging and fit the shell with an active timer (3404.7003ms)
+✔ editing quantity preserves a historical food nutrition snapshot (6079.2843ms)
+✔ retrying a recall after storage recovery records exactly one review (5776.8902ms)
+✔ interview preparation suggestions respect task limits and reject invalid seeded text (3735.4547ms)
+✔ upcoming agenda filters earlier times and orders same-day events by time (3159.0691ms)
+✔ Insights retains actual-day streak and topic session counts (4116.0222ms)
+✔ a review dialog cannot overwrite a newer review received while it was open (18462.2776ms)
+✔ dragging a backlog task to a week column persists its scheduled date (6420.7655ms)
+✔ search closes on the first Escape with a nonempty search field (3775.0536ms)
+✔ historical two-digit food aliases remain selected and preserve their snapshot (3464.9403ms)
+✔ search focus reaches the chosen record after cross-route navigation finishes (4410.6864ms)
+✔ extras editor keeps undurable input open and offers its downloadable draft (6119.2969ms)
+✔ a removed subject cannot be recreated by an already open edit form (3892.1285ms)
+✔ food search retains stable food IDs and recent selections after saving (3335.0498ms)
+✔ subject, syllabus and exam changes persist through reload and subject removal cascades (6279.55ms)
+✔ retrying an extras create after quota recovery persists one record (5515.3908ms)
+✔ Grove library filters topics, opens mobile reading and records recall against the selected note (3729.4692ms)
+✔ Grove interview filter selects a real round and persists its outcome and preparation task (7324.6271ms)
+✔ review feedback schedules the next attempt, persists and informs insights and search (22630.3267ms)
+✔ revision dates advance by local calendar days and difficulty resets the interval (6.3131ms)
+✔ server accepts review metadata and rejects invalid ratings and stages (82.0664ms)
+✔ insights derive minutes, review difficulty and syllabus counts from records (0.7988ms)
+✔ task planning metadata validates without changing legacy records (48.7902ms)
+✔ planner creates scheduled tasks, edits their day and persists metadata (2871.5729ms)
+✔ v8 resumes a candidate browser draft and protects a draft older than a deletion (9364.3515ms)
+✔ a pre-0001 backup restores the original schema and row after a migrated copy receives edits (219.3269ms)
+✔ v8 reads and updates candidate WAL snapshots while preserving deletion generations and replay (1473.337ms)
+✔ the local tool refuses overwrites, mismatched checksums, orphan sidecars and missing sources (88.7593ms)
+✔ import publishes both datasets in one revision and immediately hydrates the current account (6326.6933ms)
+✔ refused deletion applies the newer snapshot to the editor before later saves (8478.3497ms)
+✔ import includes disjoint legacy and guest tasks and offers both copies for a conflicting row (7231.4693ms)
+✔ simultaneous additions from two open guest editors survive in both tabs and after reload (9027.4191ms)
+✔ guest tabs can still save safely in browsers without Web Locks (7448.1787ms)
+✔ guest open editor preserves both versions after a conflicting edit (14254.8646ms)
+✔ guest open editor preserves both versions after a conflicting delete (10495.9036ms)
+✔ a storage quota failure keeps guest edits downloadable without reporting a save (3340.0797ms)
+✔ two guest completion forms for one task leave a single activity (18434.7469ms)
+✔ a timer change in another tab leaves an open settings edit and its keyboard focus intact (3356.3513ms)
+✔ offline reload of an older account draft preserves a newer local timer generation (2878.5609ms)
+✔ a pending workspace deletion prevents edits even when the user changes routes (3129.6319ms)
+✔ a deleted-generation draft can be downloaded while fresh edits start in the current generation (7043.67ms)
+✔ Today puts the first action before statistics and keeps every workspace accessible (12438.4911ms)
+✔ Today selects the next task, nearest exam and real study history from existing records (3461.4469ms)
+✔ failed initialization presents working recovery links without inactive log controls (4249.9573ms)
+✔ anonymous access, private cache headers, sign-in page and guest mode (122.5567ms)
+✔ owner comes from authenticated identity for reads, writes and deletes (16.4858ms)
+✔ rejects cross-origin and malformed bodies and nested records (32.6693ms)
+✔ CAS prevents lost writes; replay acknowledges a lost response; deletion rejects stale and pre-creation tabs (14.4892ms)
+✔ existing database records remain readable and writable after migration (8.5144ms)
+✔ new optional workspace records validate and old records remain writable (35.4895ms)
+✖ library and calendar create edit search plan and persist in both guest and account workspaces (24770.9044ms)
+✔ first exam continues after creating a subject (4701.4492ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 65
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226343.4112
+
+✖ failing tests:
+
+test at tests\workspaces.mjs:22:1
+✖ library and calendar create edit search plan and persist in both guest and account workspaces (24770.9044ms)
+  locator.click: Timeout 5000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('button', { name: 'Save', exact: true })[22m
+  [2m    - locator resolved to <button>Save</button>[22m
+  [2m  - attempting click action[22m
+  [2m    - waiting for element to be visible, enabled and stable[22m
+  [2m    - element is visible, enabled and stable[22m
+  [2m    - scrolling into view if needed[22m
+  [2m    - done scrolling[22m
+  [2m    - performing click action[22m
+  
+      at save (E:\PrepDesk\tests\workspaces.mjs:29:66)
+      at TestContext.<anonymous> (E:\PrepDesk\tests\workspaces.mjs:48:139) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: 'Save', exact: true })", '    - locator resolved to <button>Save</button>', '  - attempting click action', '    - waiting for element to be visible, enabled and stable', '    - element is visible, enabled and stable', '    - scrolling into view if needed', '    - done scrolling', '    - performing click action' ]
+  }

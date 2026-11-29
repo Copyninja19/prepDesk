@@ -1,0 +1,495 @@
+{
+  "layout": [
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "light",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "requestedTheme": "dark",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "light",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "requestedTheme": "dark",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "light",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "requestedTheme": "dark",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "light",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "light",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "dashboard",
+      "heading": "Dashboard",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "queue",
+      "heading": "Next tasks",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "exams",
+      "heading": "Exams",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "activity",
+      "heading": "Activity log",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "profile",
+      "heading": "Profile",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "settings",
+      "heading": "Settings",
+      "theme": "dark",
+      "overflow": 0
+    },
+    {
+      "width": 1440,
+      "requestedTheme": "dark",
+      "route": "diet",
+      "heading": "Diet",
+      "theme": "dark",
+      "overflow": 0
+    }
+  ],
+  "flows": {
+    "partialMinutes": "1",
+    "partialTaskPresent": 0,
+    "partialActivityPresent": 1,
+    "timerAfterReload": "Choose a duration",
+    "firstExamOpens": "Add subject",
+    "examFormContinued": 0,
+    "foodOptions": 49,
+    "navigationFocus": "<a href=\"#queue\" class=\"active\" aria-current=\"page\"><span aria-hidden=\"true\">☷</span><span>Tasks</span></a>",
+    "importServerBefore": [
+      "Trace a recursive DFS"
+    ],
+    "importVisible": 0,
+    "importServerAfter": [
+      "Prepare an interview explanation"
+    ],
+    "guestTabs": {
+      "first": 0,
+      "second": 1
+    },
+    "deleteCollisionVisible": 0,
+    "deleteCollisionServerAfter": [
+      "Prepare an interview explanation",
+      "Edit after cancelled deletion"
+    ]
+  },
+  "screens": [
+    "01-welcome",
+    "02-empty-dashboard",
+    "03-task-queue",
+    "04-focus",
+    "05-activity",
+    "06-timetable",
+    "07-syllabus",
+    "08-food-log",
+    "09-settings",
+    "10-guest-profile",
+    "phone-light-queue",
+    "phone-dark-dashboard",
+    "phone-dark-queue",
+    "phone-dark-diet",
+    "phone-more"
+  ]
+}

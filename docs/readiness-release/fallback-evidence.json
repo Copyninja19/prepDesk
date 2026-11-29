@@ -1,0 +1,38 @@
+[
+  {
+    "path": "web/app.js",
+    "sha256": "32f34f4d760f0eceaf771f4ec5bd4a6c3853c41e314baba1605290cb062c64a7",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  },
+  {
+    "path": "web/experience.js",
+    "sha256": "525c099f74e1743c7058639471ac3d84b8138dbab78b887a25b978a600fa4bb4",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  },
+  {
+    "path": "web/growth-focus.css",
+    "sha256": "76df3e82808b034d1d55760e6cee3dae8f415cbeadec0d93b99e74ef5d903364",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  },
+  {
+    "path": "web/planning.js",
+    "sha256": "a9d81b683620ed396dfd50a43187ea32374e5d7c400482f3de8156878d0fc138",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  },
+  {
+    "path": "web/today.js",
+    "sha256": "946ebe82c8f322795c2c8e628e1087d7bd1ea0d2428113a722fec19ae3d64d2e",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  },
+  {
+    "path": "worker/validate.mjs",
+    "sha256": "4e99398f4e3403a92406d1f4e3754f990ed3112037a75e24b445d157dadf3475",
+    "testedFallbackMatches": true,
+    "preparedFallbackMatches": true
+  }
+]

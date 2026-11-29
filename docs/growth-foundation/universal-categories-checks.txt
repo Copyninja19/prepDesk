@@ -1,0 +1,19 @@
+✔ dashboard, timers, workspace pages, privacy and install assets at desktop and phone sizes in both themes (49188.5996ms)
+✔ draft recovery after reload and lost response, isolation, concurrent edits and deletion (9562.0881ms)
+✔ running, paused and elapsed focus retain task and measured time through reload (18927.3421ms)
+✔ two partial logs keep the task; cancel keeps focus; explicit completion logs exactly once (6614.2793ms)
+✔ other tabs can log a removed task once without restoring its queue entry (10304.6549ms)
+✔ focus stays with its account and generation, including when a log acknowledgement is lost (8034.1702ms)
+✔ viewing goals is read only; independent goal CRUD survives reload (15101.7873ms)
+✔ workspace add rename reorder and hide preserve legacy destinations on mobile (12065.3638ms)
+✔ linked goals distinguish completed and unavailable tasks without inferring from deletion (9510.6531ms)
+✔ quota failure retains the goal dialog and retry saves exactly once (6696.7916ms)
+✔ explicit planner completion records linked goal progress (5201.0611ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60376.8316

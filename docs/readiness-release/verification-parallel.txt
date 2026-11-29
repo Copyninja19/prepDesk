@@ -1,0 +1,153 @@
+✔ dashboard, timers, workspace pages, privacy and install assets at desktop and phone sizes in both themes (50685.9739ms)
+✔ draft recovery after reload and lost response, isolation, concurrent edits and deletion (24969.908ms)
+✔ tests\database.mjs (166.5984ms)
+✔ focus renders one clock and preserves the timer transition controls (11.1678ms)
+✔ insights use seven days of real logs with a daily totals table and study evidence (67.3656ms)
+✔ activity pagination and search retain editable access to older records (9.9712ms)
+✔ local preferences validate stored values and update density and idle timer default (8.3695ms)
+✔ changing the default never replaces a running session and failed storage is reported (5.35ms)
+✔ Today and Planner describe a running stopwatch as elapsed focus, including an independent goal (14.9142ms)
+✔ running, paused and elapsed focus retain task and measured time through reload (15867.963ms)
+✔ two partial logs keep the task; cancel keeps focus; explicit completion logs exactly once (7837.592ms)
+✔ other tabs can log a removed task once without restoring its queue entry (7178.8113ms)
+✖ focus stays with its account and generation, including when a log acknowledgement is lost (9083.146ms)
+✔ frozen pre-stopwatch release silently misreads a running stopwatch as a paused countdown (204.4831ms)
+✔ current Focus reader restores stopwatch anchors, snapshots and legacy countdowns (89.7836ms)
+✔ an unbound quick timer never claims a queued task (7500.61ms)
+✔ global search selects the exact note and interview in their detail panes (10344.8842ms)
+✔ keyboard selection in the desktop library restores meaningful reading focus (5612.9949ms)
+✔ small phones retain manual logging and fit the shell with an active timer (18832.5064ms)
+✔ editing quantity preserves a historical food nutrition snapshot (15199.4369ms)
+✔ retrying a recall after storage recovery records exactly one review (13845.2061ms)
+✔ interview preparation suggestions respect task limits and reject invalid seeded text (6178.4114ms)
+✔ upcoming agenda filters earlier times and orders same-day events by time (6857.7836ms)
+✔ Insights retains actual-day streak and topic session counts (6695.7634ms)
+✔ a review dialog cannot overwrite a newer review received while it was open (5440.2055ms)
+✔ dragging a backlog task to a week column persists its scheduled date (4295.6754ms)
+✔ search closes on the first Escape with a nonempty search field (8672.6761ms)
+✔ historical two-digit food aliases remain selected and preserve their snapshot (4402.8968ms)
+✔ search focus reaches the chosen record after cross-route navigation finishes (4240.171ms)
+✔ extras editor keeps undurable input open and offers its downloadable draft (12702.5636ms)
+✔ a removed subject cannot be recreated by an already open edit form (15467.2442ms)
+✔ food search retains stable food IDs and recent selections after saving (18917.2936ms)
+✔ subject, syllabus and exam changes persist through reload and subject removal cascades (13743.8792ms)
+✔ retrying an extras create after quota recovery persists one record (6117.5093ms)
+✔ Grove library filters topics, opens mobile reading and records recall against the selected note (8205.1679ms)
+✔ Grove interview filter selects a real round and persists its outcome and preparation task (7625.7908ms)
+✔ deterministic additive defaults preserve legacy records exactly and repeat idempotently (11.8069ms)
+✔ strict types, two-level category trees, relationships and bounded progress (12.3083ms)
+✔ removed task references remain unavailable and explicit completion snapshots stay valid (1.1669ms)
+✔ rollback drill preserves foundation and legacy records and refuses an incompatible old writer (2054.4402ms)
+✔ startup derives foundation without creating stored records; capabilities accompany mutations only (20.1421ms)
+✔ two guest tabs first-save distinct goals without a registered growth model (21.7396ms)
+✔ conflicting goal edit preserves base, draft and saved copies (14.1934ms)
+✔ conflicting goal delete preserves base, draft and saved copies (11.9823ms)
+✔ guest merge rejects category deletion racing with a referencing goal (9.1932ms)
+✔ guest storage failure retains the full goal draft and does not claim a save (12.4897ms)
+✔ atomic legacy and foundation writes retain epoch/deletion guards and reset settings dirtiness (9.239ms)
+✔ older guest writer changing only legacy keys cannot drop foundation under the unchanged epoch (18.7022ms)
+✔ offline account draft survives reload, remains account scoped and retries identical mutation after lost acknowledgement (36.4829ms)
+✔ newer deletion generation keeps old foundation draft downloadable and opens a clean workspace (40.3783ms)
+✔ account deletion sends capability and clears this account foundation drafts only (17.3899ms)
+✔ viewing goals is read only; independent goal CRUD survives reload (8326.6867ms)
+✔ workspace add rename reorder and hide preserve legacy destinations on mobile (6035.9142ms)
+✔ linked goals distinguish completed and unavailable tasks without inferring from deletion (3896.4993ms)
+✔ quota failure retains the goal dialog and retry saves exactly once (4661.9332ms)
+✔ explicit planner completion records linked goal progress (3663.945ms)
+✔ fresh guest and account task creation uses General and atomically saves its foundation (6805.5446ms)
+✔ migration preserves legacy, allows dynamic categories, gates stale clients and prevents downgrade (127.3356ms)
+✔ CAS migration races, response loss, explicit deletion and resurrection guards (18.8296ms)
+✔ atomic schema predicate blocks an older write racing migration after its gate read (17.9284ms)
+✔ review feedback schedules the next attempt, persists and informs insights and search (17409.3292ms)
+✔ revision dates advance by local calendar days and difficulty resets the interval (3.8768ms)
+✔ server accepts review metadata and rejects invalid ratings and stages (94.7615ms)
+✔ insights derive minutes, review difficulty and syllabus counts from records (1.8978ms)
+✔ fresh setup is optional and skip does not write or seed workspace data (4012.2926ms)
+✔ multiple setup areas save canonical preferences and survive reload without sample records (4121.1706ms)
+✔ existing users get an invitation and setup preserves records and existing areas (3720.0848ms)
+✔ shared browser keeps onboarding dismissal scoped to each account and guest (4148.655ms)
+✔ Back and Escape dismiss mobile dialogs before leaving the page, and navigation remains available (4147.2717ms)
+✔ workspace navigation shows each destination once and supports enlarged text on a small phone (3477.0658ms)
+✔ muted text meets normal-text contrast against the light and dark desk surfaces (2862.2284ms)
+✔ injection-shaped category names remain plain text in actual task and activity dialogs (3699.7059ms)
+✔ task planning metadata validates without changing legacy records (46.1389ms)
+✔ planner creates scheduled tasks, edits their day and persists metadata (4346.7449ms)
+✔ idle setup switches modes, validates custom duration and starts the selected countdown (3337.5681ms)
+✔ stopwatch measures anchors across navigation, reload, sleep and pause without counting paused time (4222.25ms)
+✔ expired countdown is bounded, never auto logs and legacy sessions still restore (1425.4834ms)
+✔ linked goal snapshot survives deletion and duplicate tabs log a session once (4526.1015ms)
+✔ immersive focus traps keyboard, restores focus on exit and allows returning without losing time (1854.9097ms)
+✔ stopwatch bounds unattended time, preserves a canceled discard and never auto logs (1787.4015ms)
+✔ Today quick timer starts a countdown after stopwatch setup was selected elsewhere (1266.5702ms)
+✔ phone setup keeps Start focus visible while optional task and goal bindings remain usable (1445.6976ms)
+✔ tests\preview.mjs (257.2266ms)
+✔ self-hosted compressed fonts are usable WOFF2 assets and reduce download bytes (64.478ms)
+✔ HTTP adapter strips a forged trusted-identity header before authenticating (223.8475ms)
+✔ streamed size and malformed UTF-8 are rejected without storing partial entries (44.275ms)
+✔ write CSRF checks require both exact Origin and JSON, including DELETE (15.6341ms)
+✔ database failures return a private generic error without exception details (1.8243ms)
+✔ DELETE removes only the authenticated workspace and retains its rejection marker (17.6113ms)
+✔ category text survives the API as text and historical Focus goal snapshots do not require a live goal (21.281ms)
+✔ task and activity category options encode user category text at the HTML boundary (12.7064ms)
+✔ v8 resumes a candidate browser draft and protects a draft older than a deletion (8482.4847ms)
+✔ tests\rollback-fixture.mjs (205.0774ms)
+✔ a pre-0001 backup restores the original schema and row after a migrated copy receives edits (302.1648ms)
+✔ v8 reads and updates candidate WAL snapshots while preserving deletion generations and replay (985.581ms)
+✔ the local tool refuses overwrites, mismatched checksums, orphan sidecars and missing sources (59.0487ms)
+✔ import publishes both datasets in one revision and immediately hydrates the current account (9677.1553ms)
+✔ refused deletion applies the newer snapshot to the editor before later saves (8638.7591ms)
+✔ import includes disjoint legacy and guest tasks and offers both copies for a conflicting row (6606.7583ms)
+✔ simultaneous additions from two open guest editors survive in both tabs and after reload (6971.3674ms)
+✔ guest tabs can still save safely in browsers without Web Locks (7616.7136ms)
+✖ guest open editor preserves both versions after a conflicting edit (13411.8585ms)
+✔ guest open editor preserves both versions after a conflicting delete (9732.6436ms)
+✔ a storage quota failure keeps guest edits downloadable without reporting a save (6117.2427ms)
+✔ two guest completion forms for one task leave a single activity (4831.9656ms)
+✔ a timer change in another tab leaves an open settings edit and its keyboard focus intact (4094.4816ms)
+✔ offline reload of an older account draft preserves a newer local timer generation (3769.1841ms)
+✔ a pending workspace deletion prevents edits even when the user changes routes (4067.5986ms)
+✔ a deleted-generation draft can be downloaded while fresh edits start in the current generation (9156.8675ms)
+✔ Today puts the first action before statistics and keeps every workspace accessible (14506.8607ms)
+✔ Today selects the next task, nearest exam and real study history from existing records (5356.3516ms)
+✔ failed initialization presents working recovery links without inactive log controls (4013.1597ms)
+✔ anonymous access, private cache headers, sign-in page and guest mode (214.1111ms)
+✔ owner comes from authenticated identity for reads, writes and deletes (42.014ms)
+✔ rejects cross-origin and malformed bodies and nested records (53.0624ms)
+✔ CAS prevents lost writes; replay acknowledges a lost response; deletion rejects stale and pre-creation tabs (23.2809ms)
+✔ existing database records remain readable and writable after migration (6.4834ms)
+✔ new optional workspace records validate and old records remain writable (188.5401ms)
+✔ library and calendar create edit search plan and persist in both guest and account workspaces (20041.0924ms)
+✔ first exam continues after creating a subject (5644.5108ms)
+ℹ tests 120
+ℹ suites 0
+ℹ pass 118
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338357.5515
+
+✖ failing tests:
+
+test at tests\focus-regressions.mjs:136:1
+✖ focus stays with its account and generation, including when a log acknowledgement is lost (9083.146ms)
+  locator.waitFor: Timeout 5000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#view h1') to be visible[22m
+  
+      at ready (E:\PrepDesk\tests\focus-regressions.mjs:18:38)
+      at TestContext.<anonymous> (E:\PrepDesk\tests\focus-regressions.mjs:147:8) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#view h1') to be visible" ]
+  }
+
+test at tests\sync-regressions.mjs:129:39
+✖ guest open editor preserves both versions after a conflicting edit (13411.8585ms)
+  page.reload: Timeout 5000ms exceeded.
+  Call log:
+  [2m  - waiting for navigation until "load"[22m
+  
+      at TestContext.<anonymous> (E:\PrepDesk\tests\sync-regressions.mjs:142:13) {
+    name: 'TimeoutError',
+    log: [ '  - waiting for navigation until "load"' ]
+  }

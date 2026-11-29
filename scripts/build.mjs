@@ -11,5 +11,6 @@ for (const file of await readdir('web')) {
 }
 await mkdir('dist/server',{recursive:true});
 const validation = await readFile('worker/validate.mjs','utf8');
-const worker = (await readFile('worker/index.mjs','utf8')).replace("import './validate.mjs';", validation);
+const growthModel = await readFile('web/growth-model.js','utf8');
+const worker = (await readFile('worker/index.mjs','utf8')).replace("import './growth-model.js';",growthModel).replace("import './validate.mjs';", validation);
 await writeFile('dist/server/index.js',worker.replace("import assets from './assets.js';",'const assets = '+JSON.stringify(assets)+';'));

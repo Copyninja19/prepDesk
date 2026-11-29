@@ -1,0 +1,177 @@
+/* Focus, study evidence and preferences. All colours follow Grove's theme tokens. */
+.grove-experience{font-family:var(--font-ui);font-size:14px;line-height:1.55;color:var(--ink);min-width:0}
+.grove-experience h1,.grove-experience h2,.grove-experience h3,.grove-experience p{margin-top:0}
+.grove-experience h2{font-size:17px;font-weight:560;letter-spacing:-.035em;line-height:1.3}
+.grove-experience h3{font-size:14px;font-weight:560;letter-spacing:-.02em}
+.grove-experience button,.grove-experience input,.grove-experience select{font:inherit}
+.grove-experience button{cursor:pointer}
+.grove-experience button:disabled{cursor:default;opacity:.45}
+.grove-experience button:focus-visible,.grove-experience a:focus-visible,.grove-experience summary:focus-visible{outline:2px solid var(--forest);outline-offset:4px}
+.grove-experience a{color:var(--forest);text-decoration:none}
+.grove-experience a:hover{text-decoration:underline;text-underline-offset:4px}
+.grove-heading-link{align-self:center;font-size:13px;white-space:nowrap}
+.grove-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* The focus room has one clock and one quiet centre of attention. */
+.grove-focus-page{min-height:calc(100dvh - 155px);display:flex;flex-direction:column}
+.grove-focus-header{display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.grove-focus-header a{font-size:13px}
+.grove-focus-header h1{font-size:14px;font-weight:500;margin:0;letter-spacing:0}
+.grove-focus-header>span{margin-left:auto;color:var(--muted);font-size:12px}
+.grove-focus-room{width:min(100%,700px);margin:auto;padding:60px 24px 66px;text-align:center}
+.grove-focus-status{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--forest);font-size:12px;letter-spacing:.04em;margin-bottom:20px}
+.grove-focus-status i{height:6px;width:6px;flex:none;border-radius:50%;background:currentColor}
+.grove-focus-room h2{font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.05em;max-width:23ch;margin:0 auto 12px;overflow-wrap:anywhere}
+.grove-focus-topic{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.grove-focus-clock{font-family:var(--font-ui);font-size:clamp(74px,10vw,140px);font-weight:400;line-height:1.15;letter-spacing:-.075em;font-variant-numeric:tabular-nums;margin:28px 0 20px;color:var(--forest)}
+.grove-focus-duration{color:var(--muted);font-size:12px;margin-bottom:28px}
+.grove-focus-duration-picker{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;min-height:42px}
+.grove-duration-presets{display:flex;gap:4px;background:var(--surface);padding:4px;border:1px solid var(--line);border-radius:5px}
+.grove-duration-presets button{background:transparent;border:0;border-radius:3px;color:var(--muted);font-size:12px;padding:6px 13px;min-height:32px}
+.grove-duration-presets button[aria-pressed=true]{background:var(--panel);color:var(--forest);box-shadow:0 1px 3px #0000000a}
+.grove-custom-duration{font-size:12px;color:var(--muted);position:relative}
+.grove-custom-duration summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:7px}
+.grove-custom-duration summary:after{content:'⌄';font-size:14px}
+.grove-custom-duration>div{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);background:var(--panel);border-radius:5px;margin-top:8px}
+.grove-custom-duration input{width:76px;min-height:38px;padding:6px 8px}
+.grove-custom-duration .plain{font-size:12px}
+.grove-focus-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.grove-focus-primary,.grove-focus-secondary,.grove-focus-reset,.grove-settings-primary{padding:12px 24px;min-height:44px;border:1px solid var(--forest);border-radius:5px;font-size:13px;font-weight:500;background:var(--forest);color:var(--on-forest)}
+.grove-focus-secondary{background:transparent;color:var(--forest);border-color:var(--line)}
+.grove-focus-reset{background:transparent;color:var(--muted);border-color:transparent;padding-inline:14px}
+.grove-focus-primary:hover,.grove-settings-primary:hover{filter:brightness(1.08)}
+.grove-focus-secondary:hover,.grove-focus-reset:hover{background:var(--surface)}
+.grove-focus-caption{font-size:12px;color:var(--muted);margin:22px 0 0}
+.grove-focus-footer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:18px;border-top:1px solid var(--line);font-size:12px}
+.grove-focus-footer>span{color:var(--muted)}
+
+/* Evidence is counts, minutes and completed units; the chart has a table equivalent. */
+.grove-evidence-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--panel);margin:28px 0}
+.grove-evidence-summary>div{padding:24px 28px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.grove-evidence-summary>div+div{border-left:1px solid var(--line)}
+.grove-evidence-summary>div>span{font-size:12px;color:var(--muted)}
+.grove-evidence-summary strong{font-weight:450;font-size:36px;line-height:1.1;letter-spacing:-.06em;color:var(--forest);font-variant-numeric:tabular-nums}
+.grove-evidence-summary strong em{font-weight:400;font-size:18px;font-style:normal;letter-spacing:-.02em;color:var(--muted)}
+.grove-evidence-summary small{font-size:11px;color:var(--muted)}
+.grove-insights-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.grove-evidence-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;min-width:0}
+.grove-evidence-card h2{margin:0 0 7px}
+.grove-evidence-card>p,.grove-evidence-heading p{color:var(--muted);font-size:12px;margin:0}
+.grove-evidence-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.grove-evidence-heading a{font-size:11px;white-space:nowrap}
+.grove-evidence-label{font-size:10px;color:var(--muted);text-align:right}
+.grove-study-figure{margin:30px 0 18px}
+.grove-study-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;height:190px}
+.grove-study-day{display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;font-size:10px;color:var(--muted)}
+.grove-study-track{height:140px;width:100%;max-width:36px;background:var(--surface);border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+.grove-study-track>span{display:block;width:100%;background:var(--forest);border-radius:3px}
+.grove-study-value{font-variant-numeric:tabular-nums;font-size:11px}
+.grove-chart-data{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:11px}
+.grove-chart-data summary{cursor:pointer;width:fit-content;min-height:30px}
+.grove-table-scroll{overflow-x:auto;margin-top:8px}
+.grove-chart-data table{border-collapse:collapse;width:100%;font-size:11px;text-align:left;color:var(--ink)}
+.grove-chart-data caption{text-align:left;padding-bottom:8px;font-weight:500}
+.grove-chart-data th,.grove-chart-data td{padding:9px 8px;border-bottom:1px solid var(--line);font-weight:400}
+.grove-chart-data thead th{color:var(--muted);font-weight:500}
+.grove-area-list{display:grid;gap:23px;margin-top:28px}
+.grove-area-row>div:first-child,.grove-syllabus-row>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.grove-area-row span,.grove-syllabus-row span{font-size:12px;overflow-wrap:anywhere}
+.grove-area-row small,.grove-syllabus-row small{font-size:10px;color:var(--muted);flex:none}
+.grove-evidence-track{height:5px;overflow:hidden;background:var(--surface);border-radius:8px}
+.grove-evidence-track>span{display:block;height:100%;background:var(--forest);border-radius:8px}
+.grove-area-row:nth-child(2) .grove-evidence-track>span{background:var(--terra)}
+.grove-area-row:nth-child(3) .grove-evidence-track>span{background:var(--muted)}
+.grove-area-row:nth-child(4) .grove-evidence-track>span{background:var(--forest);opacity:.65}
+.grove-revisit-list{list-style:none;padding:0;margin:20px 0 0}
+.grove-revisit-list li{border-top:1px solid var(--line);padding:13px 0;display:flex;flex-direction:column;gap:3px}
+.grove-revisit-list li:last-child{padding-bottom:0}
+.grove-revisit-list li>span{font-size:13px;overflow-wrap:anywhere}
+.grove-revisit-list small{font-size:11px;color:var(--muted)}
+.grove-syllabus-list{margin-top:24px;display:grid;gap:21px}
+.grove-syllabus-row progress{display:block;appearance:none;width:100%;height:5px;border:0;border-radius:8px;background:var(--surface);color:var(--forest);overflow:hidden}
+.grove-syllabus-row progress::-webkit-progress-bar{background:var(--surface);border-radius:8px}
+.grove-syllabus-row progress::-webkit-progress-value{background:var(--forest);border-radius:8px}
+.grove-syllabus-row progress::-moz-progress-bar{background:var(--forest);border-radius:8px}
+.grove-evidence-empty{color:var(--muted);font-size:12px;margin:22px 0 0;line-height:1.7}
+.grove-evidence-empty h3{color:var(--ink);margin-bottom:5px}
+.grove-evidence-empty p{margin-bottom:0}
+.grove-activity-panel{margin-top:40px;padding-top:27px;border-top:1px solid var(--line)}
+.grove-activity-panel h2{margin-bottom:6px}
+.grove-activity-search{display:block;max-width:420px;margin:22px 0 16px;font-size:11px;color:var(--muted)}
+.grove-activity-search input{display:block;width:100%;margin-top:6px;min-height:42px}
+.grove-activity-count{font-size:11px;color:var(--muted);margin-bottom:12px}
+.grove-activity-rows .row{padding-block:16px;border-bottom:1px solid var(--line);gap:10px}
+.grove-activity-rows .row b{font-size:13px;font-weight:500}
+.grove-activity-rows .row small{font-size:11px;color:var(--muted)}
+.grove-activity-rows .row p{font-size:12px;color:var(--muted);margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.grove-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;font-size:11px;color:var(--muted)}
+.grove-pagination button{font-size:12px;min-height:40px}
+
+/* Preferences use a quiet two-column description and form layout. */
+.grove-settings-page{max-width:960px}
+.grove-settings-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:70px;border-top:1px solid var(--line);padding:34px 0 38px}
+.grove-settings-section:first-of-type{margin-top:30px}
+.grove-settings-index{font-size:10px;color:var(--muted);display:block;margin-bottom:15px}
+.grove-settings-intro h2{font-size:18px;margin-bottom:9px}
+.grove-settings-intro p{font-size:12px;color:var(--muted);max-width:29ch;line-height:1.7}
+.grove-settings-fields{display:flex;flex-direction:column;gap:22px;min-width:0}
+.grove-settings-fields label{display:block;font-size:12px;font-weight:500;color:var(--ink);min-width:0}
+.grove-field-optional{font-weight:400;color:var(--muted)}
+.grove-settings-fields input,.grove-settings-fields select{display:block;width:100%;margin:8px 0 0;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:4px;color:var(--ink);font-size:13px}
+.grove-settings-fields input[type=number]{max-width:150px}
+.grove-settings-fields small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:8px;line-height:1.6}
+.grove-settings-save{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:2px}
+.grove-settings-save [role=status]{font-size:11px;color:var(--muted);max-width:35ch}
+.grove-settings-primary{padding:10px 20px;font-size:12px}
+.grove-local-notice{font-size:11px;color:var(--muted);margin-bottom:0}
+body[data-density=compact] .grove-evidence-card{padding:20px}
+body[data-density=compact] .grove-evidence-summary>div{padding-block:19px}
+body[data-density=compact] .grove-activity-rows .row{padding-block:11px}
+body[data-density=compact] .grove-settings-section{padding-block:26px}
+
+@media(min-width:1400px){.grove-focus-room{padding-block:80px}.grove-focus-clock{font-size:150px}}
+@media(max-width:1000px){.grove-insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grove-evidence-card{padding:20px}.grove-evidence-heading{gap:10px}.grove-evidence-heading a{font-size:10px}.grove-evidence-label{display:none}.grove-settings-section{gap:35px}.grove-focus-clock{font-size:112px}}
+@media(max-width:700px){
+ .grove-heading-link{font-size:11px;white-space:normal;text-align:right;max-width:14ch}
+ .grove-evidence-summary{margin:24px 0 20px}
+ .grove-evidence-summary>div{padding:18px 14px;gap:7px}
+ .grove-evidence-summary strong{font-size:30px}
+ .grove-evidence-summary strong em{font-size:15px}
+ .grove-evidence-summary>div>span,.grove-evidence-summary small{font-size:10px}
+ .grove-insights-grid{grid-template-columns:1fr;gap:16px}
+ .grove-evidence-card{padding:22px}
+ .grove-study-chart{gap:16px}
+ .grove-settings-section{grid-template-columns:1fr;gap:22px;padding:27px 0 30px}
+ .grove-settings-intro p{max-width:none;margin-bottom:0}
+ .grove-settings-index{margin-bottom:10px}
+ .grove-settings-fields{gap:20px}
+ .grove-settings-fields input,.grove-settings-fields select{min-height:45px}
+ .grove-settings-intro h2{font-size:17px}
+ .grove-activity-panel{margin-top:30px}
+ .grove-activity-rows .row{flex-wrap:wrap}
+ .grove-activity-rows .row .grow{flex-basis:100%}
+ .grove-activity-rows .row>.plain{min-height:36px;font-size:11px}
+ .grove-focus-page{min-height:calc(100dvh - 185px)}
+ .grove-focus-header{gap:16px;padding-bottom:17px}
+ .grove-focus-header>span{display:none}
+ .grove-focus-header h1{margin-left:auto;font-size:12px}
+ .grove-focus-header a{font-size:12px}
+ .grove-focus-room{padding:49px 0 52px}
+ .grove-focus-room h2{font-size:27px}
+ .grove-focus-status{font-size:11px;margin-bottom:19px}
+ .grove-focus-topic{font-size:12px;max-width:32ch;margin-inline:auto}
+ .grove-focus-clock{font-size:100px;margin-block:26px 20px}
+ .grove-focus-controls{gap:8px}
+ .grove-focus-primary,.grove-focus-secondary{padding:12px 19px;font-size:12px}
+ .grove-focus-reset{font-size:12px;padding-inline:10px}
+ .grove-focus-footer{justify-content:center;text-align:center;font-size:11px}
+ .grove-focus-footer>span{display:none}
+ .grove-custom-duration>div{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:359px){.grove-focus-clock{font-size:84px}.grove-evidence-summary>div{padding-inline:10px}.grove-evidence-summary strong{font-size:27px}.grove-focus-room h2{font-size:24px}.grove-study-chart{gap:10px}.grove-evidence-card{padding:18px}.grove-evidence-heading a{white-space:normal;text-align:right}.grove-pagination{gap:5px}.grove-pagination button{padding-inline:7px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.grove-experience *{scroll-behavior:auto}}
+
+/* Evidence shares one workspace rather than repeating boxed summaries. */
+.grove-evidence-summary{border-inline:0;border-radius:0;background:transparent}
+.grove-evidence-card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:23px 0}
+.grove-insights-grid{column-gap:34px}

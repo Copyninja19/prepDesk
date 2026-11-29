@@ -34,6 +34,11 @@ export async function startPreview(port=0){
 }
 
 if(process.argv[2]==='--serve'){
- const {url}=await startPreview(8080);
- console.log('Local preview:',url);
+ let preview;
+ try{preview=await startPreview(8080)}
+ catch(error){
+  if(error.code!=='EADDRINUSE')throw error;
+  preview=await startPreview();
+ }
+ console.log('Open Prep Desk locally:',preview.url+'/?guest=1');
 }

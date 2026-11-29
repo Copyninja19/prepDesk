@@ -1,0 +1,150 @@
+{
+  "measuredAt": "2026-11-28T11:18:10.791Z",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1235U"
+  },
+  "scope": "Loopback Node HTTP adapter with in-memory SQLite; no throttling, compression, hosted edge, browser rendering or device measurements.",
+  "build": {
+    "singleRunMs": 708.668,
+    "workerBytes": 1548917,
+    "workerSHA256": "4ac0783bc0b83acaa9a906c882eb37fee3b80238d3741e5ede14ac012392753a"
+  },
+  "guestDocument": {
+    "bytes": 4117,
+    "cacheControl": "private, no-store"
+  },
+  "startupResources": {
+    "count": 21,
+    "totalBytes": 474358,
+    "fontBytes": 239068,
+    "assets": [
+      {
+        "path": "/manifest.webmanifest",
+        "bytes": 291,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/icon-192.png",
+        "bytes": 24392,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove.css",
+        "bytes": 23114,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth.css",
+        "bytes": 6955,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth-focus.css",
+        "bytes": 1752,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-workspaces.css",
+        "bytes": 7465,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-preparation.css",
+        "bytes": 10908,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-experience.css",
+        "bytes": 15094,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/preferences.js",
+        "bytes": 1743,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth-model.js",
+        "bytes": 4556,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/planning.js",
+        "bytes": 13295,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/sync.js",
+        "bytes": 23276,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/wellness.js",
+        "bytes": 22141,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/workspaces.js",
+        "bytes": 16844,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/intelligence.js",
+        "bytes": 6606,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/experience.js",
+        "bytes": 16924,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth.js",
+        "bytes": 14210,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/app.js",
+        "bytes": 18065,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/shell.js",
+        "bytes": 7659,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/Geist.ttf",
+        "bytes": 169056,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/InstrumentSerif-Regular.ttf",
+        "bytes": 70012,
+        "cacheControl": "private, no-store"
+      }
+    ]
+  },
+  "workspaceGET": {
+    "empty": {
+      "samples": 30,
+      "p50Ms": 8.496,
+      "p95Ms": 16.786,
+      "responseBytes": 133
+    },
+    "thousandLogs": {
+      "samples": 30,
+      "p50Ms": 7.878,
+      "p95Ms": 11.61,
+      "responseBytes": 142003
+    }
+  },
+  "caveats": [
+    "Startup resource bytes count unique declared/dynamically loaded resources and CSS font references, not a browser waterfall.",
+    "Local p50/p95 include response body receipt and exclude a warm-up request. They do not predict mobile/hosted latency.",
+    "The history fixture exists only in the disposable local SQLite preview. No production or browser data is used."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "workspace preferences preserve shared records and survive reload",
+    "stopwatch pauses, reloads, returns and logs measured partial time once",
+    "Pomodoro break remains separate from logged work and never auto-starts future work",
+    "failed log persistence preserves the session and allows exactly one retry",
+    "actual task duration, keyboard search and reduced motion work",
+    "desktop and phone navigation/Focus fit both themes",
+    "Grove ZIP and 59 application/config/test source hashes unchanged"
+  ],
+  "appChanged": false,
+  "productionChanged": false
+}

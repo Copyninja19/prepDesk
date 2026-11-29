@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Desk — Three directions</title>
+<style>
+@font-face{font-family:Inter;src:url(../../web/InterVariable.woff2)}
+@font-face{font-family:Instrument;src:url(../../web/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Geist;src:url(../../web/Geist.ttf);font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4f0;color:#191918;font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1550px;margin:auto;padding:clamp(20px,4vw,70px)}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid;padding-bottom:10px}
+header strong,.category,dt,small{font:600 11px/1.5 Geist,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1{font:400 clamp(44px,6vw,90px)/1 Instrument,Georgia,serif;letter-spacing:-.035em;margin:35px 0 12px}
+.intro{max-width:64ch;color:#50504c;margin-bottom:34px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.options article{display:flex;flex-direction:column;min-width:0;border-top:1px solid #222;padding-top:13px}
+h2{font:600 22px/1.22 Geist,sans-serif;letter-spacing:-.045em;margin:8px 0}
+article>p{min-height:52px;color:#50504c}
+figure{min-height:330px;background:#fff;border:1px solid #bfbeb8;margin:18px 0 15px;padding:clamp(14px,1.7vw,26px);font:13px/1.5 Inter,sans-serif;position:relative}
+figure strong{display:block}figure .meta{color:#545452;font-size:12px}
+figure h3{font:400 clamp(28px,2.55vw,42px)/1.05 Instrument,Georgia,serif;letter-spacing:-.025em;margin:8px 0 18px}
+.line{border-top:1px solid #ccccc7;padding:10px 0}
+.one .entry{margin:22px 0 20px;padding-left:12px;border-left:3px solid}
+.entry strong{font:560 21px/1.15 Geist,sans-serif;margin:6px 0}
+.one .line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.two{background:#1b1c1b;color:#f4f4ef;border-color:#1b1c1b}
+.two h3{font-family:Geist,sans-serif;font-weight:550;font-size:27px}
+.two .meta{color:#c2c2bb}.two .line{border-color:#51524f}
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+.index{border-right:1px solid #51524f;color:#c0c1bb}
+.index div{padding:6px 0}.index b{color:white}
+.excerpt{margin:8px 0 16px}.excerpt strong{font:400 24px/1.1 Instrument,serif;margin-bottom:8px}
+.date{font:500 24px/1 Geist,sans-serif;letter-spacing:-.04em}
+.timeline{display:grid;grid-template-columns:40px 1fr;gap:12px;margin:12px 0 0}
+.slot{padding:2px 0 14px 10px;border-left:1px solid}
+dt{margin:12px 0 3px}dd{color:#42423d}
+footer{margin-top:34px;border-top:1px solid #a6a59f;padding-top:12px;font-size:13px;color:#50504c}
+@media(max-width:950px){.options{grid-template-columns:1fr;gap:32px}article>p{min-height:0}figure{min-height:0;max-width:620px;width:100%;padding:20px}header{align-items:center;gap:6px}.one .entry{margin:12px 0}.intro{margin-bottom:22px}}
+@media print{body{background:white}main{padding:12px}.options{grid-template-columns:repeat(3,1fr)}article{break-inside:avoid}figure{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>Prep Desk</strong><small>Product design review · November 2026</small></header>
+<h1>Where should prep begin?</h1>
+<p class="intro">Three proposed starting points for the same student. The sketches use an illustrative study plan to show what earns space on each screen.</p>
+<section class="options" aria-label="Design directions">
+ <article>
+  <div class="category">Daily practice</div><h2>Today desk</h2>
+  <p>For the student who opens Prep Desk between classes and wants to start in seconds.</p>
+  <figure class="one" aria-label="Daily agenda sketch">
+   <div class="meta">Thursday, 19 November</div><h3>Today</h3>
+   <div class="entry"><span class="meta">Up next</span><strong>Explain breadth-first search</strong><span>10 min · Graph traversal</span></div>
+   <div class="line"><strong>Then</strong><span>Trace a recursive DFS</span></div>
+   <div class="line"><strong>Coming up</strong><span>Algorithms exam · Fri</span></div>
+  </figure>
+  <dl><dt>First action</dt><dd>Start or resume the next task.</dd><dt>On a phone</dt><dd>The running timer takes the task’s place. One tap returns to the queue.</dd><dt>Tradeoff</dt><dd>Older practice is less prominent. Keep a searchable activity history.</dd></dl>
+ </article>
+ <article>
+  <div class="category">Revision and recall</div><h2>Practice library</h2>
+  <p>For the student revisiting weak topics before a technical round.</p>
+  <figure class="two" aria-label="Topic index and practice notes sketch">
+   <div class="meta">Practice notes</div><h3>Topic index</h3>
+   <div class="split"><div class="index"><div>Arrays</div><div><b>Graphs</b></div><div>Databases</div></div>
+   <div><div class="excerpt"><strong>Graph traversal</strong><span class="meta">Last attempt · Thursday</span></div>
+   <div class="line">Explain when BFS gives the shortest path.</div><div class="line">Review on Friday</div></div></div>
+  </figure>
+  <dl><dt>First action</dt><dd>Open a topic due for another attempt.</dd><dt>On a phone</dt><dd>The topic list and note open as separate screens with a preserved back position.</dd><dt>Tradeoff</dt><dd>Organizing practice takes effort. Validate that students return to their notes.</dd></dl>
+ </article>
+ <article>
+  <div class="category">Applications and deadlines</div><h2>Interview calendar</h2>
+  <p>For the candidate coordinating upcoming rounds and the work each requires.</p>
+  <figure aria-label="Dated interview agenda sketch">
+   <div class="meta">Upcoming</div><h3>Interview agenda</h3>
+   <div class="timeline"><div class="date">20</div><div class="slot"><strong>Algorithms exam</strong><span class="meta">Fri · Review graph traversal</span></div>
+   <div class="date">23</div><div class="slot"><strong>Technical round</strong><span class="meta">Mon · Rehearse project walkthrough</span></div>
+   <div class="date">24</div><div class="slot"><strong>Follow up</strong><span class="meta">Tue · Record next steps</span></div></div>
+  </figure>
+  <dl><dt>First action</dt><dd>Open the nearest round and its preparation list.</dd><dt>On a phone</dt><dd>A chronological agenda avoids squeezing a month grid onto the screen.</dd><dt>Tradeoff</dt><dd>Students without scheduled rounds have little reason to open it daily.</dd></dl>
+ </article>
+</section>
+<footer>Recommendation for the first release: Today desk. Test a single “review again” action before investing in a full practice library.</footer>
+</main>
+</html>

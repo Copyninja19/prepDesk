@@ -1,0 +1,10 @@
+import {readFile,writeFile,readdir} from 'node:fs/promises';
+const root=new URL('./',import.meta.url);
+const font=(name,file)=>readFile(new URL('../../web/'+file,root)).then(bytes=>`@font-face{font-family:'${name}';src:url(data:font/ttf;base64,${bytes.toString('base64')}) format('truetype');font-weight:${name==='Geist'?'100 900':'400'};font-display:swap}`);
+const fonts=(await Promise.all([font('Geist','Geist.ttf'),font('Instrument Serif','InstrumentSerif-Regular.ttf')])).join('\n');
+const icons={};for(const file of await readdir(new URL('./icons/',root)))if(file.endsWith('.svg'))icons[file.slice(0,-4)]=await readFile(new URL('./icons/'+file,root),'utf8');
+const source=(await readFile(new URL('study.template.html',root),'utf8')).replace('__FONTS__',fonts).replace('__ICONS__',JSON.stringify(icons));
+await writeFile(new URL('prototype.html',root),source);
+await writeFile(new URL('magic/src/components/generated/StudyDocument.ts',root),'export const studyDocument = '+JSON.stringify(source)+';\n');
+await writeFile(new URL('magic/src/components/generated/PrepDesk30WorkspaceFocusStudy.tsx',root),`import {studyDocument} from './StudyDocument';\nexport const PrepDesk30WorkspaceFocusStudy=()=> <iframe title="Prep Desk 3.0 · interactive navigation and Focus study" srcDoc={studyDocument} allow="autoplay; fullscreen" style={{display:'block',width:'100%',height:'100dvh',minHeight:720,border:0,background:'#191a1c'}}/>;\n`);
+console.log('Built the self-contained study and identical MagicPath React host.');

@@ -1,0 +1,17 @@
+.desk-onboarding{margin:0 0 28px;padding:26px 28px;border:1px solid var(--line);border-left:3px solid var(--forest);border-radius:5px;background:var(--panel)}
+.onboarding-heading h2{font-family:var(--font-display);font-size:32px;font-weight:400;line-height:1.2;margin:8px 0}
+.onboarding-heading p,.onboarding-invitation p{font-size:13px;color:var(--muted);max-width:60ch;margin-top:6px}
+.desk-onboarding fieldset{padding:0;border:0;margin:21px 0 0;min-width:0}
+.desk-onboarding legend{font-size:13px;font-weight:550;margin-bottom:12px}.desk-onboarding legend span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.onboarding-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.onboarding-choice{display:flex;align-items:flex-start;gap:10px;padding:14px 12px;min-height:76px;border:1px solid var(--line);border-radius:4px;cursor:pointer;margin:0;background:var(--paper)}
+.onboarding-choice:has(input:checked){background:var(--selected);border-color:var(--forest)}
+.onboarding-choice input{width:19px;height:19px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--forest)}
+.onboarding-choice strong{display:block;font-size:13px;font-weight:550}.onboarding-choice small{display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.5}
+.onboarding-note{font-size:11px;color:var(--muted);margin:13px 0}
+.onboarding-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.onboarding-actions button,.onboarding-actions a{min-height:44px;font-size:12px}
+#onboardingNotice:not(:empty){padding:12px;background:var(--surface-alt);margin-bottom:12px;font-size:13px}
+.onboarding-invitation{display:flex;align-items:center;justify-content:space-between;gap:20px}.onboarding-invitation h2{font-size:16px;font-weight:550}.onboarding-invitation .onboarding-actions{flex:none}
+.onboarding-saved p{margin-bottom:12px;font-size:14px}
+@media(max-width:900px){.onboarding-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.onboarding-invitation{align-items:flex-start;flex-direction:column;gap:12px}}
+@media(max-width:760px){.desk-onboarding{padding:20px 18px;margin-bottom:22px}.onboarding-heading h2{font-size:28px}.onboarding-choice{min-height:88px;padding:12px 10px}.onboarding-heading p{font-size:13px}.onboarding-choices{gap:8px}.onboarding-actions button{font-size:13px}.onboarding-choice strong{font-size:14px}.onboarding-choice small{font-size:12px}}

@@ -1,0 +1,160 @@
+{
+  "measuredAt": "2026-11-28T12:47:11.645Z",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "osRelease": "10.0.26300",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-1235U"
+  },
+  "scope": "Loopback Node HTTP adapter with in-memory SQLite; no throttling, compression, hosted edge, browser rendering or device measurements.",
+  "build": {
+    "singleRunMs": 698.107,
+    "workerBytes": 1716026,
+    "workerSHA256": "00a79f15b8c20fb040d86b43661f6733d67518a301e7eb190b725fca752e2b0c"
+  },
+  "guestDocument": {
+    "bytes": 4165,
+    "cacheControl": "private, no-store"
+  },
+  "startupResources": {
+    "count": 23,
+    "totalBytes": 368547,
+    "fontBytes": 97200,
+    "assets": [
+      {
+        "path": "/manifest.webmanifest",
+        "bytes": 291,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/icon-192.png",
+        "bytes": 24392,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove.css",
+        "bytes": 23112,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth.css",
+        "bytes": 14411,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/onboarding.css",
+        "bytes": 2429,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth-focus.css",
+        "bytes": 9309,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-workspaces.css",
+        "bytes": 7465,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-preparation.css",
+        "bytes": 10908,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/grove-experience.css",
+        "bytes": 15094,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/preferences.js",
+        "bytes": 1743,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth-model.js",
+        "bytes": 4556,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/planning.js",
+        "bytes": 13521,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/sync.js",
+        "bytes": 23289,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/wellness.js",
+        "bytes": 22141,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/workspaces.js",
+        "bytes": 16844,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/intelligence.js",
+        "bytes": 6606,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/experience.js",
+        "bytes": 20107,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/growth.js",
+        "bytes": 15395,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/app.js",
+        "bytes": 23303,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/shell.js",
+        "bytes": 10605,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/onboarding.js",
+        "bytes": 5826,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/Geist.woff2",
+        "bytes": 69760,
+        "cacheControl": "private, no-store"
+      },
+      {
+        "path": "/InstrumentSerif-Regular.woff2",
+        "bytes": 27440,
+        "cacheControl": "private, no-store"
+      }
+    ]
+  },
+  "workspaceGET": {
+    "empty": {
+      "samples": 30,
+      "p50Ms": 8.189,
+      "p95Ms": 9.682,
+      "responseBytes": 133
+    },
+    "thousandLogs": {
+      "samples": 30,
+      "p50Ms": 7.947,
+      "p95Ms": 9.976,
+      "responseBytes": 142003
+    }
+  },
+  "caveats": [
+    "Startup resource bytes count unique declared/dynamically loaded resources and CSS font references, not a browser waterfall.",
+    "Local p50/p95 include response body receipt and exclude a warm-up request. They do not predict mobile/hosted latency.",
+    "The history fixture exists only in the disposable local SQLite preview. No production or browser data is used."
+  ]
+}

@@ -1,3 +1,4 @@
+import {revealTaskDetails,revealDailyTools} from './ui.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createRequire} from 'node:module';
@@ -11,7 +12,7 @@ const click=(page,label)=>page.getByRole('button',{name:label,exact:true}).click
 const task=async(page,title)=>{
  await route(page,'queue');
  await click(page,'＋ Add task');
- await page.getByLabel('Topic or project').fill('Testing');
+ await revealTaskDetails(page);await page.getByLabel('Topic or project').fill('Testing');
  await page.getByLabel('Title',{exact:true}).fill(title);
  await click(page,'Save');
  await visible(page.getByText(title,{exact:true}));
@@ -30,25 +31,26 @@ test('dashboard, timers, workspace pages, privacy and install assets at desktop 
     page.on('pageerror',error=>errors.push(error.message));
     page.on('request',request=>{if(!request.url().startsWith(url))external.push(request.url())});
     await page.goto(url);
-    await visible(page.getByRole('heading',{name:'Your study workspace'}));
+    await visible(page.getByRole('heading',{name:'A little focus. A clear next step.'}));
     assert.equal(await page.getByRole('link',{name:'Sign in with ChatGPT'}).getAttribute('href'),'/signin-with-chatgpt?return_to=%2F');
     await page.getByRole('link',{name:'Continue as guest'}).click();
     await app(page);
     assert.equal(await page.locator('html').getAttribute('data-theme'),colorScheme);
-    const font=await page.evaluate(async()=>{await document.fonts.ready;return [...document.fonts].some(face=>face.family==='Inter'&&face.status==='loaded')});
+    const font=await page.evaluate(async()=>{await document.fonts.ready;return [...document.fonts].some(face=>face.family==='Geist'&&face.status==='loaded')});
     assert.equal(font,true);
-    assert.match(await page.locator('#view h1').evaluate(el=>getComputedStyle(el).fontFamily),/^\"?Instrument Serif/);
-    await visible(page.getByRole('heading',{name:'Your queue is clear'}));
+    assert.match(await page.locator('#view h1').evaluate(el=>getComputedStyle(el).fontFamily),/^\"?Geist/);
+    await visible(page.getByRole('heading',{name:'Start with one thing.'}));
     if(viewport.width<500){
      await visible(page.getByRole('navigation',{name:'Mobile workspace'}));
-     await click(page,'More');
+     await page.getByRole('button',{name:/^(More|Explore)$/,exact:true}).click();
      await page.getByRole('link',{name:'Settings'}).filter({visible:true}).click();
      await visible(page.getByRole('heading',{name:'Settings',exact:true}));
     }else await visible(page.getByRole('navigation',{name:'Workspace',exact:true}));
     await route(page,'dashboard');
+    await revealDailyTools(page);await page.locator('#quickTimer summary').click();
     await click(page,'Start');
     await click(page,'Pause');
-    await click(page,'Reset');
+    await revealDailyTools(page);await click(page,'Reset');
     assert.equal(await page.locator('#clock').textContent(),'10:00');
     await task(page,'Long task '.repeat(12).trim());
     await route(page,'exams');
@@ -78,9 +80,10 @@ test('dashboard, timers, workspace pages, privacy and install assets at desktop 
     await click(page,'Save');
     await visible(page.getByText('Whey protein shake with water',{exact:true}));
     await visible(page.getByRole('heading',{name:'Previous two days'}));
-    for(const path of ['dashboard','queue','exams','diet','activity','settings','profile']){
+    for(const [path,heading] of Object.entries({dashboard:'Today',queue:'Next tasks',exams:'Exams',diet:'Diet',activity:'Activity log',settings:'Settings',profile:'Profile'})){
      await route(page,path);
-     await page.waitForFunction(expected=>location.hash==='#'+expected&&document.querySelector('#view h1')&&document.documentElement.scrollWidth<=innerWidth,path);
+     await visible(page.getByRole('heading',{level:1,name:heading,exact:true}));
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,path);
     }
     await visible(page.getByRole('heading',{name:'Privacy and data'}));
     const download=page.waitForEvent('download');

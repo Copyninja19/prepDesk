@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import candidate from '../dist/server/index.js';
+import {openDatabase} from './database.mjs';
+import {entries,workspace,mutation,loadV8,tempDirectory} from './rollback-fixture.mjs';
+test('rollback drill preserves foundation and legacy records and refuses an incompatible old writer',async t=>{
+ const old=await loadV8(tempDirectory(t)),DB=openDatabase(),original=entries('Rollback example');
+ const model=runInNewContext(readFileSync('web/growth-model.js','utf8')+';({growthDefaults})');
+ const foundation=model.growthDefaults(original);original['prep-desk-growth-v3']=JSON.parse(JSON.stringify(foundation));
+ let remote=await workspace(candidate,DB,'alice');
+ remote=await workspace(candidate,DB,'alice','PUT',{...mutation(remote,original),clientSchema:3});
+ assert.deepEqual((await workspace(old,DB,'alice')).entries,original);
+ await workspace(old,DB,'alice','PUT',mutation(remote,original),400);
+ assert.deepEqual((await workspace(candidate,DB,'alice')).entries,original);
+ const edited=structuredClone(original);edited['prep-desk-v1'].queue[0].title='Compatible fallback edit';
+ remote=await workspace(candidate,DB,'alice','PUT',{...mutation(remote,edited),clientSchema:3});
+ assert.deepEqual(remote.entries['prep-desk-growth-v3'],original['prep-desk-growth-v3']);
+ assert.equal(remote.entries['prep-desk-v1'].queue[0].title,'Compatible fallback edit');
+});

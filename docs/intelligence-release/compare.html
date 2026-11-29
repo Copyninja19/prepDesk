@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prep Desk · Before and after</title>
+<style>
+@font-face{font-family:Instrument;src:url(../../web/InstrumentSerif-Regular.ttf)}
+@font-face{font-family:Inter;src:url(../../web/InterVariable.woff2)}
+*{box-sizing:border-box}body{max-width:1650px;margin:0 auto;padding:clamp(18px,3.3vw,56px);background:#fafaf8;color:#191a18;font:15px/1.5 Inter,system-ui,sans-serif}
+h1{font:400 clamp(40px,5vw,76px)/1.1 Instrument,Georgia,serif;letter-spacing:-.035em;margin:0}
+p{max-width:76ch;color:#50514a}form{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 0 20px;border-bottom:1px solid}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}select{padding:8px 12px;border:1px solid #a0a19b;border-radius:4px;background:white;font:inherit}
+section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,32px)}figure{margin:16px 0 0;min-width:0}
+figcaption{margin-bottom:8px;font-weight:650}img{display:block;width:100%;height:auto;border:1px solid #d5d5cf}
+section.phone{max-width:860px}figure a:focus-visible,select:focus-visible{outline:2px solid;outline-offset:3px}
+@media(max-width:640px){section{grid-template-columns:1fr}form{gap:10px}label{font-size:14px}}
+</style>
+<main>
+ <h1>Phase 3, before and after</h1>
+ <p>Both releases use the same local clock and study records. Open a screenshot to inspect it at full size.</p>
+ <form>
+  <label>Screen <select id="screen"><option value="desktop">Desktop · light</option><option value="phone">Phone · dark</option></select></label>
+  <label>State <select id="state"><option value="dashboard">Today</option><option value="activity">Activity and insights</option><option value="library">Practice Library</option><option value="interviews">Interview Calendar</option><option value="queue">Task queue</option><option value="exams">Exams</option><option value="diet">Diet</option><option value="settings">Settings</option><option value="profile">Profile</option></select></label>
+ </form>
+ <p id="note" aria-live="polite"></p>
+ <section aria-label="Comparison">
+  <figure><figcaption>Phase 2 candidate</figcaption><a><img id="before" alt=""></a></figure>
+  <figure><figcaption>Phase 3 candidate</figcaption><a><img id="after" alt=""></a></figure>
+ </section>
+</main>
+<script>
+const notes={};
+function draw(){
+ const screen=document.getElementById('screen').value,state=document.getElementById('state').value;
+ document.querySelector('section').className=screen;
+ document.getElementById('note').textContent='Both versions use the same synthetic records, clock, viewport and theme.';
+ for(const version of ['before','after']){
+  const img=document.getElementById(version);
+  img.src='images/'+version+'-'+screen+'-'+state+'.png';
+  img.alt=(version==='before'?'Phase 2 candidate':'Phase 3 candidate')+' on '+screen+', '+document.querySelector('#state option:checked').textContent.toLowerCase();
+  img.parentElement.href=img.src;
+ }
+}
+document.querySelector('form').addEventListener('change',draw);draw();
+</script>
+</html>

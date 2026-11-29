@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Next task visible 360",
+    "Next task visible 375",
+    "Next task visible 390",
+    "Next task visible 412",
+    "Goal update status",
+    "Progressive task form",
+    "Inert overlay",
+    "Keyboard wrap",
+    "Distinct immersive view",
+    "Escape exit"
+  ]
+}

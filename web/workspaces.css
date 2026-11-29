@@ -1,0 +1,74 @@
+/* Shared workspace system. Panels express groups of work, rows hold records. */
+:root{--panel-padding:24px;--space-panel:24px}
+#view>.heading{border-bottom:1px solid var(--ink);padding-bottom:22px;margin:36px 0 24px;align-items:center}
+#view>.heading h1{font-size:clamp(2.6rem,4.4vw,4.5rem);line-height:1.05}
+#view>.heading p{font-size:14px;margin-top:10px}
+.card{border-radius:4px;border-color:var(--rule);box-shadow:none}
+#view>.card+.card{margin-top:24px}
+.grid{gap:28px}
+.row{padding-block:16px;gap:10px}
+.row b{font-family:var(--font-ui);font-weight:600;font-size:15px}
+.row small{line-height:1.6;font-size:12px;margin-top:3px}
+.row .grow{min-width:min(16rem,100%)}
+.row button,.entry-actions button{min-height:36px;border-radius:4px}
+.card h2{margin-bottom:8px}
+button,.button-link{transition:background .12s ease,border-color .12s ease}
+button:disabled{cursor:wait}
+input,select,textarea{min-height:44px;border-radius:4px;border-color:var(--rule);font-size:15px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+dialog{border-radius:6px;padding:28px;background:var(--surface);max-height:calc(100dvh - 32px)}
+dialog h2{font:600 1.4rem/1.2 var(--font-ui);margin-bottom:20px}
+dialog label{font-weight:550;font-size:13px;margin-top:16px}
+dialog .check input{min-height:20px;min-width:20px}
+dialog .actions{padding-top:12px;border-top:1px solid var(--line)}
+dialog .actions button{min-height:44px;min-width:80px}
+.nutrition{gap:0;border-block:1px solid var(--rule);margin:24px 0}
+.nutrition .stat{border:0;border-right:1px solid var(--rule);border-radius:0;background:transparent;padding:20px}
+.nutrition .stat:first-child{padding-left:0}
+.nutrition .stat:last-child{border-right:0}
+.nutrition .stat b{font-family:var(--font-ui);font-weight:500;font-size:32px;letter-spacing:-.05em}
+.nutrition .stat small{font-size:12px}
+.meal-group{padding-top:20px;border-top:1px solid var(--line);margin-top:20px}
+.meal-group:first-of-type{border:0;padding-top:5px}
+.check{min-height:44px;gap:12px}
+.check input{min-width:20px;min-height:20px}
+.day-picker{max-width:220px}
+.library-tools{display:flex;align-items:end;gap:18px;margin-bottom:28px}
+.library-tools label{flex:1;max-width:550px;margin:0}
+.library-tools button{min-height:44px}
+.library-tools [aria-pressed=true]{background:var(--cta);color:var(--on-cta)}
+.workspace-section{padding-top:16px;border-top:1px solid var(--rule);margin-bottom:32px}
+.workspace-section>h2{font-size:18px;margin-bottom:10px}
+.practice-entry{padding:22px 0;border-bottom:1px solid var(--line)}
+.entry-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.entry-heading h3{font-size:20px;font-weight:550}
+.entry-heading span,.review-date{font-size:12px;color:var(--muted)}
+.note-body{white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch;line-height:1.7;margin-top:12px}
+.entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.empty-copy{padding-block:20px;color:var(--muted)}
+.empty-workspace{padding:36px 0;max-width:65ch}
+.empty-workspace h2{font:400 2.4rem/1.1 var(--font-display)}
+.round-entry{display:grid;grid-template-columns:95px minmax(0,1fr);gap:24px;border-top:1px solid var(--rule);padding:25px 0}
+.round-entry>time{font:500 1.3rem/1.3 var(--font-ui);letter-spacing:-.04em}
+.round-entry h2{font:550 1.5rem/1.25 var(--font-ui);overflow-wrap:anywhere}
+@media(min-width:1100px){
+ #libraryResults{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+ #view:has(#stack){max-width:800px}
+}
+@media(max-width:620px){
+ #view>.heading{margin-top:24px;gap:16px;align-items:flex-start}
+ #view>.heading h1{font-size:2.8rem}
+ .card{padding:20px}
+ .library-tools{flex-wrap:wrap;gap:10px}
+ .library-tools label{flex-basis:100%}
+ .round-entry{grid-template-columns:58px minmax(0,1fr);gap:16px}
+ .round-entry>time{font-size:1rem}
+ .round-entry h2{font-size:1.25rem}
+ .nutrition .stat{padding:16px}
+ .nutrition .stat:nth-child(3){padding-left:0}
+ .nutrition .stat:nth-child(2){border-right:0}
+ .nutrition .stat:nth-child(n+3){border-top:1px solid var(--rule)}
+ .row button,.entry-actions button{min-height:44px}
+ dialog{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){button,.button-link{transition:none}}

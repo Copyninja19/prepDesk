@@ -1,5 +1,18 @@
 const themeKey='prep-desk-theme';
 const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function focusStorageKey(guest,owner,generation){
+ return 'prep-desk:focus:'+(guest?'guest':owner)+':'+generation;
+}
+function clearFocusStorage(guest,owner,currentGeneration){
+ const prefix=focusStorageKey(guest,owner,'');
+ try{
+  for(let i=localStorage.length-1;i>=0;i--){
+   const key=localStorage.key(i);
+   if(key?.startsWith(prefix)&&(guest||Number(key.slice(prefix.length))<currentGeneration))localStorage.removeItem(key);
+  }
+  return true;
+ }catch{return false}
+}
 function readLocal(key,fallback=null){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
@@ -15,7 +28,7 @@ function applyTheme(){
  const chosen=readLocal(themeKey,'system');
  const dark=chosen==='dark'||(chosen==='system'&&systemTheme.matches);
  document.documentElement.dataset.theme=dark?'dark':'light';
- document.querySelector('meta[name="theme-color"]').content=dark?'#101010':'#fafafa';
+ document.querySelector('meta[name="theme-color"]').content=dark?'#141516':'#f6f6f2';
  const toggle=document.getElementById('themeToggle');
  if(toggle){
   toggle.textContent=dark?'☀':'☾';

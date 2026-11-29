@@ -1,0 +1,11 @@
+✔ guest tabs can still save safely in browsers without Web Locks (5691.4395ms)
+✔ guest open editor preserves both versions after a conflicting edit (8085.5267ms)
+✔ guest open editor preserves both versions after a conflicting delete (7580.8957ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23313.0639

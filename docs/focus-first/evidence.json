@@ -1,0 +1,179 @@
+{
+  "captures": [
+    {
+      "screen": "today",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "task",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "goal",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-paused",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-finished",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-solid",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "today",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "task",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "goal",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-paused",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-finished",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-solid",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "today",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "task",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "goal",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-paused",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-finished",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "focus-solid",
+      "size": "mobile",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "screen": "today",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "task",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "goal",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-paused",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-finished",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "screen": "focus-solid",
+      "size": "mobile",
+      "theme": "dark",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "desktop light: linked task progress, edit, pause, explicit partial logging",
+    "desktop dark: linked task progress, edit, pause, explicit partial logging",
+    "mobile light: linked task progress, edit, pause, explicit partial logging",
+    "mobile dark: linked task progress, edit, pause, explicit partial logging"
+  ]
+}

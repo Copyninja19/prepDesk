@@ -1,0 +1,22 @@
+✔ an unbound quick timer never claims a queued task (2291.082ms)
+✔ global search selects the exact note and interview in their detail panes (2726.3955ms)
+✔ keyboard selection in the desktop library restores meaningful reading focus (1991.7033ms)
+✔ small phones retain manual logging and fit the shell with an active timer (2242.7093ms)
+✔ editing quantity preserves a historical food nutrition snapshot (2743.307ms)
+✔ retrying a recall after storage recovery records exactly one review (2966.6894ms)
+✔ interview preparation suggestions respect task limits and reject invalid seeded text (2523.9323ms)
+✔ upcoming agenda filters earlier times and orders same-day events by time (1916.4439ms)
+✔ Insights retains actual-day streak and topic session counts (2115.9311ms)
+✔ a review dialog cannot overwrite a newer review received while it was open (2184.0893ms)
+✔ dragging a backlog task to a week column persists its scheduled date (2797.2234ms)
+✔ search closes on the first Escape with a nonempty search field (3921.3116ms)
+✔ historical two-digit food aliases remain selected and preserve their snapshot (3354.3256ms)
+✔ search focus reaches the chosen record after cross-route navigation finishes (3669.5884ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38027.0934

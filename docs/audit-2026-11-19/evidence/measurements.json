@@ -1,0 +1,152 @@
+{
+  "browser": "157.0.4341.60",
+  "runs": [
+    {
+      "records": 0,
+      "renderedRows": 0,
+      "domElements": 107,
+      "decodedResources": [
+        {
+          "file": "/style.css",
+          "bytes": 5226
+        },
+        {
+          "file": "/shell.css",
+          "bytes": 14127
+        },
+        {
+          "file": "/preferences.js",
+          "bytes": 1229
+        },
+        {
+          "file": "/icon-192.png",
+          "bytes": 24392
+        },
+        {
+          "file": "/sync.js",
+          "bytes": 12287
+        },
+        {
+          "file": "/Geist.ttf",
+          "bytes": 169056
+        },
+        {
+          "file": "/InterVariable.woff2",
+          "bytes": 352240
+        },
+        {
+          "file": "/wellness.js",
+          "bytes": 14618
+        },
+        {
+          "file": "/app.js",
+          "bytes": 12514
+        },
+        {
+          "file": "/shell.js",
+          "bytes": 1398
+        },
+        {
+          "file": "/InstrumentSerif-Regular.ttf",
+          "bytes": 70012
+        },
+        {
+          "file": "/icon-192.png",
+          "bytes": 24392
+        }
+      ],
+      "statusFromTop": 297
+    },
+    {
+      "records": 1000,
+      "renderedRows": 1000,
+      "domElements": 6106,
+      "decodedResources": [
+        {
+          "file": "/style.css",
+          "bytes": 5226
+        },
+        {
+          "file": "/shell.css",
+          "bytes": 14127
+        },
+        {
+          "file": "/preferences.js",
+          "bytes": 1229
+        },
+        {
+          "file": "/icon-192.png",
+          "bytes": 24392
+        },
+        {
+          "file": "/sync.js",
+          "bytes": 12287
+        },
+        {
+          "file": "/Geist.ttf",
+          "bytes": 169056
+        },
+        {
+          "file": "/InterVariable.woff2",
+          "bytes": 352240
+        },
+        {
+          "file": "/wellness.js",
+          "bytes": 14618
+        },
+        {
+          "file": "/app.js",
+          "bytes": 12514
+        },
+        {
+          "file": "/shell.js",
+          "bytes": 1398
+        },
+        {
+          "file": "/InstrumentSerif-Regular.ttf",
+          "bytes": 70012
+        },
+        {
+          "file": "/icon-192.png",
+          "bytes": 24392
+        }
+      ],
+      "statusFromTop": 116267
+    }
+  ],
+  "lookup": "SEARCH workspace USING INDEX sqlite_autoindex_workspace_1 (user_id=?)",
+  "mobile": {
+    "viewport": 812,
+    "startY": 688,
+    "navY": 751,
+    "statusY": 1272
+  },
+  "startup": {
+    "logControlVisible": true,
+    "links": [
+      "Reload workspace",
+      "Open guest workspace"
+    ],
+    "dialogOpened": 0
+  },
+  "themeSelector": "- combobox \"Theme\":\n  - option \"Follow device\" [selected]\n  - option \"Light\"\n  - option \"Dark\"",
+  "preferences": {
+    "goal": "4",
+    "stack": "Node",
+    "theme": "light",
+    "displayName": true,
+    "escapeClosed": true
+  },
+  "concepts": [
+    {
+      "width": 375,
+      "overflow": 0,
+      "options": 3
+    },
+    {
+      "width": 1440,
+      "overflow": 0,
+      "options": 3
+    }
+  ]
+}

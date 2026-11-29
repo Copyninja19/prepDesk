@@ -1,0 +1,200 @@
+{
+  "illustrativeOnly": true,
+  "capturedAt": "2026-11-21T07:29:46.748Z",
+  "legacyRecordsPreserved": true,
+  "runtimeErrors": [],
+  "captures": [
+    {
+      "filename": "before-today-desktop-light.png",
+      "version": "before",
+      "view": "today",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-desktop-light.png",
+      "version": "before",
+      "view": "focus",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-desktop-light.png",
+      "version": "after",
+      "view": "today",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-desktop-light.png",
+      "version": "after",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-desktop-light.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-desktop-light.png",
+      "version": "after",
+      "view": "focus",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-desktop-dark.png",
+      "version": "before",
+      "view": "today",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-desktop-dark.png",
+      "version": "before",
+      "view": "focus",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-desktop-dark.png",
+      "version": "after",
+      "view": "today",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-desktop-dark.png",
+      "version": "after",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-desktop-dark.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-desktop-dark.png",
+      "version": "after",
+      "view": "focus",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-phone-light.png",
+      "version": "before",
+      "view": "today",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-phone-light.png",
+      "version": "before",
+      "view": "focus",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-phone-light.png",
+      "version": "after",
+      "view": "today",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-phone-light.png",
+      "version": "after",
+      "view": "goals",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-phone-light.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-phone-light.png",
+      "version": "after",
+      "view": "focus",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-phone-dark.png",
+      "version": "before",
+      "view": "today",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-phone-dark.png",
+      "version": "before",
+      "view": "focus",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-phone-dark.png",
+      "version": "after",
+      "view": "today",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-phone-dark.png",
+      "version": "after",
+      "view": "goals",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-phone-dark.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-phone-dark.png",
+      "version": "after",
+      "view": "focus",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    }
+  ]
+}

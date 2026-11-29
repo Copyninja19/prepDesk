@@ -1,0 +1,2 @@
+export async function revealTaskDetails(page){const details=page.locator('#fields details.focus-task-details');if(await details.count()&&!await details.evaluate(n=>n.open))await details.locator('summary').click()}
+export async function revealDailyTools(page){const details=page.locator('.ff-home-advanced');if(await details.count()&&!await details.evaluate(n=>n.open))await details.locator(':scope > summary').click()}

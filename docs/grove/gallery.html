@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grove · Unified Prep Desk direction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#252e28;font:15px/1.6 Arial,sans-serif}main{max-width:1560px;margin:auto;padding:32px}h1{font-size:38px;letter-spacing:-.05em;line-height:1.1;margin:12px 0}p{color:#667267;max-width:78ch}a{color:#173f35;text-underline-offset:4px}header{border-bottom:1px solid #d9ddd1;padding-bottom:25px}header>small{color:#a44e30}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0}label{display:flex;align-items:center;gap:10px}select{font:inherit;color:#252e28;background:#fcfbf6;padding:10px;border:1px solid #d9ddd1;border-radius:4px}.launch{display:inline-block;padding:11px 16px;background:#173f35;color:#f6f4ec;text-decoration:none;border-radius:4px}.screens{display:grid;grid-template-columns:minmax(0,3fr) minmax(230px,1fr);gap:26px;align-items:start}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto;border:1px solid #d9ddd1}figcaption{font-size:12px;margin:0 0 9px;color:#667267}.swatches{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.swatches span{display:flex;align-items:center;gap:6px;font-size:12px}.swatches i{display:block;width:20px;height:20px;background:var(--c);border:1px solid #aaa;border-radius:3px}footer{border-top:1px solid #d9ddd1;margin-top:30px;padding-top:14px;font-size:13px}@media(max-width:760px){main{padding:20px}.screens{grid-template-columns:1fr}.phone{max-width:390px}h1{font-size:32px}}
+</style><main>
+<header><small>Fourth direction · Design approval</small><h1>Grove, for Prep Desk.</h1><p>Warmth for sustained study. Precision for getting work done. A task workspace, a reading experience and a career agenda with a shared visual language.</p><a class="launch" href="prototype.html">Open interactive prototype →</a> &nbsp; <a href="https://www.figma.com/design/llIVLXcLQuUpEWbZO9UwWI?node-id=2-2">Editable Figma layouts</a> · <a href="review.md">Design notes</a>
+<div class="swatches"><span><i style="--c:#f6f4ec"></i>Ivory</span><span><i style="--c:#e3e9dd"></i>Sage</span><span><i style="--c:#173f35"></i>Forest</span><span><i style="--c:#a44e30"></i>Terracotta</span><span><i style="--c:#252e28"></i>Charcoal</span></div></header>
+<div class="controls"><label>Screen<select id="screen"><option value="today">Today</option><option value="practice">Practice Library</option><option value="exams">Exam Preparation</option><option value="interviews">Interview Calendar</option></select></label><label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label><a id="try">Try this screen →</a></div>
+<div class="screens"><figure><figcaption>Desktop · 1440 × 1000</figcaption><a id="desktoplink"><img id="desktop" alt=""></a></figure><figure class="phone"><figcaption>Phone · 390 × 844</figcaption><a id="mobilelink"><img id="mobile" alt=""></a></figure></div>
+<footer><p>Illustrative records. Try task selection, start/pause, partial-session logging, note search, reveal and recall responses, syllabus checkboxes, preparation tasks, round outcomes, global search and both themes. Use the preview-state menu for empty, loading and error views. Demo changes reset on reload.</p></footer></main>
+<script>
+function draw(){
+ const screen=document.getElementById('screen'),theme=document.getElementById('theme').value;
+ for(const device of ['desktop','mobile']){
+ const image=document.getElementById(device);image.src='images/'+theme+'-'+device+'-'+screen.value+'.png';image.alt=screen.selectedOptions[0].textContent+' in '+theme+' mode on '+device;document.getElementById(device+'link').href=image.src;
+ }
+ document.getElementById('try').href='prototype.html?page='+screen.value+'&theme='+theme;
+}
+document.getElementById('screen').onchange=draw;document.getElementById('theme').onchange=draw;draw();
+</script></html>

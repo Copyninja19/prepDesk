@@ -1,0 +1,329 @@
+{
+  "illustrativeOnly": true,
+  "capturedAt": "2026-11-28T12:47:13.075Z",
+  "candidateWorkerSHA256": "00a79f15b8c20fb040d86b43661f6733d67518a301e7eb190b725fca752e2b0c",
+  "baselineSHA256": "701c1bd2cd0c5481744980697d6d4505f18d84a5b95815148303653d652070ca",
+  "captures": [
+    {
+      "filename": "before-today-desktop-light.png",
+      "version": "before",
+      "view": "today",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-goals-desktop-light.png",
+      "version": "before",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-spaces-desktop-light.png",
+      "version": "before",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-setup-desktop-light.png",
+      "version": "before",
+      "view": "focus-setup",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-active-desktop-light.png",
+      "version": "before",
+      "view": "focus-active",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-desktop-light.png",
+      "version": "after",
+      "view": "today",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-desktop-light.png",
+      "version": "after",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-desktop-light.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-setup-desktop-light.png",
+      "version": "after",
+      "view": "focus-setup",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-active-desktop-light.png",
+      "version": "after",
+      "view": "focus-active",
+      "size": "desktop",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-desktop-dark.png",
+      "version": "before",
+      "view": "today",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-goals-desktop-dark.png",
+      "version": "before",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-spaces-desktop-dark.png",
+      "version": "before",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-setup-desktop-dark.png",
+      "version": "before",
+      "view": "focus-setup",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-active-desktop-dark.png",
+      "version": "before",
+      "view": "focus-active",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-desktop-dark.png",
+      "version": "after",
+      "view": "today",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-desktop-dark.png",
+      "version": "after",
+      "view": "goals",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-desktop-dark.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-setup-desktop-dark.png",
+      "version": "after",
+      "view": "focus-setup",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-active-desktop-dark.png",
+      "version": "after",
+      "view": "focus-active",
+      "size": "desktop",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-phone-light.png",
+      "version": "before",
+      "view": "today",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-goals-phone-light.png",
+      "version": "before",
+      "view": "goals",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-spaces-phone-light.png",
+      "version": "before",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-setup-phone-light.png",
+      "version": "before",
+      "view": "focus-setup",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-active-phone-light.png",
+      "version": "before",
+      "view": "focus-active",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-phone-light.png",
+      "version": "after",
+      "view": "today",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-phone-light.png",
+      "version": "after",
+      "view": "goals",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-phone-light.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-setup-phone-light.png",
+      "version": "after",
+      "view": "focus-setup",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-active-phone-light.png",
+      "version": "after",
+      "view": "focus-active",
+      "size": "phone",
+      "theme": "light",
+      "overflow": false
+    },
+    {
+      "filename": "before-today-phone-dark.png",
+      "version": "before",
+      "view": "today",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-goals-phone-dark.png",
+      "version": "before",
+      "view": "goals",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-spaces-phone-dark.png",
+      "version": "before",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-setup-phone-dark.png",
+      "version": "before",
+      "view": "focus-setup",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "before-focus-active-phone-dark.png",
+      "version": "before",
+      "view": "focus-active",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-today-phone-dark.png",
+      "version": "after",
+      "view": "today",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-goals-phone-dark.png",
+      "version": "after",
+      "view": "goals",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-spaces-phone-dark.png",
+      "version": "after",
+      "view": "spaces",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-setup-phone-dark.png",
+      "version": "after",
+      "view": "focus-setup",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    },
+    {
+      "filename": "after-focus-active-phone-dark.png",
+      "version": "after",
+      "view": "focus-active",
+      "size": "phone",
+      "theme": "dark",
+      "overflow": false
+    }
+  ],
+  "runtimeErrors": []
+}

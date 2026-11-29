@@ -1,0 +1,190 @@
+{
+  "illustrativeOnly": true,
+  "before": {
+    "prep-desk-v1": {
+      "stack": "Node",
+      "goal": 5,
+      "queue": [
+        {
+          "id": "task-1",
+          "type": "DSA",
+          "topic": "Graphs",
+          "title": "Write an essay",
+          "minutes": 10
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-1",
+          "type": "Projects",
+          "topic": "Practice",
+          "title": "Review notes",
+          "minutes": 7,
+          "date": "2026-11-01",
+          "notes": "Reviewed"
+        }
+      ]
+    },
+    "prep-desk-college-diet-v1": {
+      "name": "Fixture",
+      "subjects": [
+        {
+          "id": "s1",
+          "title": "Math",
+          "units": [
+            {
+              "id": "u1",
+              "title": "Sets",
+              "done": true,
+              "notes": "Done"
+            }
+          ]
+        }
+      ],
+      "exams": [
+        {
+          "id": "e1",
+          "subject": "s1",
+          "date": "2026-11-24",
+          "time": "09:00",
+          "location": "Hall"
+        }
+      ],
+      "meals": [
+        {
+          "id": "m1",
+          "group": "Lunch",
+          "food": "1",
+          "title": "Rice",
+          "serving": "Cup",
+          "quantity": 1,
+          "date": "2026-11-01",
+          "nutrients": [
+            200,
+            4,
+            40,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "prep-desk-v1": {
+      "stack": "Node",
+      "goal": 5,
+      "queue": [
+        {
+          "id": "task-1",
+          "type": "DSA",
+          "topic": "Graphs",
+          "title": "Write an essay",
+          "minutes": 10
+        }
+      ],
+      "logs": [
+        {
+          "id": "log-1",
+          "type": "Projects",
+          "topic": "Practice",
+          "title": "Review notes",
+          "minutes": 7,
+          "date": "2026-11-01",
+          "notes": "Reviewed"
+        }
+      ]
+    },
+    "prep-desk-college-diet-v1": {
+      "name": "Fixture",
+      "subjects": [
+        {
+          "id": "s1",
+          "title": "Math",
+          "units": [
+            {
+              "id": "u1",
+              "title": "Sets",
+              "done": true,
+              "notes": "Done"
+            }
+          ]
+        }
+      ],
+      "exams": [
+        {
+          "id": "e1",
+          "subject": "s1",
+          "date": "2026-11-24",
+          "time": "09:00",
+          "location": "Hall"
+        }
+      ],
+      "meals": [
+        {
+          "id": "m1",
+          "group": "Lunch",
+          "food": "1",
+          "title": "Rice",
+          "serving": "Cup",
+          "quantity": 1,
+          "date": "2026-11-01",
+          "nutrients": [
+            200,
+            4,
+            40,
+            1
+          ]
+        }
+      ]
+    },
+    "prep-desk-growth-v3": {
+      "schemaVersion": 3,
+      "workspaces": [
+        {
+          "id": "student",
+          "name": "Student",
+          "kind": "student",
+          "enabled": true,
+          "order": 0
+        },
+        {
+          "id": "work",
+          "name": "Work",
+          "kind": "work",
+          "enabled": true,
+          "order": 1
+        },
+        {
+          "id": "activities",
+          "name": "Activities",
+          "kind": "activities",
+          "enabled": false,
+          "order": 2
+        },
+        {
+          "id": "nutrition",
+          "name": "Nutrition",
+          "kind": "nutrition",
+          "enabled": true,
+          "order": 3
+        }
+      ],
+      "categories": [
+        {
+          "id": "category-4d87913-b87bcd3",
+          "name": "DSA",
+          "parentId": null
+        },
+        {
+          "id": "category-64fda4d7-b22aaaa3",
+          "name": "Projects",
+          "parentId": null
+        }
+      ],
+      "goals": [],
+      "migration": {
+        "version": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "version": "before",
+    "name": "desktop",
+    "state": "empty",
+    "heading": "Dashboard",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "desktop",
+    "state": "queue",
+    "heading": "Dashboard",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "desktop",
+    "state": "focus",
+    "heading": "Dashboard",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "desktop",
+    "state": "log",
+    "heading": "Dashboard",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "phone",
+    "state": "empty",
+    "heading": "Dashboard",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "phone",
+    "state": "queue",
+    "heading": "Dashboard",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "phone",
+    "state": "focus",
+    "heading": "Dashboard",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "before",
+    "name": "phone",
+    "state": "log",
+    "heading": "Dashboard",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "desktop",
+    "state": "empty",
+    "heading": "Today",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "desktop",
+    "state": "queue",
+    "heading": "Today",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "desktop",
+    "state": "focus",
+    "heading": "Today",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "desktop",
+    "state": "log",
+    "heading": "Today",
+    "theme": "light",
+    "width": 1440,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "phone",
+    "state": "empty",
+    "heading": "Today",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "phone",
+    "state": "queue",
+    "heading": "Today",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "phone",
+    "state": "focus",
+    "heading": "Today",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  },
+  {
+    "version": "after",
+    "name": "phone",
+    "state": "log",
+    "heading": "Today",
+    "theme": "dark",
+    "width": 375,
+    "overflow": 0
+  }
+]

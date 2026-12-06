@@ -36,7 +36,7 @@ The integrated suite passed **88/88**, including every existing Grove regression
 
 Independent review caught an atomic-save guard bypass during integration. The corrected multi-dataset `workspaceWrite` retains the original deletion, guest-epoch and settings-dirtiness safeguards; a dedicated regression covers them. Used-category renames are refused rather than making historical custom types unsyncable.
 
-[Open the candidate](http://127.0.0.1:8092/?guest=1) · [Before/after comparisons](compare.html) · [Synthetic migration sample](migrated-sample.json)
+[Open the candidate](http://127.0.0.1:8092/?guest=1) · [Before/after comparisons](https://github.com/Copyninja19/prepDesk/blob/d81e5fd83137a20d9e96f24d9d816a53cab1e8dc/docs/growth-foundation/compare.html) · [Synthetic migration sample](migrated-sample.json)
 
 The preview server uses disposable in-memory account storage and separate local-origin guest records. Hosted records are untouched. Real hosted sign-in, cross-device accounts and physical phone checks remain acceptance steps before any deployment.
 

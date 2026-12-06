@@ -4,9 +4,9 @@ Scope: the approved Focus-first direction, its eight requested prototype refinem
 
 ## Review the result
 
-- Prototype before/after: `../comparison.html` (16 matched pairs).
-- Refined prototype: `../gallery.html` (28 desktop/phone, light/dark captures), `../refinement-checks.json` (10 interaction/layout checks).
-- Working application: `gallery.html` (28 captures at 1440×1000 and 390×844); `evidence.json` lists runtime, overflow and discoverability checks.
+- Prototype before/after: [archived comparison](https://github.com/Copyninja19/prepDesk/blob/d81e5fd83137a20d9e96f24d9d816a53cab1e8dc/docs/focus-first/comparison.html) (16 matched pairs).
+- Refined prototype: [archived prototype gallery](https://github.com/Copyninja19/prepDesk/blob/d81e5fd83137a20d9e96f24d9d816a53cab1e8dc/docs/focus-first/gallery.html) (28 desktop/phone, light/dark captures), `../refinement-checks.json` (10 interaction/layout checks).
+- Working application: [archived application gallery](https://github.com/Copyninja19/prepDesk/blob/d81e5fd83137a20d9e96f24d9d816a53cab1e8dc/docs/focus-first/implementation/gallery.html) (28 captures at 1440×1000 and 390×844); `evidence.json` lists runtime, overflow and discoverability checks.
 - Run `node scripts/build.mjs`, then `node docs/focus-first/implementation/preview.mjs`; open http://127.0.0.1:8095/?guest=1. This is a disposable local preview. The earlier origin on 8093 and its browser records are separate. No demonstration data is seeded into normal use.
 
 ## What changed

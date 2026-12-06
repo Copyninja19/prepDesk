@@ -13,7 +13,7 @@ function todayFocusPanel(session) {
   : session.active ? esc(timeLabel) : 'Choose a topic and set aside time to work on it.';
  let controls;
  if (!session.active) {
-  controls = task ? btn('Start focus','focus',task.id,'focus-primary') : btn('Add task','addTask','','focus-primary');
+  controls = task ? btn('Start focus','focus',task.id,'focus-primary pd-btn pd-btn--primary pd-btn--lg') : btn('Add task','addTask','','focus-primary pd-btn pd-btn--secondary');
  } else {
   const toggle = session.status==='elapsed' ? '' : btn(session.status==='paused'?'Resume':'Pause','timer','','focus-primary');
   controls = toggle + btn('Log session','timerLog','',toggle?'focus-secondary':'focus-primary') + btn('Reset','reset','','focus-secondary');

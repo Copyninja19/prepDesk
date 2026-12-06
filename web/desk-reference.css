@@ -1,0 +1,206 @@
+/* Shared optical scale for the four reference views. Each supplied half-frame
+   is one screen, with its own masthead and roughly 6% page margins. */
+.reference-page{
+ --paper:#fcf8f3;--ink:#10162b;--muted:#565965;--desk-accent:#d83917;--on-desk:#fffaf3;
+ --dial-rim:#aaacb1;--desk-rule:#d6d1ca;--desk-field:#666977;
+ color:var(--ink);background:var(--paper);font-family:'Desk Inter',system-ui,sans-serif;
+}
+[data-theme=dark] .reference-page{
+ --paper:#050505;--ink:#f7f5ed;--muted:#b1b0ad;--desk-accent:#ffcf00;--on-desk:#0b0b08;
+ --dial-rim:#898989;--desk-rule:#444442;--desk-field:#b2b2ae;
+}
+body.reference-page>main{margin:0 auto;width:100%;max-width:1480px;padding:0 clamp(20px,5.65vw,86px) 48px}
+.reference-page :is(#desktopSidebar,#mobileNav,#deskOnboarding){display:none!important}
+.reference-page .topbar{display:flex;position:relative;inset:auto;padding:0;flex-wrap:wrap;gap:0;margin:0;border:0;min-height:0;background:transparent}
+.reference-page .topbar>:not(.desk-mast):not(#syncBar){display:none!important}
+.reference-page .topbar #syncBar{width:100%;max-width:none}
+.reference-page #syncBar[data-state=saved]{display:none}
+.reference-page #syncBar:not([data-state=saved]){display:block}
+.reference-page .desk-mast{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px;gap:12px}
+.desk-mast a,.desk-mast button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;background:transparent;border:0;font:500 clamp(15px,1.9vw,21px)/1.2 'Desk Inter',sans-serif;letter-spacing:-.035em;padding:0}
+.desk-mast a:hover,.desk-mast button:hover,.fitness-tabs a:hover{text-decoration:none}
+.desk-mast .desk-wordmark{justify-self:start;font-weight:730;gap:11px;font-size:clamp(18px,2.1vw,25px);letter-spacing:-.045em;white-space:nowrap}
+.desk-wordmark img{height:28px;width:auto}
+.desk-logo-night,[data-theme=dark] .desk-logo-day{display:none}
+[data-theme=dark] .desk-logo-night{display:block}
+.desk-mast nav{display:flex;align-items:center;gap:clamp(16px,4.6vw,60px)}
+.desk-mast nav [aria-current=page]{gap:6px}
+.desk-mast nav [aria-current=page]:after{content:"";background:var(--desk-accent);width:9px;height:9px;border-radius:50%}
+.desk-mast #deskSearch{width:44px;margin-left:-.9em}
+#deskSearch svg{width:26px;height:26px}
+#deskProfile{justify-self:end;min-width:38px}
+.reference-page #view :is(h1,h2,p,button,input,select,output){font-family:inherit}
+.reference-page #view h1{font-size:clamp(58px,8.25vw,100px);line-height:1.04;letter-spacing:-.048em;font-weight:665;margin:9px 0 34px}
+.reference-page #view h2{font-size:clamp(23px,2.66vw,32px);font-weight:690;letter-spacing:-.04em;line-height:1.15;margin:0 0 10px}
+.reference-page #view .desk-date,.reference-page #view .week-picker{color:var(--ink);font-size:clamp(16px,1.9vw,22px);font-weight:470;letter-spacing:-.035em;line-height:1.35;margin:0}
+.reference-page #view :is(.desk-task-name,.desk-add,.desk-subtle,.desk-check,.desk-play,.kcal-reading,#deskDaily){border:0;background:none;color:inherit;padding:0;box-shadow:none;border-radius:0;line-height:1.3}
+.desk-home{display:grid;grid-template-columns:minmax(0,41.6%) minmax(0,46.7%);gap:6.5%;padding:clamp(40px,4.4vw,74px) 2.65% 0;align-items:start}
+.desk-plan{padding-top:5px}
+.desk-plan-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+.reference-page #view .desk-plan-heading h2{margin:0}
+.desk-task-list{max-width:100%}
+.desk-task{display:flex;align-items:center;gap:clamp(8px,1.55vw,18px);min-height:clamp(58px,6.5vw,74px);font-size:clamp(17px,2.1vw,24px);line-height:1.32;letter-spacing:-.025em;overflow-wrap:anywhere}
+.desk-task+.desk-task{border-top:1px solid var(--desk-rule)}
+.reference-page #view .desk-task-name{font-size:inherit;font-weight:490;text-align:left;letter-spacing:inherit}
+.desk-task.done{color:var(--muted)}
+.desk-check{display:inline-grid;place-items:center;flex:0 0 36px;min-height:44px;margin-left:-5px}
+.desk-check i,.desk-add i{display:inline-grid;place-items:center;width:26px;height:26px;border:1.65px solid currentColor;border-radius:50%;color:var(--ink)}
+.done .desk-check i{background:var(--desk-accent);border-color:transparent;color:var(--on-desk)}
+.desk-check svg{width:18px;height:18px;stroke-width:2.4}
+.reference-page #view .desk-add{display:flex;align-items:center;justify-content:flex-start;gap:16px;margin-top:19px;font-size:clamp(16px,1.85vw,22px);font-weight:510;letter-spacing:-.03em}
+.desk-add i{width:32px;height:32px;color:var(--desk-accent)}
+.desk-add i svg{width:20px;height:20px}
+.reference-page #view :is(.desk-add,.desk-task-name,.desk-subtle,#deskDaily):hover{text-decoration:underline;text-underline-offset:4px}
+.desk-instrument{text-align:center}
+.desk-focus{max-width:510px;width:100%;justify-self:start;text-align:center}
+.desk-face{position:relative;aspect-ratio:1;width:100%;isolation:isolate}
+.desk-face canvas{width:100%;height:100%;display:block}
+.desk-face-copy{position:absolute;inset:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:clamp(16px,2.22vw,26px);line-height:1.2;font-weight:510;letter-spacing:-.035em;overflow-wrap:anywhere}
+.desk-face-copy strong#deskClock{font-variant-numeric:tabular-nums;font-size:clamp(54px,9.1vw,112px);font-weight:400;line-height:1.08;letter-spacing:-.052em}
+.desk-face-copy small{font:inherit;font-size:.88em;color:inherit}
+.reference-page #view .desk-play{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1vw,13px);position:absolute;top:100%;left:50%;transform:translate(-50%,calc(-1 * var(--play-size) / 2));--play-size:clamp(50px,6.3vw,73px);min-width:max-content}
+.desk-play span{width:var(--play-size);height:var(--play-size);display:grid;place-items:center;background:var(--desk-accent);color:var(--on-desk);border-radius:50%;box-shadow:0 4px 8px #0002;transition:transform .15s}
+.desk-play:hover span{transform:scale(1.045)}.desk-play:active span{transform:scale(.96)}
+.desk-play svg{width:48%;height:48%;stroke-width:2.1}
+.desk-play svg:has(path[d^="M8 5l"]){fill:currentColor;stroke-linejoin:round}
+.desk-play b,.reference-page #view .desk-caption button{font-size:clamp(16px,1.85vw,22px);font-weight:510;letter-spacing:-.035em}
+.desk-caption{margin-top:clamp(70px,7.8vw,99px)}
+.reference-page #view .desk-caption button{font-weight:430}
+.reference-page #view .desk-inline-form{display:flex;gap:8px;margin-top:9px}
+.fitness-tabs{display:flex;gap:clamp(18px,3.5vw,42px);align-items:center}
+.fitness-tabs a{display:grid;align-items:center;min-height:42px;position:relative;font-size:clamp(16px,1.85vw,21px);font-weight:490;letter-spacing:-.03em}
+.fitness-tabs a[aria-current=page]{font-weight:690}
+.fitness-tabs a[aria-current=page]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:currentColor}
+.fitness-body{padding-top:clamp(24px,2.6vw,36px)}
+.reference-page .fitness-body h1{margin-top:2px!important;margin-bottom:17px!important}
+.reference-page .fitness-body h1:first-child{font-size:clamp(54px,6.65vw,82px)!important;margin:0 0 5px!important}
+.fitness-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(42px,9vw,140px);margin-top:20px}
+.fitness-columns>section{min-width:0}
+.fitness-columns .desk-instrument{max-width:328px;margin:4px auto 0}
+.fitness-columns .desk-play{--play-size:58px!important}
+.fitness-columns .desk-caption{margin-top:70px}
+.workout-title{font-size:clamp(22px,3vw,36px);font-weight:550}
+.reference-page #view .kcal-reading{display:block;text-align:left;margin:6px 0 14px;font-weight:440;font-size:clamp(18px,2.4vw,28px);letter-spacing:-.045em}
+.kcal-reading strong{font:400 clamp(52px,7vw,84px)/1.2 'Desk Inter',sans-serif;letter-spacing:-.065em}
+.food-progress{width:100%;height:7px;display:block;appearance:none;border:0;border-radius:5px;overflow:hidden;background:var(--desk-rule);accent-color:var(--desk-accent)}
+.food-progress::-webkit-progress-bar{background:var(--desk-rule)}.food-progress::-webkit-progress-value{background:var(--desk-accent);border-radius:5px}
+.reference-page .protein-line{color:var(--ink);font-size:clamp(16px,1.9vw,22px);margin:9px 0 22px}.protein-line span{margin-left:14px}
+.food-line,.food-group summary,.agenda-item{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;padding:10px 2px;border-bottom:1px solid var(--desk-rule);font-size:clamp(17px,2.15vw,24px);letter-spacing:-.035em}
+.food-group summary,.date-select label{cursor:pointer}
+.food-item{display:flex;align-items:center;gap:6px;padding:8px 0}.food-item>div{flex:1}.food-item small,.agenda-item small{display:block}
+.reference-page #view h2.subhead{margin-top:clamp(28px,5vw,68px)}
+.reference-page .desk-empty,.reference-page #fitnessNotice,.reference-page #ffTodayNotice{font-size:15px;color:var(--muted);margin-block:9px;line-height:1.5}
+.reference-page #view .desk-subtle{display:inline-flex;align-items:center;justify-content:center;font-size:14px;min-height:44px;color:var(--muted);margin-top:4px}
+.date-select label{display:inline-flex;align-items:center;position:relative;font:inherit;min-height:44px}
+.date-select input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.date-select input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;cursor:pointer}
+.date-select label:focus-within{outline:2px solid var(--desk-accent)}
+.fitness-form{display:grid;gap:14px;padding-top:6px}
+.fitness-form label{color:var(--ink);font-size:clamp(16px,1.9vw,22px);font-weight:460;line-height:1.3;margin:0}
+.reference-page #view .fitness-form :is(input,select){border:0;border-bottom:1px solid var(--desk-field);border-radius:0;background:var(--paper);padding:6px 4px;color:var(--ink);font-size:clamp(17px,2.1vw,25px);width:100%;max-width:100%;min-height:44px}
+.food-portion,.meal-destination,.training-form label{display:flex;align-items:center;gap:15px}
+.food-portion{font-size:18px}.food-portion input{max-width:95px!important}
+.training-form label,.meal-destination{display:grid;grid-template-columns:30% minmax(0,1fr)}
+.fitness-form p{margin:0;color:var(--muted);font-size:16px}
+.fitness-form output{font-size:clamp(21px,2.65vw,32px);font-weight:560;letter-spacing:-.045em}
+.reference-page #view .fitness-submit,.reference-page #ffQuickForm button{justify-self:start;background:var(--desk-accent);color:var(--on-desk);border:0;border-radius:10px;padding:12px 22px;font-size:clamp(16px,1.85vw,22px);font-weight:620}
+.week-picker{display:flex;align-items:center;gap:8px}.week-picker button{width:44px;margin:0!important}
+.agenda-item{justify-content:start;align-items:baseline}.agenda-item time{width:32%;flex:none;text-transform:uppercase;font-size:.84em}.agenda-item small{font-size:.82em;color:var(--ink);margin-top:4px}
+.reference-page :focus-visible{outline:2px solid var(--desk-accent);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){
+ .reference-page .desk-mast{grid-template-columns:1fr auto;gap:0;min-height:0;padding-top:8px}
+ .desk-mast nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:6px}
+ #deskProfile{grid-column:2;grid-row:1}
+ .desk-home{display:flex;flex-direction:column;gap:26px;padding:24px 0 0}
+ .desk-plan,.desk-focus{width:100%}.desk-focus{align-self:center;max-width:340px}
+ .reference-page #view h1{margin:4px 0 20px}.desk-task{min-height:48px}
+ .desk-face-copy strong#deskClock{font-size:clamp(48px,17vw,70px)}
+ .desk-caption{margin-top:60px}
+ .fitness-columns{grid-template-columns:1fr;gap:32px;margin-top:20px}
+ .fitness-tabs{margin-top:12px}.fitness-body{padding-top:22px}
+ .fitness-columns .desk-instrument{max-width:300px}.fitness-columns .desk-face-copy{font-size:19px}
+ .fitness-form{max-width:none}.fitness-form label{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.desk-play span{transition:none}}
+
+
+.reference-page #view h1[tabindex="-1"]:focus{outline:none}
+@media(min-width:701px){.desk-mast nav{transform:translateX(2.6vw)}}
+.fitness-form .portion-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.fitness-form .portion-controls .meal-destination{display:flex;gap:8px;font-size:15px}
+.fitness-form .portion-controls .meal-destination select{font-size:16px;width:auto}
+.reference-page #view .food-portion input{width:78px}
+.training-form .time-and-length{display:flex;gap:12px;align-items:center}
+.training-form .time-and-length input[type=number]{width:65px}
+.training-form .time-and-length span{font-size:15px}
+@media(max-width:400px){.training-form .time-and-length{flex-wrap:wrap}}
+.reference-page #view h2{font-weight:625}
+.goal-columns,.period-tools{border-top:1px solid var(--desk-rule);padding-top:22px}
+.goal-columns form>select{margin-bottom:22px}
+.metric-field,.weight-action,.chart-labels{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.metric-field{font-size:20px;margin:10px 0;line-height:1.3}
+.metric-field span{width:49%;display:flex;align-items:center;gap:5px;padding-right:9px;border:1px solid var(--desk-rule);border-radius:7px}
+.metric-field input[type=number]{background:transparent;color:inherit;border:0;min-width:0;width:100%;font:inherit}
+.goal-columns .fitness-submit{margin-top:20px}.goal-columns select{background:var(--paper);color:inherit;font-size:19px}
+.progress-num{font-size:clamp(40px,5.6vw,72px);font-weight:650;letter-spacing:-.045em}
+.weight-action{margin:6px 0 20px}.reference-page #view [data-weight]{color:var(--desk-accent);font-weight:600}
+.period-tools{display:flex;align-items:center;gap:12px;border-top:none;border-bottom:1px solid var(--desk-rule);padding:12px 0 5px;font-size:clamp(14px,2vw,21px)}
+.period-tools span{flex:1}.reference-page #view .period-tools button{border:0;background:none;color:inherit;padding:4px;font:inherit}.period-tools [aria-pressed=true]{box-shadow:inset 0 -3px currentColor}
+.progress-page section{font-size:clamp(18px,2vw,25px)}.progress-page h3{font-size:22px;margin:30px 0 18px}.progress-page progress{margin-top:12px}
+.plot{display:flex;position:relative;align-items:flex-end;height:135px;gap:2%;padding-left:28px;margin:32px 0 44px;background:repeating-linear-gradient(to top,var(--desk-rule) 0 1px,transparent 1px 33.333%)}
+.plot-day{position:relative;flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.plot-day i{display:block;width:74%;background:var(--desk-accent);border-radius:3px 3px 0 0}
+.plot-day small{position:absolute;top:100%;margin-top:5px}.plot-axis{position:absolute;left:0;inset-block:-7px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)}
+.trend-chart{width:100%;height:auto;stroke:var(--dial-rim);stroke-width:2}.trend-chart circle{fill:var(--desk-accent);stroke:none}.chart-labels,.study-foot{font-size:16px}
+.space-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.space-links a{display:flex;align-items:center;gap:9px;min-height:48px}
+@media(max-width:480px){.period-tools{gap:4px;flex-wrap:wrap}.metric-field{font-size:17px}}
+
+/* Official workspace palette and typography, including dialogs and secondary pages. */
+.reference-page,.reference-welcome{--surface:var(--paper);--panel:var(--paper);--line:var(--desk-rule);--selected:color-mix(in srgb,var(--ink) 8%,var(--paper));--surface-alt:var(--selected);--sage:var(--selected);--forest:var(--desk-accent);--green:var(--desk-accent);--cta:var(--desk-accent);--progress:var(--desk-accent);--action:var(--desk-accent);--focus-accent:var(--desk-accent);--focus:var(--desk-accent);--on-cta:var(--on-desk);--on-forest:var(--on-desk);--font-display:var(--font-ui)}
+.reference-page #view:not(:is([data-page=dashboard],[data-page=today],[data-page=fitness],[data-page=diet],[data-page=explore])){padding-top:clamp(20px,3vw,44px)}
+.reference-page #view .heading{align-items:end;margin-bottom:28px}
+.reference-page #view .heading h1{font-size:clamp(38px,5.8vw,76px);margin:0;letter-spacing:-.052em}
+.reference-page #view .heading .eyebrow{display:none}
+.reference-page #view .heading p{font-size:15px}
+.reference-page #view .card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+.reference-page #view :is(.growth-help,.profile-account,.exam-overview,.growth-empty,.preparation-empty){background:var(--selected);color:var(--ink);border-radius:8px}
+.reference-page #view :is(.growth-help,.profile-account,.exam-overview) p{color:var(--muted)}
+.reference-page #view .heading button,.reference-page dialog button:not(.plain){border-radius:8px}
+.reference-welcome{display:grid;place-items:center;min-height:100svh;background:#fcf8f3;color:#10162b;font-family:'Desk Inter',system-ui,sans-serif}
+[data-theme=dark] .reference-welcome{background:#050505;color:#f7f5ed}
+.reference-welcome main.welcome{width:min(100%,560px);padding:32px;margin:auto;background:transparent;color:inherit}
+.reference-welcome .desk-wordmark{display:inline-flex;gap:10px;align-items:center;font-weight:700;margin-bottom:36px}
+.reference-welcome .welcome-primary{background:#d83917;color:white}
+[data-theme=dark] .reference-welcome .welcome-primary{background:#ffcf00;color:#101010}
+@media(max-width:700px){.reference-page #view .heading{align-items:start;flex-wrap:wrap}}
+
+#deskProfile[aria-current=page]{box-shadow:inset 0 -3px currentColor}
+.reference-page #view .desk-profile h1{font-size:clamp(44px,5.7vw,70px);margin:0 0 18px}
+body:has(.desk-profile) .topbar{border-bottom:1px solid var(--desk-rule)}
+body:has(.desk-profile) #deskProfile{border:3px solid var(--desk-accent);border-radius:50%;width:48px;height:48px;box-shadow:none}
+.desk-profile .fitness-tabs{border-bottom:1px solid var(--desk-rule);gap:16px}
+.desk-profile .fitness-tabs a{padding:0 12px 10px}
+.desk-profile .fitness-tabs a[aria-current=page]:after{background:var(--desk-accent);height:4px}
+.profile-spread{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:36px 0 24px}
+.profile-spread section+section{border-left:1px solid var(--desk-rule);padding-left:8%}
+.profile-spread label{display:block;margin:17px 0 0;font-size:16px;color:var(--muted)}
+.reference-page #view .profile-spread :is(input:not([type=checkbox]),select,output){display:block;width:100%;background:var(--paper);color:var(--ink);border:0;border-bottom:1px solid var(--desk-field);border-radius:0;padding:4px;min-height:44px;font-size:20px}
+.profile-pair{position:relative;display:block}.profile-pair small{position:absolute;right:32px;top:12px;background:var(--paper)}
+.profile-spread a,.profile-spread button.plain{display:block;margin-top:18px;padding:8px 0;border:0;background:none;color:var(--desk-accent);font-weight:600}
+.profile-spread .motivation-toggle{display:flex;justify-content:space-between;align-items:center;min-height:60px;color:var(--ink)}
+.motivation-toggle input{width:42px;height:23px;appearance:none;border-radius:20px;background:var(--desk-field);cursor:pointer}.motivation-toggle input:checked{background:var(--desk-accent)}.motivation-toggle input:before{content:"";display:block;background:white;border-radius:50%;width:17px;height:17px;margin:3px}.motivation-toggle input:checked:before{transform:translateX(19px)}
+@media(max-width:680px){.profile-spread{grid-template-columns:1fr;gap:24px}.profile-spread section+section{border-left:0;border-top:1px solid var(--desk-rule);padding:20px 0 0}.desk-profile .fitness-tabs{gap:0}}
+body:has(.session-stage) .topbar{display:none}
+.reference-page #view:has(.session-stage){padding:0}
+.reference-page .session-stage{position:relative;width:100%;max-width:none;min-height:100svh;margin:0;padding:0 0 16px;border:0;background:var(--paper);color:var(--ink);text-align:center;box-shadow:none;border-radius:0}
+.session-stage header{display:flex;justify-content:space-between;align-items:center;height:70px;font-size:22px;letter-spacing:-.035em;font-weight:550}
+.session-options{position:relative;text-align:start;z-index:2}.session-options summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}.session-options summary:before{content:'';width:12px;height:12px;background:var(--desk-accent);border-radius:50%}
+.session-options>div{position:absolute;right:0;top:100%;width:min(390px,84vw);padding:16px;max-height:70svh;overflow:auto;background:var(--paper);border:1px solid var(--desk-rule);border-radius:10px;box-shadow:0 8px 24px #0002}.session-options button{margin:3px}
+.reference-page #view .session-stage h1{font:690 clamp(28px,4.25vw,50px)/1.12 var(--font-ui);letter-spacing:-.04em;margin:16px auto 26px;max-width:32ch}
+.session-dial{width:min(82vw,61svh,480px);aspect-ratio:1;margin:auto;position:relative}
+.session-dial>svg{width:100%;height:100%;fill:none}.session-track{stroke:var(--desk-rule);stroke-width:2}.session-arc{stroke:var(--desk-accent);stroke-width:6;stroke-linecap:round}.session-dial line{stroke:var(--muted);stroke-width:1.4}
+.session-reading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}.session-reading em{font:italic 550 clamp(18px,2.9vw,33px)/1.25 Georgia,serif}.session-reading #clock{font:620 clamp(46px,min(9.6vw,15svh),114px)/1.1 var(--font-ui);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.reference-page #view .session-control{position:absolute;left:50%;top:97.6%;transform:translate(-50%,-30px);display:grid;justify-items:center;gap:7px;background:none;color:inherit;border:0;padding:0;min-width:110px;font:530 20px var(--font-ui)}
+.session-control i{width:60px;height:60px;background:var(--desk-accent);color:var(--on-desk);border-radius:50%;display:grid;place-items:center}.session-control svg{width:27px;height:27px;stroke-width:3}
+.session-stage footer{margin-top:62px}.reference-page #view .session-stage footer button{border:0;background:transparent;text-decoration:underline;text-underline-offset:5px;font-size:19px;color:inherit}

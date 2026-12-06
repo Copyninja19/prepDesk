@@ -132,10 +132,10 @@ window.addEventListener('focus',refreshStoredFocus);
 readFocus();
 function taskRows(items, full=false) {
  const focused=focusView().task?.id;
- return items.map((t,i)=>'<div class="row"><button class="plain" data-act="done" data-id="'+esc(t.id)+'" aria-label="Complete '+esc(t.title)+'">✓</button><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc(t.type+' · '+t.topic+' · '+t.minutes+' min')+'</small></div>'+btn(focused===t.id?'View focus':'Focus','focus',t.id)+(full?btn('Edit','editTask',t.id)+(i>0?'<button class="plain" data-act="up" data-id="'+esc(t.id)+'" aria-label="Move '+esc(t.title)+' up">↑</button>':'')+btn('Remove','removeTask',t.id):'')+'</div>').join('') || '<p>Your queue is clear.</p>';
+ return items.map((t,i)=>'<div class="row"><button class="plain" data-act="done" data-id="'+esc(t.id)+'" aria-label="Complete '+esc(t.title)+'">âœ“</button><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc(t.type+' Â· '+t.topic+' Â· '+t.minutes+' min')+'</small></div>'+btn(focused===t.id?'View focus':'Focus','focus',t.id)+(full?btn('Edit','editTask',t.id)+(i>0?'<button class="plain" data-act="up" data-id="'+esc(t.id)+'" aria-label="Move '+esc(t.title)+' up">â†‘</button>':'')+btn('Remove','removeTask',t.id):'')+'</div>').join('') || '<p>Your queue is clear.</p>';
 }
 function logRows(items,full=false) {
- return [...items].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>'<div class="row"><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc([t.type,t.topic,t.date,t.minutes?t.minutes+' min':''].filter(Boolean).join(' · '))+'</small>'+(t.notes?'<p>'+esc(t.notes)+'</p>':'')+'</div>'+(full?btn('Edit','editLog',t.id)+btn('Remove','removeLog',t.id):'')+'</div>').join('') || '<p>No activity logged for this period.</p>';
+ return [...items].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>'<div class="row"><div class="grow"><b>'+esc(t.title)+'</b><small>'+esc([t.type,t.topic,t.date,t.minutes?t.minutes+' min':''].filter(Boolean).join(' Â· '))+'</small>'+(t.notes?'<p>'+esc(t.notes)+'</p>':'')+'</div>'+(full?btn('Edit','editLog',t.id)+btn('Remove','removeLog',t.id):'')+'</div>').join('') || '<p>No activity logged for this period.</p>';
 }
 function render() {
  updateShell();
@@ -146,6 +146,8 @@ function render() {
  document.querySelector('.growth-focus-backdrop')?.remove();
  $('view').dataset.page=route;
  const activeLayer=route==='focus'&&focusView().active&&focusImmersive;setFocusSurfaces(activeLayer);
+ if(route==='profile' && location.hash!=='#profile/details'){renderDeskProfile();return}
+ if(typeof renderFitness==='function'&&renderFitness(route))return;
  if(typeof renderGrowth==='function'&&renderGrowth()||renderWorkspaces()||renderExtras())return;
  const screens={queue:renderPlanner,focus:renderGroveFocus,activity:()=>renderGroveInsights('activity'),insights:renderGroveInsights,settings:renderGroveSettings};
  $('view').innerHTML=screens[route]?screens[route]():renderToday(new Date());
@@ -171,7 +173,7 @@ function newSession(task=null,goal=null,minutes=task?.minutes??duration,mode=foc
   ...(goal?{goalId:goal.id,goal:{id:goal.id,title:goal.title}}:{}),mode,
   ...(mode==='stopwatch'?{elapsedMs:0,runningSince:Date.now(),deadline:0,remainingMs:minutes*60000}:{deadline:Date.now()+minutes*60000,remainingMs:minutes*60000})};
 }
-async function timerAction(act,task){
+async function timerAction(act,task,idleMode='countdown'){
  const expected=session;
  return await withFocusLock(()=>{
   if(expected?.id!==session?.id||expected?.deadline!==session?.deadline||expected?.runningSince!==session?.runningSince)return;
@@ -189,7 +191,7 @@ async function timerAction(act,task){
   }else if(!session){
    focusImmersive=true;
    const setup=location.hash==='#focus';
-   storeFocus(newSession(setup?state.queue.find(row=>row.id===focusTaskId):null,setup?growthView().goals.find(goal=>goal.id===focusGoalId):null,duration,setup?focusMode:'countdown'));
+   storeFocus(newSession(setup?state.queue.find(row=>row.id===focusTaskId):null,setup?growthView().goals.find(goal=>goal.id===focusGoalId):null,duration,setup?focusMode:idleMode));
   }else{
    const running=session.mode==='stopwatch'?session.runningSince:session.deadline;
    if(!running&&Array.isArray(session.segments)&&session.segments.length>=256){
@@ -233,7 +235,7 @@ function openEditor(mode,item={},options={}){
  const editing=Boolean(item.id);
  const entryId=item.id||options.sessionId||(options.complete?completionId(options.taskId):uid());
  const boundTask=state.queue.find(t=>t.id===options.taskId);
- $('formTitle').textContent=task?(editing?'Edit task':'Add next task'):options.complete?'Complete task':options.sessionId?'Log focus session':editing?'Edit activity':'Log activity';
+ $('formTitle').textContent=task?(editing?'Edit task':'Create task'):options.complete?'Complete task':options.sessionId?'Log focus session':editing?'Edit activity':'Log activity';
  const activityFields='<label>Area<select name="type">'+[...new Set([...((workspaceEntries['prep-desk-growth-v3']?growth:growthDefaults(workspaceEntries)).categories.map(c=>c.name)),...(item.type?[item.type]:[])])].map(t=>'<option '+(t===item.type?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
  '<label>Topic or project<input name="topic" required maxlength="80" placeholder="Reading, a project, interview practice" value="'+esc(item.topic)+'"></label>'+
  '<label>Title<input name="title" required maxlength="140" value="'+esc(item.title)+'"></label>'+
@@ -241,12 +243,12 @@ function openEditor(mode,item={},options={}){
  '<div class="form-columns"><label>Plan date (optional)<input name="plannedDate" type="date" value="'+esc(item.plannedDate||'')+'"></label><label>Start time (optional)<input name="startTime" type="time" value="'+esc(item.startTime||'')+'"></label></div>'+
  '<label for="taskPriority">Priority</label><select id="taskPriority" name="priority">'+[['normal','Normal'],['high','High'],['low','Low']].map(([value,label])=>'<option value="'+value+'" '+(value===(item.priority||'normal')?'selected':'')+'>'+label+'</option>').join('')+'</select>':
  '<label>Date<input name="date" type="date" required max="'+dateKey(new Date())+'" value="'+esc(item.date||dateKey(new Date()))+'"></label>'+
- (options.sessionId?'<p>Elapsed when opened · '+formatClock(options.elapsed)+'</p>':'')+
+ (options.sessionId?'<p>Elapsed when opened Â· '+formatClock(options.elapsed)+'</p>':'')+
  '<label>Minutes spent (optional)<input name="minutes" type="number" min="0" max="1440" value="'+esc(item.minutes??'')+'"></label><label>Notes (optional)<textarea name="notes" maxlength="1000">'+esc(item.notes)+'</textarea></label>'+
  (options.complete?'<p>Saving this activity completes the task and removes it from your queue.</p>':
   boundTask?'<label class="check"><input type="checkbox" id="finishTask" data-task="'+esc(boundTask.id)+'"> Also complete this task</label>':''));
  const categories=[...new Set(['General',...((workspaceEntries['prep-desk-growth-v3']?growth:growthDefaults(workspaceEntries)).categories.map(c=>c.name)),...(item.type?[item.type]:[])])];
- const taskFields='<label>Title<input name="title" required maxlength="140" autofocus placeholder="A clear, doable action" value="'+esc(item.title)+'"></label><details class="focus-task-details"><summary>Goal, dates & details</summary>'+
+ const taskFields='<label>Title<input name="title" required maxlength="140" autofocus placeholder="Task name" value="'+esc(item.title)+'"></label><details class="focus-task-details"><summary>Goal, dates & details</summary>'+
   (typeof growthTaskGoalOptions==='function'?'<label>Primary goal (optional)<select name="taskGoal">'+growthTaskGoalOptions(item.id)+'</select><small>Changing this replaces open goal associations.</small></label>':'')+
   '<div class="form-columns"><label>Deadline (optional)<input name="deadline" type="date" value="'+esc(item.deadline||'')+'"></label><label>Priority<select name="priority" aria-label="Priority">'+['normal','high','low'].map(value=>'<option value="'+value+'" '+(value===(item.priority||'normal')?'selected':'')+'>'+value[0].toUpperCase()+value.slice(1)+'</option>').join('')+'</select></label></div>'+
   '<label>Area<select name="type">'+categories.map(value=>'<option '+(value===(item.type||'General')?'selected':'')+'>'+esc(value)+'</option>').join('')+'</select></label><label>Topic or project<input name="topic" maxlength="80" value="'+esc(item.topic||'General')+'"></label><label>Focus duration (minutes)<input name="minutes" type="number" min="1" max="1440" required value="'+esc(item.minutes??readLocal('prep-desk:focus-default',10))+'"></label><div class="form-columns"><label>Plan date (optional)<input name="plannedDate" type="date" value="'+esc(item.plannedDate||'')+'"></label><label>Start time (optional)<input name="startTime" type="time" value="'+esc(item.startTime||'')+'"></label></div></details>';
@@ -283,7 +285,7 @@ function openEditor(mode,item={},options={}){
    const list=task?state.queue:state.logs;
    const index=list.findIndex(row=>row.id===entry.id);
    if(editing&&index>=0&&JSON.stringify(list[index])!==expectedRecord){$('editorNotice').textContent='This record changed while you were editing it. Reopen it to review the latest version.';return}
-   if(task&&taskGoal!==initialTaskGoal&&associationSnapshot()!==expectedAssociations){$('editorNotice').textContent='This task’s goal associations changed. Reopen it before choosing a different goal.';return}
+   if(task&&taskGoal!==initialTaskGoal&&associationSnapshot()!==expectedAssociations){$('editorNotice').textContent='This taskâ€™s goal associations changed. Reopen it before choosing a different goal.';return}
    if(task&&taskGoal!==initialTaskGoal&&taskGoal&&!growthView().goals.some(goal=>goal.id===taskGoal)){$('editorNotice').textContent='This goal changed or was removed. Choose another goal before saving.';return}
    if(editing&&index<0){
     $('editorNotice').textContent='This record was removed while you were editing it.';
@@ -317,7 +319,7 @@ function openEditor(mode,item={},options={}){
    if(options.sessionId)await withFocusLock(persist);else await persist();
   }finally{saving=false}
  };
- $('dialog').showModal();
+ openEntrySheet();
 }
 $('form').onsubmit=e=>{e.preventDefault();submitForm()};
 $('cancel').onclick=()=>$('dialog').close();
@@ -463,7 +465,7 @@ function focusFirstEditTarget(){
   if(!Number.isInteger(dailyTargetMinutes)||dailyTargetMinutes<1||dailyTargetMinutes>1440||!Number.isInteger(breakMinutes)||breakMinutes<0||breakMinutes>60)return;
   savingTarget=true;try{growth.focusSettings={dailyTargetMinutes,breakMinutes};expected=JSON.stringify(growth.focusSettings);if(!save()||!await workspaceSettled()||owner!==currentTimerKey()||blocked||conflict||deleting){$('editorNotice').textContent='Changes are pending. Check workspace sync and recovery.';return}$('dialog').close();render()}finally{savingTarget=false}
  };
- $('dialog').showModal();
+ openEntrySheet();
 }
 
 let focusBreakDeadline=0,focusBreakInterval=0;
@@ -472,3 +474,9 @@ function focusFirstStartBreak(){
  focusBreakDeadline=Date.now()+minutes*60000;clearInterval(focusBreakInterval);focusBreakInterval=setInterval(()=>{const node=document.querySelector('[data-break-clock]');if(node)node.textContent=formatClock(Math.max(0,Math.ceil((focusBreakDeadline-Date.now())/1000)));if(!focusBreakDeadline||Date.now()>=focusBreakDeadline){focusBreakDeadline=0;clearInterval(focusBreakInterval);render()}},1000);render();
 }
 
+
+function openEntrySheet(){
+ const title=$('formTitle').textContent;
+ $('form').querySelector('.actions button:last-child').textContent=['Create task','Log activity','Log food'].includes(title)?title:'Save';
+ $('dialog').showModal();
+}

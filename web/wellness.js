@@ -82,7 +82,7 @@ function renderExtras(){
   const done=subject?.units.filter(u=>u.done).length||0, count=subject?.units.length||0;
   const next=subject?.units.find(u=>!u.done);
   const subjectExams=subject?exams.filter(x=>x.subject===subject.id):[];
-  $('view').innerHTML='<div class="grove-exams">'+title('Exams','Know what is covered, and what comes next.',extraBtn('＋ Add exam','exam','',''))+
+  $('view').innerHTML='<div class="grove-exams">'+title('Exams','Know what is covered, and what comes next. <a class="text-link" href="#library" data-work="openDueNotes">Review due notes</a>',extraBtn('＋ Add exam','exam','',''))+
    '<div class="preparation-grid"><aside class="subject-rail" aria-label="Subjects"><div class="barhead"><h2>Subjects</h2>'+extraBtn('＋ Add subject','subject','','')+'</div><div class="subject-items">'+
    (extras.subjects.map(s=>'<div class="subject-entry '+(s.id===subject?.id?'selected':'')+'"><a class="subject-link" href="#exams/'+esc(s.id)+'" '+(s.id===subject?.id?'aria-current="page"':'')+'><b>'+esc(s.title)+'</b><small>'+s.units.filter(u=>u.done).length+' / '+s.units.length+' syllabus items complete</small></a><div class="subject-controls">'+extraBtn('Edit','subject',s.id)+extraBtn('Remove','removeSubject',s.id)+'</div></div>').join('')||'<p>Add a subject to build its syllabus checklist.</p>')+'</div></aside><div class="syllabus-pane">'+
    (subject?'<div class="exam-overview"><span class="eyebrow">Subject preparation</span><h2>'+esc(subject.title)+'</h2><p>'+(subjectExams.length?subjectExams.map(x=>esc([fmt(new Date(x.date+'T12:00:00'),{weekday:'short',day:'numeric',month:'long'}),x.time,x.location].filter(Boolean).join(' · '))).join('<br>'):'No exam date set for this subject.')+'</p></div><div class="syllabus-progress"><progress aria-label="Syllabus completion" max="'+(count||1)+'" value="'+done+'"></progress><div><span>'+done+' / '+count+' completed</span><small>Coverage, based on your checklist</small></div></div><div class="barhead"><h2>Syllabus and revision</h2>'+extraBtn('＋ Add syllabus item','unit',subject.id,'')+'</div><div class="syllabus-list">'+
@@ -130,7 +130,7 @@ function extraEditor(label,fields,handler){
    $('extraEditorNotice').textContent=error.message;
   }finally{saving=false}
  };
- $('dialog').showModal();
+ openEntrySheet();
 }
 function upsert(items,id,data){
  const recordId=id||extraCreatedId;
@@ -181,7 +181,7 @@ async function extraAction(action){
  if(mode==='meal'){
   const meal=extras.meals.find(m=>m.id===id)||{}, date=dietDay||dateKey(new Date());
   const recent=[...new Set([...extras.meals].reverse().filter(m=>/^\d+$/.test(m.food)&&foods[Number(m.food)]).map(m=>String(Number(m.food))))].slice(0,5);
-  extraEditor(id?'Edit food':'Add food',menu('Meal','group',groups.map(g=>[g,g]),meal.group)+input('Date','date',meal.date||date,'required type="date" max="'+dateKey(new Date())+'"')+
+  extraEditor(id?'Edit food':'Log food',menu('Meal','group',groups.map(g=>[g,g]),meal.group)+input('Date','date',meal.date||date,'required type="date" max="'+dateKey(new Date())+'"')+
    input('Find a food','foodSearch','','type="search" placeholder="Search rice, dal, paneer…" autocomplete="off"')+
    (recent.length?'<div class="recent-foods"><span>Recent foods</span>'+recent.map(food=>'<button type="button" class="plain" data-recent-food="'+food+'">'+esc(foods[Number(food)].slice(0,2).join(' · '))+'</button>').join('')+'</div>':'')+
    menu('Food','food',[['','Select food'],...foods.map((f,i)=>[i,f[0]+' · '+f[1]]),...(meal.food&&meal.food!=='custom'&&!foods.some((_,i)=>String(i)===meal.food)?[[meal.food,meal.title+' · '+meal.serving]]:[]),['custom','Custom food']],meal.food)+

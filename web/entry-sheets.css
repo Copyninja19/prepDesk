@@ -1,0 +1,31 @@
+/* Common entry sheet. Native dialog retains focus trapping and Escape dismissal. */
+:root { --sheet:#fcf8f2; --sheet-ink:#12182b; --sheet-rule:#c6c0b9; --sheet-accent:#c83929; --sheet-on:#fff }
+html[data-theme="dark"] { --sheet:#1b1b1e; --sheet-ink:#f7f3eb; --sheet-rule:#56565a; --sheet-accent:#ffda39; --sheet-on:#181818 }
+dialog#dialog {
+ box-sizing:border-box; position:fixed; inset:0; margin:auto; width:min(480px,94vw); max-height:88dvh;
+ padding:0; border:0; border-radius:22px; background:var(--sheet); color:var(--sheet-ink); box-shadow:0 18px 68px #0004;
+}
+#dialog::backdrop {background:#19162088}
+#dialog #form {display:flex;flex-direction:column;position:relative;gap:18px; padding:32px 24px 18px}
+#dialog #formTitle {margin:0;padding-right:38px;font-size:clamp(26px,4vw,34px);letter-spacing:-.04em;line-height:1.16}
+#dialog #fields {display:grid;gap:12px}
+#dialog #fields label {color:inherit;font-weight:550}
+#dialog #fields :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {min-height:44px;color:inherit;background-color:transparent;border:1px solid var(--sheet-rule);border-radius:8px;padding:8px 12px;font:inherit}
+#dialog #cancel {position:absolute;right:10px;top:7px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font-size:25px;font-weight:400}
+#dialog #form .actions {margin-top:auto;display:block}
+#dialog #form .actions button:last-child {width:100%;min-height:48px;background:var(--sheet-accent);color:var(--sheet-on);border:0;border-radius:13px;font:600 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:600}
+@media(max-width:600px){
+ dialog#dialog {inset:auto 0 0;width:100%;max-width:none;margin:0;border-radius:24px 24px 0 0;max-height:94dvh}
+ #dialog #form {min-height:min(70dvh,520px);box-sizing:border-box;padding:46px 20px max(18px,env(safe-area-inset-bottom))}
+ #dialog #form::before {content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:46px;height:4px;background:var(--sheet-rule);border-radius:3px}
+}
+/* Use the browser's accessible picker, with themed option surfaces where supported. */
+@supports (appearance:base-select){
+ body select:not([multiple]):not([size]), body select:not([multiple]):not([size])::picker(select) {appearance:base-select}
+ body select::picker(select) {background:var(--sheet);color:var(--sheet-ink);border:1px solid var(--sheet-rule);border-radius:12px;padding:5px 0;margin-block:5px;box-shadow:0 8px 24px #0002;max-height:40dvh}
+ body select::picker-icon {color:inherit;content:"⌄"}
+ body select:open {border-bottom-color:var(--sheet-accent)}
+ body select option {min-height:42px;padding:9px 14px;color:var(--sheet-ink);background:var(--sheet)}
+ body select option:checked,body select option:hover {background:color-mix(in srgb,var(--sheet-accent) 12%,var(--sheet))}
+ body select option::checkmark {order:1;margin-left:auto;color:var(--sheet-accent)}
+}

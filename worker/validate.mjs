@@ -48,14 +48,31 @@ function wellness(value) {
   if(value.interviews!==undefined&&!records(value.interviews,n=>text(n.company,100,true)&&text(n.round,140,true)&&date(n.date)&&
     (n.time===''||typeof n.time==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(n.time))&&
     ['Scheduled','Completed','Cancelled'].includes(n.status)&&text(n.notes,4000)))return false;
+  const mealGroup = group => ['Breakfast','Lunch','Dinner','Snack'].includes(group);
+  const foodPortion = meal => object(meal) && typeof meal.food === 'string' && /^(custom|\d{1,2})$/.test(meal.food) &&
+    text(meal.title,100,true) && text(meal.serving,100,true) && number(meal.quantity,.01,10000) &&
+    Array.isArray(meal.nutrients) && meal.nutrients.length === 4 && meal.nutrients.every(n=>number(n,0,10000));
+  if(value.savedMeals!==undefined && !records(value.savedMeals, meal=>text(meal.title,100,true) && mealGroup(meal.group) &&
+    Array.isArray(meal.items) && meal.items.length>0 && meal.items.every(foodPortion)))return false;
+  if(value.nutritionTargets!==undefined && (!object(value.nutritionTargets) ||
+    !integer(value.nutritionTargets.kcal,1,20000) || !integer(value.nutritionTargets.protein,1,1000)))return false;
+  if(value.workouts!==undefined && !records(value.workouts,w=>text(w.title,100,true) && date(w.date) &&
+    typeof w.time==='string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(w.time) &&
+    integer(w.minutes,1,1440) && ['once','weekly'].includes(w.repeat)))return false;
+  if(Array.isArray(value.workoutRuns) && value.workoutRuns.filter(r=>r && r.ended===null).length>1)return false;
+  if(value.personal!==undefined){const p=value.personal;if(!object(p)||!(p.birth===''||date(p.birth))||!['','Sedentary','Lightly active','Moderately active','Very active'].includes(p.level)||!(p.cm===null||number(p.cm,0.1,300)))return false}
+  if(value.profileOptions!==undefined){const p=value.profileOptions;if(!object(p)||!['kg','lb'].includes(p.weightUnit)||!['cm','in'].includes(p.heightUnit)||typeof p.motivation!=='boolean')return false}
+  if(value.weights!==undefined&&!records(value.weights,w=>date(w.date)&&number(w.kg,0.1,1000)))return false;
+  if(value.fitnessGoal!==undefined&&!['Build muscle','Maintain fitness','Improve endurance','Manage weight'].includes(value.fitnessGoal))return false;
+  if(value.weeklyMinutes!==undefined&&!integer(value.weeklyMinutes,1,10080))return false;
+  const workoutIds = new Set((value.workouts||[]).map(w=>w.id));
+  if(value.workoutRuns!==undefined && !records(value.workoutRuns,r=>workoutIds.has(r.workoutId) && date(r.date) &&
+    r.id===r.workoutId+'_'+r.date && integer(r.started,1,8640000000000000) &&
+    (r.ended===null || integer(r.ended,r.started,8640000000000000))))return false;
   return records(value.exams, exam => subjects.has(exam.subject) && date(exam.date) &&
     (exam.time == null || exam.time === '' || (typeof exam.time === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(exam.time))) &&
     text(exam.location ?? '',100)) &&
-    records(value.meals, meal => date(meal.date) && ['Breakfast','Lunch','Dinner','Snack'].includes(meal.group) &&
-      typeof meal.food === 'string' && /^(custom|\d{1,2})$/.test(meal.food) &&
-      text(meal.title,100,true) && text(meal.serving,100,true) && number(meal.quantity,.01,10000) &&
-      Array.isArray(meal.nutrients) && meal.nutrients.length === 4 &&
-      meal.nutrients.every(value => number(value,0,10000)));
+    records(value.meals, meal => date(meal.date) && mealGroup(meal.group) && foodPortion(meal));
 }
 
 function validEntries(entries) {

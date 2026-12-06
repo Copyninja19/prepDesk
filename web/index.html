@@ -20,19 +20,22 @@
 <link rel="stylesheet" href="/focus-first.css">
 <title>Prep Desk</title>
 <script src="/preferences.js"></script>
-</head>
+<link rel="stylesheet" href="/instrument.css"><link rel="stylesheet" href="/desk-reference.css"><link rel="stylesheet" href="/entry-sheets.css"><link rel="stylesheet" href="/buttons.css"></head>
 <body>
 <a class="skip-link" href="#view">Skip to workspace</a>
-<aside class="sidebar" aria-label="Desktop sidebar">
+<aside id="desktopSidebar" class="sidebar" aria-label="Desktop sidebar">
 <a class="brand" href="#dashboard"><img class="brand-icon" src="/icon-192.png" alt="" width="28" height="28"><span>Prep Desk.</span></a>
 <nav id="desktopNav" aria-label="Workspace"></nav>
 <footer><a class="profile-link" href="#profile"><strong id="initials" aria-hidden="true"></strong><span id="displayName">My profile</span></a></footer>
 </aside>
 <main>
-<header class="topbar"><button class="plain icon-button" id="sidebarToggle" aria-label="Collapse sidebar" aria-expanded="true" hidden></button><span class="workspace-crumb" id="workspaceCrumb">Workspace</span>
+<header class="topbar"><div class="desk-mast" hidden>
+<a class="desk-wordmark" href="#dashboard"><img class="desk-logo-day" src="/desk-mark-day.png" alt=""><img class="desk-logo-night" src="/desk-mark-night.png" alt="">Prep Desk</a>
+<nav aria-label="Main workspace"><a href="#dashboard">Tasks</a><a href="#focus">Focus</a><a href="#fitness">Fitness</a><a href="#explore">Explore</a><button type="button" id="deskSearch" aria-label="Search workspace"></button></nav>
+<a href="#profile" id="deskProfile" aria-label="Profile"></a></div><button class="plain icon-button" id="sidebarToggle" aria-label="Open sidebar" aria-controls="desktopSidebar" aria-expanded="false" hidden></button><span class="workspace-crumb" id="workspaceCrumb">Workspace</span><nav class="today-shortcuts" aria-label="Quick navigation"><a href="#focus">Focus</a><a href="#goals">Goals</a></nav>
 <a class="mobile-brand" href="#dashboard" aria-label="Prep Desk home"><img class="brand-icon" src="/icon-192.png" alt="" width="28" height="28"><span>Prep Desk.</span></a>
 <div id="syncBar"><span class="storage" role="status">Connecting to your workspace…</span></div>
-<div class="top-actions"><button class="plain" data-open-search hidden aria-label="Search workspace">Search</button><a href="#focus" data-focus-return hidden></a><button type="button" class="plain icon-button" id="focusPause" data-act="timer" hidden></button><button type="button" id="themeToggle" aria-label="Switch theme" class="plain" hidden></button><button type="button" id="log" aria-label="Log activity" hidden><span aria-hidden="true">＋</span> <span class="log-label">Log activity</span></button></div>
+<div class="top-actions"><button class="plain" data-open-search hidden aria-label="Search workspace">Search</button><a href="#focus" data-focus-return hidden></a><button type="button" class="plain icon-button" id="focusPause" data-act="timer" hidden></button><button type="button" id="themeToggle" aria-label="Switch theme" class="plain" hidden></button><button type="button" id="log" class="pd-btn pd-btn--secondary" aria-label="Log activity" hidden><span aria-hidden="true">＋</span> <span class="log-label">Log activity</span></button></div>
 </header>
 <section class="card recovery" id="recovery" tabindex="-1" aria-labelledby="recovery-title" hidden>
 <h2 id="recovery-title">Recover unsynced edits</h2>
@@ -40,11 +43,11 @@
 <div class="recovery-actions" data-recovery-controls></div>
 </section>
 <div id="date" hidden></div>
-<div id="view" tabindex="-1"><div class="boot-state" role="status"><span></span><span></span><span></span><p>Opening your workspace…</p></div></div>
+<div id="view" tabindex="-1"><div class="boot-state" role="status"><p>Opening your workspace…</p></div></div>
 </main>
 <nav class="bottom-nav" id="mobileNav" aria-label="Mobile workspace"></nav>
-<dialog id="moreMenu" aria-labelledby="moreTitle"><div class="barhead"><h2 id="moreTitle">More</h2><button class="plain" id="closeMore" aria-label="Close menu">✕</button></div><nav id="moreNav" aria-label="More pages"></nav></dialog>
-<dialog id="dialog" aria-labelledby="formTitle"><form id="form"><h2 id="formTitle"></h2><div id="fields"></div><div class="actions"><button type="button" class="plain" id="cancel">Cancel</button><button>Save</button></div></form></dialog>
+<dialog id="moreMenu" aria-labelledby="moreTitle"><div class="barhead"><h2 id="moreTitle">More</h2><button class="plain" id="closeMore" aria-label="Close menu">✕</button></div><nav id="moreNav" aria-label="More pages"></nav><button id="deskThemeSwitch" type="button" class="plain">Switch theme</button></dialog>
+<dialog id="dialog" aria-labelledby="formTitle"><form id="form"><h2 id="formTitle"></h2><div id="fields"></div><div class="actions"><button type="button" class="plain" id="cancel" aria-label="Close editor">×</button><button>Save</button></div></form></dialog>
 <dialog id="searchDialog" aria-labelledby="searchTitle"><div class="barhead"><h2 id="searchTitle">Search workspace</h2><button class="plain" data-close-search aria-label="Close search">✕</button></div><label for="globalQuery">Search all records</label><input type="search" id="globalQuery" autocomplete="off"><p id="searchCount" role="status">Search tasks, notes, interviews, subjects and food logs.</p><div id="searchResults"></div><p class="search-hint">Ctrl / ⌘ K opens search. Escape closes it.</p></dialog>
 <script src="/growth-model.js"></script>
 <script src="/planning.js"></script>

@@ -21,7 +21,7 @@ let busy=false;
 let deleting=false;
 let blocked=false;
 let durable=true;
-let statusMessage='Connecting to your account…';
+let statusMessage='Connecting to your accountâ€¦';
 
 function setWorkspaceStatus(message,state='saved'){
  statusMessage=message;
@@ -154,7 +154,7 @@ function mergeGuestEntries(base,mine,saved){
    if(!left||!right)return ambiguous;
    dataset={};
    for(const field of new Set([...Object.keys(before),...Object.keys(left),...Object.keys(right)])){
-    const optionalRows=['practice','interviews'].includes(field);
+    const optionalRows=['practice','interviews','workouts','workoutRuns','weights','savedMeals'].includes(field);
     const values=[before[field],left[field],right[field]].map(value=>optionalRows?(value??[]):value);
     let value=chooseChange(...values);
     if(value===ambiguous&&values.every(Array.isArray)){
@@ -164,6 +164,7 @@ function mergeGuestEntries(base,mine,saved){
     if(value!==undefined)dataset[field]=value;
    }
    // Removing a subject alongside an exam addition must preserve the two complete versions.
+   if(key===syncKeys[1]&&(dataset.workoutRuns||[]).filter(r=>!r.ended).length>1)return ambiguous;
    if(key===syncKeys[1]&&dataset.exams.some(exam=>!dataset.subjects.some(s=>s.id===exam.subject)))return ambiguous;
   }
   if(dataset!==undefined)result[key]=dataset;
@@ -221,7 +222,7 @@ function commitGuest(){
   }
   clearDraft();
   refreshGuest();
-  setWorkspaceStatus('Guest mode · Saved in this browser.');
+  setWorkspaceStatus('Guest mode Â· Saved in this browser.');
   return true;
  }).catch(error=>{
   setWorkspaceStatus('Guest edits need attention. Download your draft or retry. '+error.message,'unavailable');
@@ -279,7 +280,7 @@ function needAttention(latest){
 async function sendWorkspace(){
  if(guestMode||blocked||busy||!draft||conflict)return;
  busy=true;
- setWorkspaceStatus(durable?'Syncing changes…':'Syncing changes. Download your draft before leaving. Browser storage is unavailable.',durable?'pending':'unavailable');
+ setWorkspaceStatus(durable?'Syncing changesâ€¦':'Syncing changes. Download your draft before leaving. Browser storage is unavailable.',durable?'pending':'unavailable');
  try{
   while(draft){
    draft.flight ??= {revision:draft.base.revision,generation:draft.base.generation,
@@ -395,7 +396,7 @@ async function deleteWorkspace(){
  const knownDrafts=savedDrafts();
  const locked=[document.getElementById('view'),document.querySelector('.top-actions'),document.getElementById('recovery')];
  for(const element of locked)element.inert=true;
- setWorkspaceStatus('Deleting workspace…','pending');
+ setWorkspaceStatus('Deleting workspaceâ€¦','pending');
  const deletion={revision:remote.revision,generation:remote.generation,mutation:crypto.randomUUID()};
  try{
   let result;
@@ -446,7 +447,7 @@ function showRecovery(){
   },'prep-desk-recovery.json'));
   if(!busy&&!blocked&&draft.base.generation===conflict.generation){
    button('Replace saved with my draft',()=>{
-    if(!confirm('Replace the saved workspace with your draft? Download both versions first if you need to keep the other device’s changes.'))return;
+    if(!confirm('Replace the saved workspace with your draft? Download both versions first if you need to keep the other deviceâ€™s changes.'))return;
     draft.base=snapshot(conflict);
     draft.flight=null;
     draft.conflict=null;
@@ -468,14 +469,14 @@ function showRecovery(){
  }
  for(const [key,saved] of others){
   const date=new Date(saved.changedAt).toLocaleString();
-  button('Download draft · '+date,()=>downloadData(saved.entries,'prep-desk-draft.json'));
+  button('Download draft Â· '+date,()=>downloadData(saved.entries,'prep-desk-draft.json'));
   if(!busy&&!draft&&!blocked&&remote&&saved.base.generation===remote.generation){
-   button('Open draft · '+date,()=>{
+   button('Open draft Â· '+date,()=>{
     try{sessionStorage.setItem(resumeKey,key);location.reload()}
     catch{setWorkspaceStatus('Could not open this draft. You can still download it.')}
    });
   }
-  button('Discard draft · '+date,()=>{
+  button('Discard draft Â· '+date,()=>{
    if(confirm('Remove this local draft?')){removeLocal(key);showRecovery()}
   });
  }
@@ -513,7 +514,7 @@ async function startWorkspace(){
   workspaceEntries=draft?.entries??remote.entries;
   conflict=draft?.conflict??null;
   if(conflict)needAttention(remote);
-  else setWorkspaceStatus('Guest mode · Records stay in this browser.');
+  else setWorkspaceStatus('Guest mode Â· Records stay in this browser.');
  }else{
   try{
    if(!scope)throw Error('Sign in to open your workspace.');
@@ -533,7 +534,7 @@ async function startWorkspace(){
    else void sendWorkspace();
   }else setWorkspaceStatus('Workspace saved.');
  }
- for(const file of ['wellness','workspaces','intelligence','experience','growth','focus-ledger','app','focus-first-today','shell','onboarding']){
+ for(const file of ['wellness','workspaces','intelligence','experience','growth','focus-ledger','app','focus-first-today','reference-desk','fitness','progress','profile','shell','onboarding']){
   await new Promise((resolve,reject)=>{
    const script=document.createElement('script');
    script.src='/'+file+'.js';

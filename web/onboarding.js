@@ -46,12 +46,12 @@ function renderOnboarding(){
  const section=document.createElement('section');section.id='deskOnboarding';section.className='desk-onboarding';section.dataset.owner=owner;section.setAttribute('aria-labelledby','onboardingTitle');
  $('view').before(section);
  if(onboardingHasRecords()){
-  section.dataset.step='invitation';section.innerHTML='<div class="onboarding-invitation"><div><h2 id="onboardingTitle">A desk that fits your life</h2><p>Organize your areas around what matters to you. Your records stay in place.</p></div><div class="onboarding-actions"><button type="button" class="plain" data-onboarding-open>Choose areas</button><button type="button" class="plain" data-onboarding-skip aria-label="Dismiss workspace invitation">Dismiss</button></div></div>';
+  section.dataset.step='invitation';section.innerHTML='<div class="onboarding-invitation"><div><h2 id="onboardingTitle">A desk that fits your life</h2><p>Organize your areas around what matters to you. Your records stay in place.</p></div><div class="onboarding-actions"><button type="button" class="plain pd-btn pd-btn--secondary pd-btn--sm" data-onboarding-open>Choose areas</button><button type="button" class="plain pd-btn pd-btn--quiet pd-btn--sm" data-onboarding-skip aria-label="Dismiss workspace invitation">Dismiss</button></div></div>';
   section.querySelector('[data-onboarding-open]').onclick=()=>openOnboardingChoices(section);
   section.querySelector('[data-onboarding-skip]').onclick=dismissOnboarding;
  }else {
   section.dataset.step='welcome';
-  section.innerHTML='<div class="onboarding-invitation"><div><h2 id="onboardingTitle">Make this desk yours</h2><p>Choose areas for studying, work or everyday life. You can also start with a task below.</p></div><div class="onboarding-actions"><button type="button" class="plain" data-onboarding-open>Choose areas</button><button type="button" class="plain" data-onboarding-skip>Skip setup</button></div></div>';
+  section.innerHTML='<div class="onboarding-invitation"><div><h2 id="onboardingTitle">Make this desk yours</h2><p>Choose areas for studying, work or everyday life. You can also start with a task below.</p></div><div class="onboarding-actions"><button type="button" class="plain pd-btn pd-btn--secondary pd-btn--sm" data-onboarding-open>Choose areas</button><button type="button" class="plain" data-onboarding-skip>Skip setup</button></div></div>';
   section.querySelector('[data-onboarding-open]').onclick=()=>openOnboardingChoices(section);
   section.querySelector('[data-onboarding-skip]').onclick=dismissOnboarding;
  }

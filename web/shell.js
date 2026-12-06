@@ -8,6 +8,7 @@ const routes=[
  ['focus','Focus','focus','Focus'],
  ['goals','Goals','check','Goals'],
  ['spaces','Workspaces','settings','Workspace preferences'],
+ ['fitness','Fitness','diet','Fitness'],
  ['diet','Diet','diet','Diet'],
  ['profile','Profile','profile','Profile'],
  ['settings','Settings','settings','Settings']
@@ -30,7 +31,7 @@ function renderGrowthNav(){
  if($('mobileNav').dataset.growthMarkup!==mobile){$('mobileNav').innerHTML=mobile;$('mobileNav').dataset.growthMarkup=mobile}
  $('openMore').onclick=()=>$('moreMenu').showModal();
  const enabled=[...data.workspaces].filter(w=>w.enabled).sort((a,b)=>a.order-b.order);
- let more='<p class="more-nav-heading">Your shared tools</p>'+['queue','library','activity'].map(path=>navLink(lookup(path))).join('');
+ let more='<p class="more-nav-heading">Your shared tools</p>'+['dashboard','goals','queue','library','activity','fitness'].map(path=>navLink(lookup(path))).join('');
  const destinations=new Set();
  for(const w of enabled){const paths=w.kind==='student'?['exams','interviews']:w.kind==='work'?['interviews']:w.kind==='nutrition'?['diet']:[];more+='<p class="more-nav-heading">'+esc(w.name)+'</p>';for(const path of paths)if(!destinations.has(path)){more+=navLink(lookup(path));destinations.add(path)}if(!paths.length)more+='<p class="explore-context">Your goals and tasks stay together in the shared desk.</p>'}
  more+='<p class="more-nav-heading">Your environment</p>'+['spaces','profile','settings'].map(path=>navLink(lookup(path))).join('');
@@ -44,17 +45,45 @@ $('log').hidden=false;
 document.querySelector('[data-open-search]').hidden=false;
 document.querySelector('[data-open-search]').innerHTML=groveIcon('search')+'<span>Search</span><kbd>⌘ K</kbd>';
 $('themeToggle').hidden=false;
-$('sidebarToggle').hidden=false;
-$('sidebarToggle').innerHTML=groveIcon('collapse');
-function applySidebar(){
- const collapsed=readLocal('prep-desk:sidebar-collapsed',false)===true;
- document.body.classList.toggle('sidebar-collapsed',collapsed);
- $('sidebarToggle').setAttribute('aria-expanded',String(!collapsed));
- $('sidebarToggle').setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');
+
+$('deskThemeSwitch').onclick=()=>$('themeToggle').click();
+$('deskSearch').innerHTML=groveIcon('search');
+$('deskSearch').onclick=()=>document.querySelector('[data-open-search]').click();
+const sidebarToggle = $('sidebarToggle');
+const desktopSidebar = $('desktopSidebar');
+sidebarToggle.hidden = false;
+sidebarToggle.innerHTML = '<span class="sidebar-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+function applySidebar(open = false, restoreFocus = false) {
+ document.body.classList.toggle('sidebar-open', open);
+ sidebarToggle.setAttribute('aria-expanded', String(open));
+ sidebarToggle.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+ if (restoreFocus) sidebarToggle.focus();
 }
-$('sidebarToggle').onclick=()=>{writeLocal('prep-desk:sidebar-collapsed',!document.body.classList.contains('sidebar-collapsed'));applySidebar()};
+
+sidebarToggle.addEventListener('click', () => {
+ applySidebar(!document.body.classList.contains('sidebar-open'));
+});
+desktopSidebar.addEventListener('click', event => {
+ if (event.target.closest('a')) applySidebar();
+});
+document.addEventListener('keydown', event => {
+ if (event.key !== 'Escape' || !document.body.classList.contains('sidebar-open')) return;
+ if (event.defaultPrevented || document.querySelector('dialog[open]') || document.body.classList.contains('focus-session-active')) return;
+ applySidebar(false, true);
+});
+document.addEventListener('click', event => {
+ if (document.body.classList.contains('sidebar-open') && !event.target.closest('#desktopSidebar, #sidebarToggle')) applySidebar();
+});
+matchMedia('(max-width: 850px)').addEventListener('change', () => applySidebar());
 function refreshGroveShell(){
  const route=location.hash.slice(1).split('/')[0]||'dashboard';
+ document.body.classList.toggle('showing-today',['today','dashboard'].includes(route));
+ document.body.classList.add('reference-page');
+ document.querySelector('.desk-mast').hidden=false;
+ $('deskProfile').textContent=$('initials').textContent;
+ const section=route==='profile'?'#profile':route==='focus'?'#focus':['diet','fitness'].includes(route)?'#fitness':['dashboard','today','queue'].includes(route)?'#dashboard':'#explore';
+ for(const a of document.querySelectorAll('.desk-mast nav a, #deskProfile')){if(a.hash===section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  const selected=routes.find(r=>r[0]===route);
  $('workspaceCrumb').textContent='Your desk / '+(selected?.[3]||(route==='insights'?'Insights':'Today'));
  const link=document.querySelector('[data-focus-return]'),current=focusView();

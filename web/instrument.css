@@ -1,0 +1,372 @@
+:root {
+ --font-ui:Inter,system-ui,sans-serif; --font-display:Inter,system-ui,sans-serif;
+ --measure:'IBM Plex Mono',monospace; --paper:#f7f6f2; --ink:#1f2937; --muted:#525d69;
+ --panel:#fff; --selected:#e9ebe6; --sidebar-surface:#eaeae4;
+ --plate:#243344; --plate-text:#faf7ee; --signal:#ff926f; --action:#b43520;
+ --row:clamp(16px,2.2vw,32px); --touch:44px;
+}
+:root[data-theme=dark]{--paper:#17191b;--ink:#f2f1e9;--muted:#bac0c4;--panel:#212528;--selected:#303531;--sidebar-surface:#202325;--plate:#30363a;--signal:#ffe064;--action:#f5d84d}
+body,.sidebar nav a,button,input,select,textarea{font-family:var(--font-ui)}
+.ff-home-heading{align-items:end;margin:8px 0 24px}.ff-home-heading>div{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.ff-home-heading p,.task-minutes{font:400 .78rem/1.5 var(--measure);color:var(--muted)}
+.ff-home-heading button,#dialog button.primary,.transport-actions .primary{width:auto;height:auto;min-height:44px;padding:10px 20px;border:0;border-radius:100px;font-weight:650;white-space:normal;line-height:1.3}
+.ff-home-heading button{background:var(--ink);color:var(--paper)}
+.ff-today{grid-template-columns:minmax(0,1.75fr) minmax(220px,1fr);gap:32px}
+.ff-today>section:nth-child(2),.ff-today>section:nth-child(3){grid-area:auto;min-width:0}
+.transport{grid-column:1/-1;background:var(--plate);color:var(--plate-text);padding:24px var(--row);border-radius:16px;display:grid;align-items:center;grid-template-columns:minmax(200px,.95fr) minmax(180px,1.35fr) minmax(130px,.6fr);gap:var(--row)}
+.transport-state{display:flex;align-items:center;gap:8px;font:500 .8rem var(--font-ui)}
+.transport-state i{width:8px;height:8px;border-radius:50%;background:var(--signal)}
+.transport[data-state=paused] .transport-state i{border-radius:1px;background:transparent;border-inline:3px solid var(--signal)}
+.digits,.grove-focus-page .grove-focus-clock{font:400 clamp(3rem,5.5vw,5.5rem)/1.12 var(--measure);letter-spacing:-.09em;font-variant-numeric:tabular-nums}
+.session-scale{height:12px;position:relative;margin:8px 0;background:repeating-linear-gradient(90deg,#acb6bd 0 1px,transparent 1px 5%);border-bottom:1px solid #84949e}
+.session-scale i{display:block;position:absolute;bottom:-2px;width:3px;height:15px;background:var(--signal);transition:left .45s linear}
+.transport h2{font:600 clamp(1.25rem,2.4vw,2.25rem)/1.13 var(--font-ui);letter-spacing:-.045em;color:inherit;overflow-wrap:anywhere;margin:0 0 12px}
+.transport-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.transport-actions .primary{background:var(--signal)!important;color:#1d2328!important}
+.transport-actions a,.transport-actions .plain,.daily-reading button{color:inherit;background:transparent;border:0;min-height:44px;display:inline-flex;align-items:center;padding:4px 8px}
+.daily-reading{font:400 .75rem var(--measure)}.daily-reading strong{display:block;font-size:1rem;color:inherit}.daily-reading button{padding:4px 0;font:inherit;text-decoration:underline;text-underline-offset:4px}.daily-reading .ff-meter{background:#62707c;height:3px}.daily-reading .ff-meter i{background:var(--signal)}
+.ff-section-head h2{font:680 1.55rem/1.2 var(--font-ui);letter-spacing:-.045em}
+.ff-section-head a,.ff-goal a{min-height:44px;display:inline-flex;align-items:center}
+.ff-task,.ff-task+.ff-task{border:0;align-items:flex-start;padding:8px 0;gap:8px}
+.ff-task .ff-task-title{font:560 1.1rem/1.35 var(--font-ui);letter-spacing:-.025em;min-height:44px;padding:8px 0}
+.ff-task:hover,.task-row:hover{background:var(--selected);border-radius:8px}
+.ff-task-focus.plain{border-radius:50%;background:var(--selected);height:44px}
+.ff-task .task-check:before{border-radius:50%}
+.ff-goal{border:0;padding:8px 0 14px}.ff-goal a{font:620 1.1rem/1.25 var(--font-ui);letter-spacing:-.03em}
+.ff-goal p{margin:0 0 6px}.ff-goal .ff-meter{height:3px}
+#view .task-row{border:0;gap:10px;padding:10px 6px}#view .task-row:nth-of-type(even){background:var(--selected);border-radius:8px}
+.task-copy strong{font:570 1rem/1.4 var(--font-ui)}.task-copy{min-width:0;overflow-wrap:anywhere}
+#view button,.task-menu summary,#dialog button{min-height:44px;height:auto;line-height:1.3;white-space:normal}
+.task-menu summary{font:650 1rem/1 var(--font-ui);min-width:44px}
+#dialog{border:0;border-radius:16px;padding:clamp(16px,3vw,32px);box-shadow:0 12px 60px #1113}
+#dialog h2{font-size:1.85rem}#dialog input,#dialog select{font-size:1rem}
+.growth-timer-ring{isolation:isolate}.growth-timer-ring:before{content:"";position:absolute;inset:5%;border-radius:50%;background:repeating-conic-gradient(var(--muted) 0 .4deg,transparent .4deg 6deg);mask:radial-gradient(closest-side,transparent 94%,black 95%);pointer-events:none}
+.grove-focus-controls .primary{border-radius:40px;padding:10px 24px}
+:is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid currentColor;outline-offset:2px}
+button:disabled,[aria-busy=true]{opacity:.65}input:user-invalid{outline:2px solid var(--urgency-overdue)}
+@media(prefers-reduced-motion:no-preference){.transport-actions button,.ff-task-focus{transition:transform .14s,background-color .14s}.transport-actions button:hover,.ff-task-focus:hover{transform:translateY(-2px)}.transport-actions button:active{transform:translateY(1px)}.transport[data-state=running] .transport-state i{animation:signal-on .36s ease-out}@keyframes signal-on{from{box-shadow:0 0 0 5px transparent}50%{box-shadow:0 0 0 3px #ffffff44}to{box-shadow:0 0 0 0 transparent}}}
+@media(prefers-reduced-motion:reduce){.session-scale i{transition:none}}
+@media(max-width:850px){
+ .ff-today{grid-template-columns:minmax(0,1fr);gap:20px}.ff-home-heading{margin:8px 0 16px}.ff-home-heading>div{display:block}
+ .transport{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px;padding:16px}
+ .transport h2{font-size:1.05rem}.transport-actions button{padding:8px 12px}.digits{font-size:clamp(2.6rem,10vw,4rem)}
+ .daily-reading{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.daily-reading .ff-meter{flex:1;min-width:18px}.daily-reading strong{font-size:.78rem}
+ .ff-task .ff-task-title{font-size:1rem}.ff-section-head h2{font-size:1.4rem}
+}
+@font-face {font-family:Desk Inter;src:url('/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face {font-family:Desk Mono;src:url('/IBMPlexMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+:root{--font-ui:'Desk Inter',system-ui,sans-serif;--measure:'Desk Mono',monospace}
+.transport{grid-template-columns:minmax(200px,1fr) minmax(160px,.9fr) minmax(160px,.65fr)}
+.transport-actions .primary span{font-size:.72em;margin-inline-end:5px}
+.ff-task-copy small{line-height:1.4;margin-top:0}
+@media(max-width:850px){
+.transport{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.daily-reading{display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.daily-reading button{justify-self:start}
+.daily-reading strong{justify-self:end;font-weight:400}
+.daily-reading .ff-meter{margin:0}
+.daily-reading span{text-align:right}
+}
+@media(max-width:370px){.ff-today{gap:14px}.transport{padding:12px;gap:8px}.ff-home-heading button{padding-inline:14px}.digits{font-size:2.4rem}}
+
+/* Daily totals support the clock without competing with it. */
+.daily-reading,
+.daily-reading strong,
+#view .daily-reading button {
+  font: 400 .75rem/1.4 var(--font-ui);
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--plate-text) 77%, var(--plate));
+}
+#view .daily-reading button { min-height: 44px; padding: 0 4px 0 0; }
+.daily-reading .ff-meter { margin-block: 5px; }
+.transport { padding-block: 20px; }
+
+@media (max-width: 850px) {
+  .transport { padding-block: 12px; }
+  .daily-reading { column-gap: 8px; }
+}
+@media (min-width: 851px) {
+  body > main { margin-left: 0; }
+  #sidebarToggle { order: -1; flex: 0 0 44px; min-height: 44px; }
+  .sidebar-menu-icon { display: grid; gap: 4px; width: 18px; margin: auto; }
+  .sidebar-menu-icon i { display: block; height: 2px; background: currentColor; border-radius: 1px; }
+  #desktopSidebar {
+    inset-block-start: 62px;
+    z-index: 8;
+    width: 190px;
+    padding: 14px 10px;
+    box-shadow: 6px 8px 24px #0002;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 180ms ease, visibility 0s;
+  }
+  body.sidebar-open #desktopSidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+  #desktopSidebar .brand { margin-bottom: 12px; }
+  #desktopSidebar nav :is(a, button) { min-height: 44px; padding: 7px 9px; gap: 8px; }
+  #desktopSidebar .growth-nav-footer { margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    #desktopSidebar { transition: none; }
+  }
+}
+
+/* Keep the Today action legible at the narrowest phone width. */
+.ff-today { row-gap: 20px; }
+.ff-today > section > .ff-section-head { margin-bottom: 4px; }
+#view .transport-actions [data-ff-start] {
+  white-space: nowrap;
+  padding-inline: 12px;
+}
+.transport-actions [data-ff-start] span { margin-inline-end: 2px; }
+
+@media (max-width: 850px) {
+  .ff-today { row-gap: 12px; }
+}
+@media (max-width: 390px) {
+  .transport:not([data-state="ready"]) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Today uses one action accent and a bounded reading width. */
+body.showing-today > main { max-width: 1280px; margin-inline: auto; }
+.today-shortcuts { display: none; }
+.showing-today #workspaceCrumb { display: none; }
+@media (min-width: 851px) {
+  .showing-today .today-shortcuts { display: flex; gap: 6px; }
+  .today-shortcuts a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; font-size: .875rem; }
+  .today-shortcuts a:hover { background: var(--selected); border-radius: 8px; }
+}
+.showing-today #log { background: transparent; color: var(--ink); border-color: var(--line); border-radius: 8px; }
+.showing-today .onboarding-invitation { justify-content: space-between; flex-wrap: wrap; }
+.showing-today .onboarding-invitation > div:first-child { display: block; }
+.showing-today .onboarding-invitation p { display: none; }
+.showing-today .onboarding-actions button { border-radius: 8px; }
+.ff-home-heading p { font: 400 .8125rem/1.5 var(--font-ui); }
+.ff-today { column-gap: clamp(20px, 4vw, 54px); }
+.ff-today .transport, .ff-today .transport:not([data-state="ready"]) {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .85fr);
+  align-items: center;
+  gap: 24px clamp(20px, 5vw, 64px);
+  padding: 20px 24px;
+}
+.transport-state { font-size: .875rem; font-weight: 600; }
+.ff-mode-settings { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 8px; }
+.ff-mode-settings select {
+  min-height: 44px; max-width: 100%; border-radius: 8px;
+  background: var(--plate); color: var(--plate-text); border: 1px solid #939fa9;
+  font: 400 .875rem var(--font-ui);
+}
+#view .transport-actions .primary { min-width: min(100%, 184px); border-radius: 8px; }
+#view .transport-actions [data-ff-start] { white-space: normal; }
+.transport-actions .plain { border: 1px solid #939fa9; border-radius: 8px; }
+.daily-reading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; }
+#view .daily-reading button { text-decoration: none; justify-self: start; }
+#view .daily-reading button:hover { text-decoration: underline; }
+.daily-reading strong { text-align: end; }
+.daily-reading .ff-meter, .ff-goal .ff-meter {
+  height: 6px;
+  background: #aab4be;
+  margin: 0;
+}
+.daily-reading .ff-meter i { background: var(--plate-text); }
+.ff-goal .ff-meter { background: #7d8792; }
+.ff-goal .ff-meter i { background: var(--ink); }
+.ff-goal-reading { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: .8125rem; color: var(--muted); }
+.ff-goal p { margin-block: 7px 0; }
+.ff-task-quick { margin: 4px 0 8px; }
+.ff-task-quick button { border-radius: 8px; }
+.ff-task, .ff-task + .ff-task { padding-block: 6px; }
+.ff-task-name { display: flex; align-items: center; gap: 4px; }
+#view .ff-task-title { min-width: 0; padding-block: 0; }
+.ff-task-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 14px; font-size: .8125rem; line-height: 1.35; color: var(--muted); }
+.ff-task-meta a { overflow-wrap: anywhere; }
+.ff-task-meta svg { width: 14px; height: 14px; margin-inline-end: 4px; }
+.ff-task-meta a:hover { text-decoration: underline; }
+.ff-task-meta:empty { display: none; }
+.ff-task-focus.plain { flex: 0 0 44px; background: transparent; border-radius: 8px; padding: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ff-task:not(:hover):not(:focus-within) .ff-task-focus { opacity: 0; }
+}
+.ff-task-focus.plain:hover { background: var(--panel); }
+@media (max-width: 850px) {
+  .ff-today .transport, .ff-today .transport:not([data-state="ready"]) { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 16px; }
+  .daily-reading { grid-column: auto; }
+}
+@media (min-width: 851px) {
+  .ff-task-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; }
+  .ff-task-name { max-width: 100%; }
+}
+
+/* Place the working list beside Focus rather than beneath a wide banner. */
+.ff-home-heading > div {
+  column-gap: 12px;
+  row-gap: 3px;
+}
+.ff-today {
+  align-items: start;
+  gap: 18px clamp(24px, 4vw, 56px);
+}
+.today-tasks,
+.today-goals {
+  min-width: 0;
+}
+.today-task-list { margin-top: 10px; }
+.ff-today .transport,
+.ff-today .transport:not([data-state="ready"]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  background: var(--plate);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 #fff2 inset, 0 4px 12px #0002;
+}
+.transport-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.transport-state svg { width: 17px; height: 17px; }
+#view .transport h2 { margin-block: 8px 3px; }
+.ff-mode-settings { margin-block: 12px 10px; }
+.ff-mode-settings select { padding: 8px; }
+#view .transport-actions .primary { flex: 1 1 auto; }
+.daily-reading {
+  padding: 0 12px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--plate) 92%, #000);
+}
+.daily-reading strong { overflow-wrap: anywhere; }
+.ff-section-head a {
+  border-radius: 8px;
+  padding-inline: 10px;
+}
+.ff-section-head a:hover { background: var(--selected); }
+.ff-task-quick {
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 3px;
+}
+.ff-task-quick:focus-within { border-color: var(--ink); }
+.ff-task-quick input {
+  border: 0;
+  background: transparent;
+}
+.ff-task-quick button {
+  border: 0;
+  background: var(--selected);
+  color: var(--ink);
+}
+.ff-task-meta { gap: 0 10px; }
+.ff-goal + .ff-goal { margin-top: 8px; }
+.ff-goal > a:hover { text-decoration: underline; }
+@media (min-width: 851px) {
+  .ff-today {
+    grid-template-columns: minmax(0, 1.65fr) minmax(275px, 1fr);
+    grid-template-areas:
+      "tasks focus"
+      "tasks goals";
+  }
+  .ff-today .transport { grid-area: focus; }
+  .ff-today > section.today-tasks { grid-area: tasks; }
+  .ff-today > section.today-goals { grid-area: goals; }
+}
+@media (max-width: 850px) {
+  .ff-today { gap: 14px; }
+  .ff-today .transport,
+  .ff-today .transport:not([data-state="ready"]) { padding: 14px; gap: 10px; }
+  .ff-mode-settings { margin-block: 8px; }
+  .daily-reading { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ff-task-quick, .ff-task-quick button, .ff-section-head a {
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+}
+
+/* Keep related controls together even when the shell stylesheet sizes form fields. */
+.ff-mode-settings select { width: auto; min-width: 0; }
+.ff-mode-settings select:first-child { flex: 1 1 120px; }
+.ff-mode-settings select + select { flex: 0 1 auto; }
+.today-tasks .ff-home-advanced { margin-top: 12px; }
+#view .ff-home-heading h1:focus { outline: none; }
+#view .ff-task-quick input { border: 0; }
+#view .ff-task-quick input:focus { outline-offset: -3px; }
+@media (min-width: 851px) {
+  .showing-today .top-actions { margin-inline-start: auto; }
+}
+
+/* Type roles for the prototype. Inter's optical sizing adjusts the glyphs
+   at small control sizes and opens up the lighter display weights. */
+:root {
+  --type-page: clamp(2rem, 3vw, 2.25rem);
+  --type-section: clamp(1.125rem, 1.8vw, 1.375rem);
+  --type-task: 1.0625rem;
+  --type-body: .9375rem;
+  --type-control: .875rem;
+  --type-meta: .8125rem;
+}
+body {
+  font: 400 var(--type-body)/1.5 var(--font-ui);
+  font-optical-sizing: auto;
+}
+.brand, .mobile-brand {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+#view h1, #dialog h2 {
+  font: 650 var(--type-page)/1.1 var(--font-ui);
+  letter-spacing: -.034em;
+  overflow-wrap: anywhere;
+}
+.ff-home-heading > div { align-items: baseline; }
+#view h2 {
+  font: 620 var(--type-section)/1.25 var(--font-ui);
+  letter-spacing: -.02em;
+}
+#view .transport h2, #view .grove-focus-topic {
+  font: 560 clamp(1.25rem, 2.4vw, 1.625rem)/1.22 var(--font-ui);
+  letter-spacing: -.024em;
+  overflow-wrap: anywhere;
+}
+#view .ff-task-title, #view .task-copy strong, #view .ff-goal > a {
+  font: 520 var(--type-task)/1.4 var(--font-ui);
+  letter-spacing: -.012em;
+}
+#view button, #dialog button, .top-actions button {
+  font: 600 var(--type-control)/1.35 var(--font-ui);
+  letter-spacing: .005em;
+}
+#view button, #dialog button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+#view .ff-task-title { font-weight: 520; letter-spacing: -.012em; }
+.ff-home-heading p, .ff-task-meta, .ff-goal-reading, .ff-goal p,
+.ff-task-copy small, .task-minutes, .ff-section-head a {
+  font: 400 var(--type-meta)/1.45 var(--font-ui);
+  letter-spacing: 0;
+}
+#view .ff-task-quick input, #dialog label {
+  font: 400 var(--type-body)/1.45 var(--font-ui);
+}
+.ff-today .transport .digits, #view .grove-focus-page .grove-focus-clock {
+  font-family: var(--font-ui);
+  font-weight: 430;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.ff-today .transport .digits {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+@media (max-width: 600px) {
+  :root { --type-page: 2rem; --type-task: 1rem; }
+  #view .grove-focus-page .grove-focus-clock {
+    font-size: clamp(2.375rem, 11vw, 3.625rem) !important;
+  }
+  #view .ff-task-quick input { font-size: 1rem; }
+}

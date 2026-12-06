@@ -10,3 +10,69 @@ body{color:var(--ink)}.sidebar{background:var(--sidebar-surface);color:var(--ink
 .ff-task .task-check:before{content:"";position:absolute;inset:10px;border:1px solid var(--muted);border-radius:50%;pointer-events:none}
 .ff-task .task-check svg{width:22px;height:22px}.ff-task-title{min-height:44px}.ff-target-button{min-height:44px}
 .ff-task .ff-task-title{background:transparent;color:var(--ink);border:0;border-radius:0;padding:0;font-weight:550}.ff-task .ff-task-title:hover{color:var(--muted);background:transparent}
+:root {
+  --font-ui: Geist, system-ui, sans-serif;
+  --paper: #faf9f5; --sidebar-surface: #f0efe9;
+  --line: #d7d7d0; --muted: #526072;
+}
+:root[data-theme=dark] { --paper:#171819; --sidebar-surface:#202122; --line:#414346; --muted:#b9bdc2; }
+body,button,input,select,textarea {font-family:var(--font-ui)}
+.ff-home-heading h1,.heading h1,.dialog h2 {
+  font:400 clamp(2.35rem,4vw,3.75rem)/1.04 'Instrument Serif',Georgia,serif;
+  letter-spacing:-.035em;
+}
+.ff-section-head h2,.ff-focus-hero h2 {font:500 1.35rem/1.2 Geist,sans-serif;letter-spacing:-.04em}
+.ff-home-heading {margin:12px 0 24px}
+.ff-home-heading p,.ff-task small {font-size:.82rem}
+.ff-home-clock,.ff-mobile-clock,.grove-focus-clock {font-family:Geist,sans-serif;font-weight:430;font-variant-numeric:tabular-nums;letter-spacing:-.065em}
+.ff-focus-hero {background:#202f43;color:#fff;border:0;border-radius:12px;padding:24px;align-self:start}
+[data-theme=dark] .ff-focus-hero {background:#2b2d30;color:#fff}
+.ff-focus-hero :is(h2,.eyebrow,.ff-target-button,.ff-meter-label,.ff-home-clock,.ff-mobile-clock,p,.ff-hero-actions a){color:inherit}
+.ff-focus-hero .ff-meter {background:#596272}
+.ff-focus-hero .primary {border:0;border-radius:7px;min-height:44px;padding:0 22px}
+.ff-focus-hero .ff-home-clock {font-size:clamp(3rem,5vw,5rem)}
+.ff-task {align-items:center;border:0;padding:8px 0}
+.ff-task + .ff-task {border-top:1px solid var(--line)}
+.ff-task .ff-task-title {font-size:1.06rem;line-height:1.35}
+.ff-task-copy small:empty,.ff-focus-hero p:empty,#ffTodayNotice:empty {display:none}
+.ff-task .task-check:before {inset:13px;border-radius:5px}
+.ff-section-head a,.ff-goal a {color:var(--ink)}
+.ff-task-quick input {min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 12px}
+.ff-task-quick button,.task-menu summary,.ff-home-heading button,.task-row button {min-width:44px;min-height:44px}
+.task-menu {position:relative}.task-menu summary {display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.task-menu[open]>div {position:absolute;z-index:5;right:0;top:100%;display:grid;min-width:108px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:8px}
+.task-menu button,.task-row button.plain {border-color:transparent}
+.task-menu summary:hover,.task-row button:hover,.ff-task-focus:hover {background:var(--selected)}
+:where(button,a,summary,input):focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+.ff-focus-hero :focus-visible {outline-color:white}
+button:active:not(:disabled) {transform:translateY(1px)}button:disabled{opacity:.55}
+.grove-focus-page .growth-timer-ring {border-radius:50%;background:var(--paper)}
+.grove-focus-page .grove-focus-clock {font-weight:400}
+.grove-focus-controls button {min-height:44px;border-radius:7px}
+#dialog input,#dialog select,#dialog button {min-height:44px}
+#dialog h2 {font:400 2.2rem/1.15 'Instrument Serif',Georgia,serif}
+@media(min-width:851px){
+.ff-today {grid-template-columns:minmax(0,1.5fr) minmax(265px,.8fr);gap:24px 40px;align-items:start}
+.ff-focus-hero {grid-area:1 / 2;display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.ff-today>section:nth-child(2){grid-area:1 / 1 / span 2}
+.ff-today>section:nth-child(3){grid-area:2 / 2}
+.ff-goal{padding:10px 0}
+}
+@media(max-width:850px){
+.ff-focus-hero{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.ff-focus-hero>div:first-child{display:contents}
+.ff-focus-hero .eyebrow,.ff-focus-hero p:empty{display:none}
+.ff-focus-hero h2{grid-column:1;margin:0;font-size:1rem}
+.ff-mobile-clock{grid-column:1;margin:0;font-size:2.8rem}
+.ff-hero-actions{grid-area:2 / 2;margin:0;flex-wrap:wrap}
+.ff-focus-hero>div:last-child{grid-column:1/-1}
+.ff-target-button{padding:0}
+.ff-today{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){button:active:not(:disabled){transform:none}}
+.desk-onboarding:has(.onboarding-invitation){background:transparent;border:0;padding:0;margin:0 0 8px}
+.onboarding-invitation{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.onboarding-invitation>div:first-child{display:none}
+.ff-focus-hero .ff-target-button{border:0;text-decoration:underline;text-underline-offset:4px;padding:0 4px;font-weight:450}
+.ff-task-focus.plain{border-color:transparent}
+.ff-focus-hero .eyebrow:empty{display:none}

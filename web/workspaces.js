@@ -88,6 +88,10 @@ document.addEventListener('click',event=>{
  if(event.target.id==='dueFilter'){libraryDue=!libraryDue;libraryRecall=false;renderWorkspaces();$('dueFilter').focus();return}
  const button=event.target.closest('[data-work]');if(!button)return;
  const action=button.dataset.work,id=button.dataset.record;
+ if(action==='openDueNotes'){
+  libraryDue=true;libraryTopic='';librarySearch='';libraryReading=false;libraryRecall=false;
+  return; // The link opens the Library through its normal hash navigation.
+ }
  const practice=practiceRecords().find(n=>n.id===id),interview=interviewRecords().find(n=>n.id===id);
  if(action==='selectPractice'||action==='selectLog'){
   librarySelection=(action==='selectPractice'?'note:':'log:')+id;libraryReading=true;libraryRecall=false;renderWorkspaces();

@@ -1,7 +1,7 @@
 const growthKey='prep-desk-growth-v3';
 const growth=workspaceModel(growthKey,growthDefaults(workspaceEntries));
 const growthView=()=>workspaceEntries[growthKey]?growth:growthDefaults(workspaceEntries);
-const growthAction=(label,action,id='',primary=false)=>'<button type="button" class="'+(primary?'primary':'plain')+'" data-growth="'+action+'" data-growth-id="'+esc(id)+'">'+label+'</button>';
+const growthAction=(label,action,id='',primary=false)=>'<button type="button" class="'+(primary?'primary':'plain')+(action==='detailAddTask'?' pd-btn pd-btn--secondary pd-btn--sm':'')+'" data-growth="'+action+'" data-growth-id="'+esc(id)+'">'+label+'</button>';
 function growthOptions(items,selected,empty){return '<option value="">'+esc(empty)+'</option>'+items.map(item=>'<option value="'+esc(item.id)+'"'+(selected===item.id?' selected':'')+'>'+esc(item.name)+'</option>').join('')}
 function growthField(label,name,value,attributes=''){return '<label>'+esc(label)+'<input name="'+name+'" value="'+esc(value)+'" enterkeyhint="next" '+attributes+'></label>'}
 function growthProgress(goal){
@@ -62,7 +62,7 @@ function growthEditor(title,fields,mutate){
   }catch(error){$('growthNotice').textContent=error.message}
   finally{saving=false}
  };
- $('dialog').showModal();
+ openEntrySheet();
 }
 function growthGoalEditor(id){
  const data=growthView(),goal=data.goals.find(g=>g.id===id)||{id:uid(),title:'',description:'',workspaceId:null,categoryId:null,mode:'manual',target:100,unit:'',progress:0,deadline:'',status:'active',taskRefs:[]};

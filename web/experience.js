@@ -8,6 +8,13 @@ function experienceButton(label,action,kind='plain',id=''){
  return '<button type="button" class="'+kind+'" data-act="'+action+'" data-id="'+esc(id)+'">'+label+'</button>';
 }
 
+function recentFocusSessions(){
+ const sessions=state.logs.filter(isTrackedFocusLog).reverse().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+ const rows=sessions.map(log=>'<li><strong>'+esc(log.title)+'</strong><small>'+log.minutes+' min · <time datetime="'+esc(log.date)+'">'+workDate(log.date)+'</time></small></li>');
+ return '<details class="recent-focus"><summary>Recent sessions</summary><div class="recent-focus-content">'+
+  (rows.length?'<ul>'+rows.join('')+'</ul>':'<p>No focus sessions yet.</p>')+
+  '<a class="text-link" href="#activity" data-focus-activity-link>Your activity</a></div></details>';
+}
 function renderGroveFocus(){
  const focus=focusView(),immersive=focus.active&&focusImmersive;
  const dailyTarget=growth.focusSettings?.dailyTargetMinutes||120,daily=focusDailyProgress(state.logs,session,dateKey(new Date()),Date.now(),dailyTarget),breakActive=focusBreakDeadline>Date.now();
@@ -28,7 +35,7 @@ function renderGroveFocus(){
   const label=finished?'Log session':focus.status==='running'?'Pause':focus.status==='paused'?'Resume':'Start focus';
   const settings=focus.active?experienceButton('Leave immersive view','focusImmersion')+experienceButton('Blurred overlay','focusPresentation')+(document.fullscreenEnabled?experienceButton('Fullscreen','focusFullscreen'):'')+experienceButton('Reset session','reset'):choices+durationControl;
   const ticks=Array.from({length:8},(_,i)=>'<line x1="150" y1="12" x2="150" y2="24" transform="rotate('+i*45+' 150 150)"/>').join('');
-  return '<div class="grove-focus-page session-stage" '+(immersive?'role="dialog" aria-modal="true" aria-labelledby="groveFocusTitle"':'')+'><header><a href="#dashboard" aria-label="Prep Desk, back to Today">Prep Desk</a><details class="session-options"><summary>Focus</summary><div>'+settings+'</div></details></header><h1 id="groveFocusTitle">'+esc(heading)+'</h1><div class="session-dial"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="session-track" cx="150" cy="150" r="143"/>'+ticks+'<circle class="session-arc" data-timer-progress cx="150" cy="150" r="143" transform="rotate(-90 150 150)" stroke-dasharray="898.4955"/></svg><div class="session-reading">'+((extras.profileOptions?.motivation??true)?'<em>One problem at a time.</em>':'')+'<strong id="clock" role="timer">'+formatClock(focus.remaining)+'</strong></div><button class="session-control" data-act="'+(finished?'timerLog':'timer')+'"><i>'+groveIcon(focus.status==='running'?'pause':finished?'check':'play')+'</i><span>'+label+'</span></button></div><footer>'+(focus.active&&!finished?experienceButton('Finish session','timerLog'):!focus.active?'<button class="plain" data-session-settings>Session setup</button>':'')+'</footer><p id="focusNotice" role="status"></p></div>';
+  return '<div class="grove-focus-page session-stage" '+(immersive?'role="dialog" aria-modal="true" aria-labelledby="groveFocusTitle"':'')+'><header><a href="#dashboard" aria-label="Prep Desk, back to Today">Prep Desk</a><details class="session-options"><summary>Focus</summary><div>'+settings+'</div></details></header><h1 id="groveFocusTitle">'+esc(heading)+'</h1><div class="session-dial"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="session-track" cx="150" cy="150" r="143"/>'+ticks+'<circle class="session-arc" data-timer-progress cx="150" cy="150" r="143" transform="rotate(-90 150 150)" stroke-dasharray="898.4955"/></svg><div class="session-reading">'+((extras.profileOptions?.motivation??true)?'<em>One problem at a time.</em>':'')+'<strong id="clock" role="timer">'+formatClock(focus.remaining)+'</strong></div><button class="session-control" data-act="'+(finished?'timerLog':'timer')+'"><i>'+groveIcon(focus.status==='running'?'pause':finished?'check':'play')+'</i><span>'+label+'</span></button></div><footer>'+(focus.active&&!finished?experienceButton('Finish session','timerLog'):!focus.active?'<button class="plain" data-session-settings>Session setup</button>'+recentFocusSessions():'')+'</footer><p id="focusNotice" role="status"></p></div>';
  }
  return '<div class="grove-experience grove-focus-page '+(focus.active?'growth-focus-active':'growth-focus-idle')+'" data-presentation="'+focusPresentation+'" data-state="'+(focus.status==='elapsed'?'finished':focus.status)+'"'+(immersive?' role="dialog" aria-modal="true" aria-labelledby="groveFocusTitle"':'')+'><header class="grove-focus-header"><a href="#dashboard">← Back to Today</a><h1>Focus</h1><div class="growth-focus-view-controls">'+(focus.active?experienceButton(immersive?'Leave immersive view':'Enter immersive view','focusImmersion','plain')+experienceButton(focusPresentation==='solid'?'Blurred overlay':'Solid view','focusPresentation','plain')+(document.fullscreenEnabled?experienceButton(document.fullscreenElement?'Exit fullscreen':'Fullscreen','focusFullscreen','plain'):''):'')+'</div></header>'+
   '<div class="growth-focus-composition">'+choices+'<section class="grove-focus-room" aria-labelledby="groveFocusTitle"><p class="grove-focus-status" role="status"><i aria-hidden="true"></i>'+status+'</p>'+
@@ -168,3 +175,9 @@ function installExperience(){
 }
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-session-settings]')){const menu=document.querySelector('.session-options');menu.open=true;menu.querySelector('summary').focus()}});
+
+document.addEventListener('click',event=>{
+ if(event.target.closest('[data-focus-activity-link]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+  event.preventDefault();navigateWorkspace('#activity','#groveActivityTitle');
+ }
+});

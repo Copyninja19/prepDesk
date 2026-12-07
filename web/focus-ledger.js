@@ -27,8 +27,9 @@ function focusDayIntervals(intervals,timeZone,dayKey){
  for(const interval of intervals){if(interval.end<=interval.start)continue;const firstDay=key(interval.start),lastDay=key(interval.end-1);if(firstDay===lastDay){if(firstDay===dayKey)out.push({...interval});continue}if(dayKey<firstDay||dayKey>lastDay)continue;let start=interval.start;while(start<interval.end){let end=Math.min(interval.end,start+3600000);if(key(start)!==key(end-1)){let low=start,high=end;const initial=key(start);while(high-low>1){const mid=Math.floor((low+high)/2);if(key(mid)===initial)low=mid;else high=mid}end=high}if(key(start)===dayKey)out.push({start,end});start=end}}
  return out;
 }
+function isTrackedFocusLog(log){return log.focus?.version===1&&typeof log.focus.timeZone==='string'}
 function focusDailyProgress(logs,saved,dayKey,now=Date.now(),target=120){
- const tracked=(logs||[]).filter(log=>log.focus?.version===1&&typeof log.focus.timeZone==='string');
+ const tracked=(logs||[]).filter(isTrackedFocusLog);
  const committed=focusUnion(tracked.flatMap(log=>focusDayIntervals(focusSessionSegments(log.focus,now),log.focus.timeZone,dayKey)));
  const measure=rows=>rows.reduce((sum,s)=>sum+s.end-s.start,0)/60000;
  const known=focusSessionSegments(saved,now),logged=Boolean(saved&&(logs||[]).some(log=>log.id===saved.id));

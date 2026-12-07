@@ -2,7 +2,7 @@
 
 The approved Grove direction is implemented in the actual Prep Desk application. Production was not deployed or changed. This candidate preserves the existing Sites project, authentication boundaries, D1 schema, account drafts, guest separation, revision/generation checks and timer engine.
 
-[Before/after gallery](compare.html) · [Design system](design-system.md) · [Windows setup](../../README.md) · [Rollback](../rollback.md)
+[Before/after gallery](https://github.com/Copyninja19/prepDesk/blob/d81e5fd83137a20d9e96f24d9d816a53cab1e8dc/docs/grove-release/compare.html) · [Design system](design-system.md) · [Windows setup](../../README.md) · [Rollback](../rollback.md)
 
 ## Delivered experience
 

@@ -11,7 +11,7 @@ for(const guest of [true,false])test(guest?'guest compatibility':'account compat
   browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});
   const page=await browser.newPage({viewport:{width:360,height:800},serviceWorkers:'block'});
   const data=entries('Ordinary task'),key='prep-desk-v1',core=data[key];
-  core.taskSeries=[{id:'series1',title:'Solve 3 DSA questions',start:'2026-12-07',weekdays:[1,3,5]}];
+  core.taskSeries=[{id:'series1',title:'Solve 3 DSA questions',plannedDate:'2026-12-07',repeat:'Weekly',type:'DSA',topic:'Practice',minutes:10,weekdays:[1,3,5]}];
   core.taskExceptions=[{id:'series1_2026-12-09',seriesId:'series1',original:'2026-12-09',movedTo:'2026-12-10'}];
   const path=url+(guest?'/?guest=1':'/')+'#dashboard';
   if(guest){

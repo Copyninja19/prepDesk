@@ -12,14 +12,14 @@ import {entries} from './rollback-fixture.mjs';
 const {chromium}=createRequire(import.meta.url)(process.env.PREP_DESK_PLAYWRIGHT||'playwright-core');
 const key='prep-desk-v1';
 const recurrence={
- taskSeries:[{id:'series1',title:'Solve 3 DSA questions',start:'2026-12-07',weekdays:[1,3,5]}],
+ taskSeries:[{id:'series1',title:'Solve 3 DSA questions',plannedDate:'2026-12-07',repeat:'Weekly',type:'DSA',topic:'Practice',minutes:10,weekdays:[1,3,5]}],
  taskExceptions:[{id:'series1_2026-12-09',seriesId:'series1',original:'2026-12-09',movedTo:'2026-12-10'}]
 };
 let directory,older,browser;
 before(async()=>{
  directory=await mkdtemp(join(tmpdir(),'prepdesk-older-'));
  const archive=join(directory,'old.tar');
- execFileSync('git',['archive','--format=tar','-o',archive,'d81e5fd','web','worker','scripts','drizzle']);
+ execFileSync('git',['archive','--format=tar','-o',archive,'19e1e51fe26059fc83f0a36ce2c2e29c9d3b3bb2','web','worker','scripts','drizzle']);
  execFileSync('tar',['-xf',archive,'-C',directory]);
  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:directory});
  older=(await import(pathToFileURL(join(directory,'dist/server/index.js')))).default;

@@ -135,7 +135,7 @@ document.addEventListener('submit',async event=>{
 document.addEventListener('click',async event=>{
  if(event.target.closest('[data-ff-new-draft]')){if(deleting||blocked||conflict)return;ffQuickId=uid();ffQuickStaged=null;ffQuickRebind=false;ffTodayNotice='New task draft. Review the title and choose Add.';render();$('ffQuickTitle')?.focus();return}
  const complete=event.target.closest('[data-ff-complete]');
- if(complete){if(complete.disabled)return;complete.disabled=true;try{await focusFirstCompleteTask(complete.dataset.ffComplete)}finally{if(complete.isConnected)complete.disabled=false}return}
+ if(complete){if(complete.disabled)return;complete.disabled=true;try{const id=complete.dataset.ffComplete;if(occurrenceById(id)){recordOccurrence(id,{status:'completed'});render()}else await focusFirstCompleteTask(id)}finally{if(complete.isConnected)complete.disabled=false}return}
  if(event.target.closest('[data-ff-target]')){focusFirstEditTarget();return}
  if(event.target.closest('[data-ff-start]')){await timerAction('timer',null,focusMode);render()}
 });

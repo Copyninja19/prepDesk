@@ -25,6 +25,13 @@ function validFocusMetadata(value) {
 const activity = (item, categories) => (['DSA','Backend','Projects','Interview'].includes(item.type) || categories.has(item.type)) &&
   text(item.topic,80,true) && text(item.title,140,true);
 const prep = (value, categories) => object(value) && text(value.stack,100) && integer(value.goal,1,7) &&
+  (value.taskSeries===undefined||records(value.taskSeries,s=>
+    date(s.plannedDate)&&text(s.title,140,true)&&text(s.topic,80,true)&&text(s.type,80,true)&&integer(s.minutes,1,1440)&&
+    (s.repeat==='Daily'||s.repeat==='Weekly'&&Array.isArray(s.weekdays)&&s.weekdays.length>0&&
+     s.weekdays.every(d=>integer(d,0,6))&&new Set(s.weekdays).size===s.weekdays.length)))&&
+  (value.taskExceptions===undefined||records(value.taskExceptions,e=>
+    date(e.original)&&id(e.seriesId)&&e.id===e.seriesId+'_'+e.original&&value.taskSeries?.some(s=>s.id===e.seriesId)&&
+    (e.movedTo===undefined?['completed','skipped'].includes(e.status):date(e.movedTo)&&e.status===undefined)))&&
   records(value.queue, item => activity(item,categories) && integer(item.minutes,1,1440) &&
     (item.plannedDate===undefined||date(item.plannedDate)) &&
     (item.deadline===undefined||date(item.deadline)) &&

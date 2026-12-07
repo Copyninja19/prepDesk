@@ -253,6 +253,24 @@ function openEditor(mode,item={},options={}){
   '<div class="form-columns"><label>Deadline (optional)<input name="deadline" type="date" value="'+esc(item.deadline||'')+'"></label><label>Priority<select name="priority" aria-label="Priority">'+['normal','high','low'].map(value=>'<option value="'+value+'" '+(value===(item.priority||'normal')?'selected':'')+'>'+value[0].toUpperCase()+value.slice(1)+'</option>').join('')+'</select></label></div>'+
   '<label>Area<select name="type">'+categories.map(value=>'<option '+(value===(item.type||'General')?'selected':'')+'>'+esc(value)+'</option>').join('')+'</select></label><label>Topic or project<input name="topic" maxlength="80" value="'+esc(item.topic||'General')+'"></label><label>Focus duration (minutes)<input name="minutes" type="number" min="1" max="1440" required value="'+esc(item.minutes??readLocal('prep-desk:focus-default',10))+'"></label><div class="form-columns"><label>Plan date (optional)<input name="plannedDate" type="date" value="'+esc(item.plannedDate||'')+'"></label><label>Start time (optional)<input name="startTime" type="time" value="'+esc(item.startTime||'')+'"></label></div></details>';
  $('fields').innerHTML=task?taskFields:activityFields;
+ if(task){
+  const details=$('fields').querySelector('details');
+  details.insertAdjacentHTML('beforeend',repeatFields(item));
+  const repeat=details.querySelector('[name=repeat]');
+  repeat.onchange=()=>{$('repeatDays').hidden=repeat.value!=='Weekly'};
+  if(item.repeat)$('formTitle').textContent='Edit repeating series';
+  if(options.occurrence){
+   const {original,day}=options.occurrence,occurrenceId=item.id+'_'+original;
+   $('fields').insertAdjacentHTML('afterbegin','<fieldset><legend>Occurrence on '+esc(day)+'</legend><label>Move to date<input type="date" id="occurrenceDate" value="'+esc(day)+'"></label><button type="button" class="plain" id="moveOccurrence">Move this occurrence</button> <button type="button" class="plain" id="skipOccurrence">Skip this occurrence</button></fieldset><p>Save applies the task details below to the series.</p>');
+   const applyOccurrence=async change=>{
+    if(currentTimerKey()!==editorScope||occurrenceById(occurrenceId)?.day!==day||blocked||conflict||deleting){$('editorNotice').textContent='This occurrence changed. Reopen it before editing.';return}
+    if(!recordOccurrence(occurrenceId,change)||!await workspaceSettled()){$('editorNotice').textContent='Check workspace recovery before retrying.';return}
+    $('dialog').close();render();
+   };
+   $('moveOccurrence').onclick=()=>{const date=$('occurrenceDate');if(!date.value){date.focus();return}void applyOccurrence({movedTo:date.value})};
+   $('skipOccurrence').onclick=()=>void applyOccurrence({status:'skipped'});
+  }
+ }
  const initialTaskGoal=$('fields').querySelector('[name=taskGoal]')?.value;
  $('fields').insertAdjacentHTML('beforeend','<p role="status" id="editorNotice"></p>');
  let saving=false;
@@ -269,6 +287,15 @@ function openEditor(mode,item={},options={}){
   if(entry.title.length>140||entry.topic.length>80){$('editorNotice').textContent='Keep the title within 140 characters and the topic within 80 characters.';return;}
   entry.minutes=Number(entry.minutes);
   if(task){
+   const weekdays=new FormData($('form')).getAll('weekday').map(Number);
+   delete entry.weekday;
+   if(entry.repeat==='Off')delete entry.repeat;
+   if(entry.repeat&&!entry.plannedDate){$('editorNotice').textContent='Choose a plan date to start repeating.';return}
+   if(entry.repeat==='Weekly'){
+    if(!weekdays.length){$('editorNotice').textContent='Choose at least one weekday.';return}
+    entry.weekdays=weekdays;
+   }
+   if(entry.repeat&&(taskGoal||(editing&&focusView().task?.id===item.id))){$('editorNotice').textContent='Finish the active focus session and clear the primary goal before repeating.';return}
    if(entry.startTime&&!entry.plannedDate){$('editorNotice').textContent='Choose a plan date for this start time.';return}
    for(const field of ['plannedDate','startTime','deadline'])if(!entry[field])delete entry[field];
    if(entry.priority==='normal')delete entry.priority;
@@ -282,7 +309,7 @@ function openEditor(mode,item={},options={}){
     $('editorNotice').textContent='This focus session ended in another tab. Close this dialog to see the current session.';
     return;
    }
-   const list=task?state.queue:state.logs;
+   const list=item.repeat?(state.taskSeries||[]):task?state.queue:state.logs;
    const index=list.findIndex(row=>row.id===entry.id);
    if(editing&&index>=0&&JSON.stringify(list[index])!==expectedRecord){$('editorNotice').textContent='This record changed while you were editing it. Reopen it to review the latest version.';return}
    if(task&&taskGoal!==initialTaskGoal&&associationSnapshot()!==expectedAssociations){$('editorNotice').textContent='This taskâ€™s goal associations changed. Reopen it before choosing a different goal.';return}
@@ -294,6 +321,13 @@ function openEditor(mode,item={},options={}){
    if(options.complete&&!options.sessionId&&!state.queue.some(row=>row.id===options.taskId)){
     $('editorNotice').textContent='This task has already left your queue.';
     return;
+   }
+   if(task&&(item.repeat||entry.repeat)){
+    if(index>=0)list.splice(index,1);
+    if(entry.repeat)(state.taskSeries??=[]).push(entry);
+    else state.taskExceptions=(state.taskExceptions||[]).filter(row=>row.seriesId!==entry.id);
+    if(!save()||!await workspaceSettled()){$('editorNotice').textContent='Review workspace recovery before continuing.';return}
+    $('dialog').close();render();return;
    }
    if(index<0)list.push(entry);else list[index]={...list[index],...entry};
    if(task){for(const field of ['plannedDate','startTime','deadline','priority'])if(!entry[field])delete list[index<0?list.length-1:index][field];if(taskGoal!==undefined&&taskGoal!==initialTaskGoal&&typeof growthApplyTaskGoal==='function')growthApplyTaskGoal(entry.id,taskGoal)}
@@ -347,7 +381,11 @@ document.addEventListener('click',async e=>{
  case 'extra': return extraAction(id);
  case 'period': period=id;break;
  case 'addTask': return openEditor('task',['','dashboard','today'].includes(location.hash.slice(1))?{plannedDate:selectedPlanDate()}:{});
- case 'editTask': if(task)openEditor('task',task);return;
+ case 'editTask': {
+  const occurrence=occurrenceById(id);
+  const series=occurrence?.series||(state.taskSeries||[]).find(row=>row.id===id);
+  if(series){openEditor('task',series,{occurrence});return}
+ } if(task)openEditor('task',task);return;
  case 'editLog': if(log)openEditor('log',log);return;
  case 'done':
   if(!task)return;

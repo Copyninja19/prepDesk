@@ -51,8 +51,8 @@ function renderToday(now){
 function renderPlanner(){
  const start=planWeek();
  const modes='<div class="seg" role="group" aria-label="Planner view">'+['list','week'].map(mode=>'<button class="plain" data-plan-mode="'+mode+'" aria-pressed="'+(plannerMode===mode)+'">'+(mode==='list'?'All tasks':'Week')+'</button>').join('')+'</div>';
- const body=plannerMode==='list'?'<section class="planner-list">'+(state.queue.length?groveTaskRows(state.queue,true):'<div class="empty-state"><h2>Your queue is clear</h2><p>Choose one small action to begin with.</p></div>')+'</section>':
-  '<div class="planner-board" tabindex="0" role="region" aria-label="Weekly task plan">'+Array.from({length:7},(_,i)=>{const day=shift(start,i),key=dateKey(day);return '<section class="plan-column" data-drop-day="'+key+'"><button class="column-heading" data-plan-day="'+key+'">'+fmt(day,{weekday:'short',day:'numeric'})+'</button>'+plannedTasks(key).map(task=>'<div class="week-task" draggable="true" data-task-drag="'+esc(task.id)+'"><strong>'+esc(task.title)+'</strong><small>'+esc(task.startTime||'Any time')+' · '+task.minutes+' min</small>'+btn('Edit','editTask',task.id,'plain')+'</div>').join('')+'<button class="plain" data-plan-new="'+key+'">+ Add</button></section>'}).join('')+'</div><section class="backlog-section"><h2>Unscheduled</h2>'+groveTaskRows(state.queue.filter(task=>!task.plannedDate),true)+'</section>';
+ const body=plannerMode==='list'?'<section class="planner-list">'+((state.taskSeries||[]).map(s=>'<div class="task-row"><strong>'+esc(s.title)+'</strong>'+btn('Edit series','editTask',s.id)+'</div>').join(''))+(state.queue.length?groveTaskRows(state.queue,true):state.taskSeries?.length?'':'<div class="empty-state"><h2>Your queue is clear</h2><p>Choose one small action to begin with.</p></div>')+'</section>':
+  '<div class="planner-board" tabindex="0" role="region" aria-label="Weekly task plan">'+Array.from({length:7},(_,i)=>{const day=shift(start,i),key=dateKey(day);return '<section class="plan-column" data-drop-day="'+key+'"><button class="column-heading" data-plan-day="'+key+'">'+fmt(day,{weekday:'short',day:'numeric'})+'</button>'+[...plannedTasks(key),...repeatingTasksOn(key)].map(task=>'<div class="week-task" '+(task.seriesId?'':'draggable="true" data-task-drag="'+esc(task.id)+'"')+'><strong>'+esc(task.title)+'</strong><small>'+esc(task.startTime||'Any time')+' · '+task.minutes+' min</small>'+btn('Edit','editTask',task.id,'plain')+'</div>').join('')+'<button class="plain" data-plan-new="'+key+'">+ Add</button></section>'}).join('')+'</div><section class="backlog-section"><h2>Unscheduled</h2>'+groveTaskRows(state.queue.filter(task=>!task.plannedDate),true)+'</section>';
  return groveHeader('Tasks','',btn('＋ Add task','addTask','','primary pd-btn pd-btn--secondary'))+'<div class="planner-toolbar">'+modes+(plannerMode==='week'?planNavigation():'<a href="#dashboard">Open daily plan '+groveIcon('arrow')+'</a>')+'</div>'+body;
 }
 function openPlannedTask(date,time=''){openEditor('task',{plannedDate:date,startTime:time,minutes:readLocal('prep-desk:focus-default',25)})}
@@ -78,3 +78,39 @@ document.addEventListener('drop',event=>{
  save();planningNotice='Task rescheduled. Use Edit to change or clear its date.';render();
 });
 
+function repeatFields(item){
+ const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ return '<label>Repeat<select name="repeat" aria-label="Repeat">'+['Off','Daily','Weekly'].map(mode=>'<option '+(mode===(item.repeat||'Off')?'selected':'')+'>'+mode+'</option>').join('')+'</select></label>'+
+ '<fieldset id="repeatDays" '+(item.repeat==='Weekly'?'':'hidden')+'><legend>Repeat on</legend>'+days.map((label,i)=>'<label class="check"><input type="checkbox" name="weekday" value="'+i+'" '+(item.weekdays?.includes(i)?'checked':'')+'>'+label+'</label>').join('')+'</fieldset>';
+}
+function scheduledOn(series,day){
+ return day>=series.plannedDate&&(series.repeat==='Daily'||series.weekdays.includes(new Date(day+'T12:00:00').getDay()));
+}
+function repeatingTasksOn(day){
+ const rows=[];
+ for(const series of state.taskSeries||[]){
+  const exceptions=(state.taskExceptions||[]).filter(row=>row.seriesId===series.id);
+  const originals=exceptions.filter(row=>row.movedTo===day&&scheduledOn(series,row.original)).map(row=>row.original);
+  if(scheduledOn(series,day)&&!exceptions.some(row=>row.original===day))originals.push(day);
+  for(const original of originals)rows.push({...series,id:series.id+'_'+original,seriesId:series.id,original,plannedDate:day});
+ }
+ return rows;
+}
+function occurrenceById(id){
+ const original=id.slice(-10),series=(state.taskSeries||[]).find(row=>row.id+'_'+original===id);
+ if(!series||!scheduledOn(series,original))return;
+ const exception=state.taskExceptions?.find(row=>row.id===id);
+ if(exception&&!exception.movedTo)return;
+ return {series,original,day:exception?.movedTo||original};
+}
+function recordOccurrence(id,change){
+ if(blocked||conflict||deleting)return false;
+ const occurrence=occurrenceById(id);if(!occurrence)return false;
+ const {series,original,day}=occurrence;
+ const exceptions=state.taskExceptions??=[];
+ const next={id,seriesId:series.id,original,...change};
+ const index=exceptions.findIndex(row=>row.id===id);
+ if(index<0)exceptions.push(next);else exceptions[index]=next;
+ if(change.status==='completed')state.logs.push({id:'done-'+id,title:series.title,type:series.type,topic:series.topic,date:day,minutes:0});
+ return save();
+}

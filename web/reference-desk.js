@@ -49,7 +49,7 @@ function deskPlus(label,attrs){
 }
 let deskQuickOpen=false;
 function renderDeskToday(now=new Date()){
- const focus=focusView(),tasks=ffRelevantTasks(now),day=dateKey(now);
+ const focus=focusView(),tasks=[...ffRelevantTasks(now),...repeatingTasksOn(dateKey(now))],day=dateKey(now);
  const done=state.logs.filter(l=>l.date===day&&l.id.startsWith('done-')).slice(-2);
  const label={idle:'Start focus',running:'Pause focus',paused:'Resume focus',elapsed:'Log session'}[focus.status];
  const action=focus.active?'data-act="'+(focus.status==='elapsed'?'timerLog':'timer')+'"':'data-ff-start';

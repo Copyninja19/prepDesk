@@ -53,6 +53,7 @@ function searchRecords(query){
   if((label+' '+description).toLowerCase().includes(q))rows.push({id:item.id,label,description,category,route:typeof route==='function'?route(item):route});
  }};
  add(state.queue,'Task','queue',n=>n.title,n=>n.topic);
+ add(state.taskSeries||[],'Repeating task','queue',n=>n.title,n=>n.topic);
  add(state.logs,'Activity','activity',n=>n.title,n=>n.topic+' '+(n.notes||''));
  add(practiceRecords(),'Practice note','library',n=>n.title,n=>n.topic+' '+n.notes);
  add(interviewRecords(),'Interview','interviews',n=>n.company,n=>n.round+' '+n.notes);
@@ -85,6 +86,11 @@ document.addEventListener('click',event=>{
  if(result){
   event.preventDefault();$('searchDialog').close();
   const id=result.dataset.searchId,kind=result.dataset.searchKind;
+  if(kind==='Repeating task'){
+   const series=state.taskSeries?.find(row=>row.id===id);
+   if(series)openEditor('task',series);
+   return;
+  }
   let target=result.hash,focus='h1';
   if(kind==='Practice note'||kind==='Activity'){
    librarySearch='';libraryTopic='';libraryDue=false;libraryRecall=false;libraryReading=true;

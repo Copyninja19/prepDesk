@@ -243,7 +243,7 @@ function openEditor(mode,item={},options={}){
  '<div class="form-columns"><label>Plan date (optional)<input name="plannedDate" type="date" value="'+esc(item.plannedDate||'')+'"></label><label>Start time (optional)<input name="startTime" type="time" value="'+esc(item.startTime||'')+'"></label></div>'+
  '<label for="taskPriority">Priority</label><select id="taskPriority" name="priority">'+[['normal','Normal'],['high','High'],['low','Low']].map(([value,label])=>'<option value="'+value+'" '+(value===(item.priority||'normal')?'selected':'')+'>'+label+'</option>').join('')+'</select>':
  '<label>Date<input name="date" type="date" required max="'+dateKey(new Date())+'" value="'+esc(item.date||dateKey(new Date()))+'"></label>'+
- (options.sessionId?'<p>Elapsed when opened Â· '+formatClock(options.elapsed)+'</p>':'')+
+ (options.sessionId?'<p>Elapsed when opened · '+formatClock(options.elapsed)+'</p>':'')+
  '<label>Minutes spent (optional)<input name="minutes" type="number" min="0" max="1440" value="'+esc(item.minutes??'')+'"></label><label>Notes (optional)<textarea name="notes" maxlength="1000">'+esc(item.notes)+'</textarea></label>'+
  (options.complete?'<p>Saving this activity completes the task and removes it from your queue.</p>':
   boundTask?'<label class="check"><input type="checkbox" id="finishTask" data-task="'+esc(boundTask.id)+'"> Also complete this task</label>':''));
@@ -264,13 +264,17 @@ function openEditor(mode,item={},options={}){
   }
   if(options.occurrence){
    const {original,day}=options.occurrence,occurrenceId=item.id+'_'+original;
-   $('fields').insertAdjacentHTML('afterbegin','<fieldset><legend>Occurrence on '+esc(day)+'</legend><label>Move to date<input type="date" id="occurrenceDate" value="'+esc(day)+'"></label><button type="button" class="plain" id="moveOccurrence">Move this occurrence</button> <button type="button" class="plain" id="skipOccurrence">Skip this occurrence</button></fieldset><p>Save applies the task details below to the series.</p>');
+   $('fields').insertAdjacentHTML('afterbegin','<fieldset><legend>Occurrence on '+esc(day)+'</legend><label>Move to date<input type="date" id="occurrenceDate" value="'+esc(day)+'"></label><button type="button" class="plain" id="moveOccurrence">Move this occurrence</button> <button type="button" class="plain" id="skipOccurrence">Skip this occurrence</button> '+(day<=dateKey(new Date())?'<button type="button" class="plain" id="completeOccurrence">Complete this occurrence</button>':'')+'</fieldset><p>Save applies the task details below to the series.</p>');
    const applyOccurrence=async change=>{
     if(currentTimerKey()!==editorScope||occurrenceById(occurrenceId)?.day!==day||blocked||conflict||deleting){$('editorNotice').textContent='This occurrence changed. Reopen it before editing.';return}
     if(!recordOccurrence(occurrenceId,change)||!await workspaceSettled()){$('editorNotice').textContent='Check workspace recovery before retrying.';return}
     $('dialog').close();render();
    };
-   $('moveOccurrence').onclick=()=>{const date=$('occurrenceDate');if(!date.value){date.focus();return}void applyOccurrence({movedTo:date.value})};
+   $('moveOccurrence').onclick=()=>{const date=$('occurrenceDate');if(!date.value){date.focus();return}
+    const collision=repeatingTasksOn(date.value).some(other=>other.seriesId===item.id&&other.id!==occurrenceId);
+    if(collision&&!confirm('Another occurrence of this series is scheduled for '+date.value+'. Keep both occurrences?'))return;
+    void applyOccurrence({movedTo:date.value})};
+   if($('completeOccurrence'))$('completeOccurrence').onclick=()=>void applyOccurrence({status:'completed'});
    $('skipOccurrence').onclick=()=>void applyOccurrence({status:'skipped'});
   }
  }

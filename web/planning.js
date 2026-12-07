@@ -52,7 +52,7 @@ function renderPlanner(){
  const start=planWeek();
  const modes='<div class="seg" role="group" aria-label="Planner view">'+['list','week'].map(mode=>'<button class="plain" data-plan-mode="'+mode+'" aria-pressed="'+(plannerMode===mode)+'">'+(mode==='list'?'All tasks':'Week')+'</button>').join('')+'</div>';
  const body=plannerMode==='list'?'<section class="planner-list">'+((state.taskSeries||[]).map(s=>'<div class="task-row"><strong>'+esc(s.title)+'</strong>'+btn('Edit series','editTask',s.id)+'</div>').join(''))+(state.queue.length?groveTaskRows(state.queue,true):state.taskSeries?.length?'':'<div class="empty-state"><h2>Your queue is clear</h2><p>Choose one small action to begin with.</p></div>')+'</section>':
-  '<div class="planner-board" tabindex="0" role="region" aria-label="Weekly task plan">'+Array.from({length:7},(_,i)=>{const day=shift(start,i),key=dateKey(day);return '<section class="plan-column" data-drop-day="'+key+'"><button class="column-heading" data-plan-day="'+key+'">'+fmt(day,{weekday:'short',day:'numeric'})+'</button>'+[...plannedTasks(key),...repeatingTasksOn(key)].map(task=>'<div class="week-task" '+(task.seriesId?'':'draggable="true" data-task-drag="'+esc(task.id)+'"')+'><strong>'+esc(task.title)+'</strong><small>'+esc(task.startTime||'Any time')+' · '+task.minutes+' min</small>'+btn('Edit','editTask',task.id,'plain')+'</div>').join('')+'<button class="plain" data-plan-new="'+key+'">+ Add</button></section>'}).join('')+'</div><section class="backlog-section"><h2>Unscheduled</h2>'+groveTaskRows(state.queue.filter(task=>!task.plannedDate),true)+'</section>';
+  '<div class="planner-board" tabindex="0" role="region" aria-label="Weekly task plan">'+Array.from({length:7},(_,i)=>{const day=shift(start,i),key=dateKey(day);return '<section class="plan-column" data-drop-day="'+key+'"><button class="column-heading" data-plan-day="'+key+'">'+fmt(day,{weekday:'short',day:'numeric'})+'</button>'+[...plannedTasks(key),...repeatingTasksOn(key)].map(task=>'<div class="week-task" '+(task.seriesId?'':'draggable="true" data-task-drag="'+esc(task.id)+'"')+'><strong>'+esc(task.title)+'</strong>'+movedOccurrenceLabel(task)+'<small>'+esc(task.startTime||'Any time')+' · '+task.minutes+' min</small>'+btn('Edit','editTask',task.id,'plain')+'</div>').join('')+'<button class="plain" data-plan-new="'+key+'">+ Add</button></section>'}).join('')+'</div><section class="backlog-section"><h2>Unscheduled</h2>'+groveTaskRows(state.queue.filter(task=>!task.plannedDate),true)+'</section>';
  return groveHeader('Tasks','',btn('＋ Add task','addTask','','primary pd-btn pd-btn--secondary'))+'<div class="planner-toolbar">'+modes+(plannerMode==='week'?planNavigation():'<a href="#dashboard">Open daily plan '+groveIcon('arrow')+'</a>')+'</div>'+body;
 }
 function openPlannedTask(date,time=''){openEditor('task',{plannedDate:date,startTime:time,minutes:readLocal('prep-desk:focus-default',25)})}
@@ -95,6 +95,10 @@ function repeatingTasksOn(day){
   for(const original of originals)rows.push({...series,id:series.id+'_'+original,seriesId:series.id,original,plannedDate:day});
  }
  return rows;
+}
+function movedOccurrenceLabel(task){
+ if(!task.original||task.original===task.plannedDate)return '';
+ return '<small>Moved from '+esc(fmt(new Date(task.original+'T12:00:00'),{weekday:'short',month:'short',day:'numeric'}))+'</small>';
 }
 function occurrenceById(id){
  const original=id.slice(-10),series=(state.taskSeries||[]).find(row=>row.id+'_'+original===id);

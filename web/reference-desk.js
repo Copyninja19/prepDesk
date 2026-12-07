@@ -56,7 +56,7 @@ function renderDeskToday(now=new Date()){
  const clock=`<span>${esc(focus.task?.title||focus.goal?.title||'Focus session')}</span><strong role="timer" id="deskClock">${todayClock(focus)}</strong><small>${focus.status==='paused'?'Paused':focus.status==='elapsed'?'Finished':focus.mode==='stopwatch'?'stopwatch':'minutes'}</small>`;
  return `<div class="desk-home"><section class="desk-plan"><p class="desk-date">${fmt(now,{weekday:'long',day:'numeric',month:'long'})}</p><h1>Today</h1>
  <div class="desk-plan-heading"><h2>Today’s plan</h2><a class="text-link" href="#queue" data-plan-mode="week" data-plan-action="today">Open week plan</a></div>
- <div class="desk-task-list">${tasks.map(t=>`<div class="desk-task"><button class="desk-check" data-ff-complete="${esc(t.id)}" aria-label="Complete ${esc(t.title)}"><i></i></button><button class="desk-task-name" data-act="editTask" data-id="${esc(t.id)}">${esc(t.title)}</button></div>`).join('')}
+ <div class="desk-task-list">${tasks.map(t=>`<div class="desk-task"><button class="desk-check" data-ff-complete="${esc(t.id)}" aria-label="Complete ${esc(t.title)}"><i></i></button><button class="desk-task-name" data-act="editTask" data-id="${esc(t.id)}">${esc(t.title)}${t.original&&t.original!==t.plannedDate?' · '+movedOccurrenceLabel(t):''}</button></div>`).join('')}
  ${done.map(t=>`<div class="desk-task done"><span class="desk-check" aria-label="Completed"><i>${groveIcon('check')}</i></span><span>${esc(t.title)}</span></div>`).join('')}
  ${tasks.length||done.length?'':'<p class="desk-empty">Your plan is clear.</p>'}</div>
  ${deskPlus('Create task','data-desk-create aria-expanded="'+deskQuickOpen+'"')}

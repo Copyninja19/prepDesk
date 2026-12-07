@@ -24,7 +24,14 @@ for(const guest of [true,false])test(guest?'guest repeat':'signed-in repeat',asy
   await button('Week').click();
   const dates=()=>page.locator('.plan-column:has(.week-task)').evaluateAll(rows=>rows.map(r=>r.dataset.dropDay));
   assert.deepEqual(await dates(),['2026-12-07','2026-12-09','2026-12-11']);
+  await page.waitForFunction(()=>!draft&&!busy);await page.evaluate(()=>location.hash='#focus');
+  await page.locator('.session-options > summary').click();if(await page.locator('.growth-focus-purpose:not([open])').count())await page.locator('.growth-focus-purpose summary').click();
+  await page.locator('#focusRepeatHint').waitFor();
+  assert.ok(!(await page.locator('#focusTask').innerText()).includes('Solve 3 DSA questions'));
   await page.evaluate(()=>location.hash='#dashboard');
+  await button('Solve 3 DSA questions').click();
+  await page.getByText('Focus sessions cannot be linked to recurring occurrences.',{exact:false}).waitFor();
+  await page.locator('#cancel').click();
   await button('Complete Solve 3 DSA questions').click();await page.locator('.desk-task.done').waitFor();
   await page.getByRole('link',{name:'Open week plan'}).click();
   assert.deepEqual(await dates(),['2026-12-09','2026-12-11']);
@@ -32,6 +39,7 @@ for(const guest of [true,false])test(guest?'guest repeat':'signed-in repeat',asy
   await page.reload();await button('Week').click();
   assert.deepEqual(await dates(),['2026-12-09','2026-12-11']);
   const editDay=day=>page.locator('.plan-column[data-drop-day="'+day+'"] .week-task button').click();
+  assert.equal(await page.evaluate(()=>state.logs.filter(l=>l.title==='Solve 3 DSA questions').length),1);
   await editDay('2026-12-09');
   await page.getByLabel('Move to date').fill('2026-12-10');
   const moveBox=await button('Move this occurrence').boundingBox();

@@ -255,10 +255,13 @@ function openEditor(mode,item={},options={}){
  $('fields').innerHTML=task?taskFields:activityFields;
  if(task){
   const details=$('fields').querySelector('details');
-  details.insertAdjacentHTML('beforeend',repeatFields(item));
+  details.insertAdjacentHTML('beforeend',repeatFields(item)+'<small>Before enabling Repeat, save the task without a primary goal and finish any Focus session linked to it.</small>');
   const repeat=details.querySelector('[name=repeat]');
   repeat.onchange=()=>{$('repeatDays').hidden=repeat.value!=='Weekly'};
-  if(item.repeat)$('formTitle').textContent='Edit repeating series';
+  if(item.repeat){
+   $('formTitle').textContent='Edit repeating series';
+   $('fields').insertAdjacentHTML('afterbegin','<p>Focus sessions cannot be linked to recurring occurrences. Use the checkmark in Today to complete one occurrence.</p>');
+  }
   if(options.occurrence){
    const {original,day}=options.occurrence,occurrenceId=item.id+'_'+original;
    $('fields').insertAdjacentHTML('afterbegin','<fieldset><legend>Occurrence on '+esc(day)+'</legend><label>Move to date<input type="date" id="occurrenceDate" value="'+esc(day)+'"></label><button type="button" class="plain" id="moveOccurrence">Move this occurrence</button> <button type="button" class="plain" id="skipOccurrence">Skip this occurrence</button></fieldset><p>Save applies the task details below to the series.</p>');
@@ -295,7 +298,8 @@ function openEditor(mode,item={},options={}){
     if(!weekdays.length){$('editorNotice').textContent='Choose at least one weekday.';return}
     entry.weekdays=weekdays;
    }
-   if(entry.repeat&&(taskGoal||(editing&&focusView().task?.id===item.id))){$('editorNotice').textContent='Finish the active focus session and clear the primary goal before repeating.';return}
+   if(entry.repeat&&(initialTaskGoal||taskGoal)){$('editorNotice').textContent='Save this task without a primary goal before enabling Repeat.';return}
+   if(entry.repeat&&editing&&focusView().task?.id===item.id){$('editorNotice').textContent='Finish the Focus session linked to this task before enabling Repeat.';return}
    if(entry.startTime&&!entry.plannedDate){$('editorNotice').textContent='Choose a plan date for this start time.';return}
    for(const field of ['plannedDate','startTime','deadline'])if(!entry[field])delete entry[field];
    if(entry.priority==='normal')delete entry.priority;

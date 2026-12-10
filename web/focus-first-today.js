@@ -134,9 +134,60 @@ document.addEventListener('submit',async event=>{
 });
 document.addEventListener('click',async event=>{
  if(event.target.closest('[data-ff-new-draft]')){if(deleting||blocked||conflict)return;ffQuickId=uid();ffQuickStaged=null;ffQuickRebind=false;ffTodayNotice='New task draft. Review the title and choose Add.';render();$('ffQuickTitle')?.focus();return}
+ if(event.target.closest('[data-undo-today]')){await withFocusLock(undoTodayCompletion);return}
  const complete=event.target.closest('[data-ff-complete]');
- if(complete){if(complete.disabled)return;complete.disabled=true;try{const id=complete.dataset.ffComplete;if(occurrenceById(id)){recordOccurrence(id,{status:'completed'});render()}else await focusFirstCompleteTask(id)}finally{if(complete.isConnected)complete.disabled=false}return}
+ if(complete){if(complete.disabled)return;complete.disabled=true;try{await completeTodayTask(complete.dataset.ffComplete)}finally{if(complete.isConnected)complete.disabled=false}return}
  if(event.target.closest('[data-ff-target]')){focusFirstEditTarget();return}
  if(event.target.closest('[data-ff-start]')){await timerAction('timer',null,focusMode);render()}
 });
 
+let todayUndo=null;
+function todayFeedback(){
+ if(todayUndo?.owner===currentTimerKey()&&ffTodayNotice==='Task completed'){
+  return 'Task completed · <button type="button" class="desk-subtle" data-undo-today>Undo</button>';
+ }
+ return esc(ffTodayNotice);
+}
+async function completeTodayTask(id){
+ const owner=currentTimerKey(),occurrence=occurrenceById(id);
+ let undo;
+ if(occurrence){
+  const previous=state.taskExceptions?.find(row=>row.id===id);
+  if(!recordOccurrence(id,{status:'completed'}))return;
+  undo={id,previous,seriesId:occurrence.series.id,original:occurrence.original,logId:'done-'+id};
+  if(!await workspaceSettled())return;
+ }else{
+  const completed=await focusFirstCompleteTask(id,(task,logId)=>{
+   undo={id,task:structuredClone(task),index:state.queue.indexOf(task),logId,hadLog:state.logs.some(log=>log.id===logId),
+    refs:growth.goals.flatMap(goal=>goal.taskRefs.filter(ref=>ref.id===id).map(ref=>({goalId:goal.id,before:structuredClone(ref)})))};
+  });
+  if(!completed)return;
+ }
+ const log=state.logs.find(row=>row.id===undo.logId);
+ if(!log||owner!==currentTimerKey()||blocked||conflict||deleting)return;
+ todayUndo={...undo,owner,log:structuredClone(log)};
+ ffTodayNotice='Task completed';render();
+}
+async function undoTodayCompletion(){
+ const undo=todayUndo;
+ if(!undo||undo.owner!==currentTimerKey()||blocked||conflict||deleting)return;
+ todayUndo=null;
+ const stale=()=>{ffTodayNotice='This task changed. Undo is no longer available.';render()};
+ if(!same(state.logs.find(row=>row.id===undo.logId),undo.log))return stale();
+ if(undo.task){
+  if(state.queue.some(row=>row.id===undo.id))return stale();
+  const refs=undo.refs.map(({goalId})=>growth.goals.find(g=>g.id===goalId)?.taskRefs.find(r=>r.id===undo.id));
+  if(refs.some((ref,i)=>!same(ref,{...undo.refs[i].before,status:'completed',title:undo.task.title})))return stale();
+  refs.forEach((ref,i)=>Object.assign(ref,undo.refs[i].before));
+  state.queue.splice(undo.index,0,undo.task);
+ }else{
+  const index=state.taskExceptions?.findIndex(row=>row.id===undo.id)??-1;
+  const series=state.taskSeries?.find(s=>s.id===undo.seriesId);
+  if(!series||!scheduledOn(series,undo.original)||index<0||state.taskExceptions[index].status!=='completed')return stale();
+  if(undo.previous)state.taskExceptions[index]=undo.previous;
+  else state.taskExceptions.splice(index,1);
+ }
+ if(!undo.hadLog)state.logs=state.logs.filter(row=>row.id!==undo.logId);
+ const saved=save()&&await workspaceSettled();
+ ffTodayNotice=saved?'Completion undone.':'Check workspace recovery before continuing.';render();
+}

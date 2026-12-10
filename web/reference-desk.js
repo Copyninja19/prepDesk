@@ -61,7 +61,7 @@ function renderDeskToday(now=new Date()){
  ${tasks.length||done.length?'':'<p class="desk-empty">Your plan is clear.</p>'}</div>
  ${deskPlus('Create task','data-desk-create aria-expanded="'+deskQuickOpen+'"')}
  ${deskQuickOpen?`<form id="ffQuickForm" class="desk-inline-form"><label class="sr-only" for="ffQuickTitle">Task title</label><input id="ffQuickTitle" maxlength="140" required placeholder="Task title" value="${esc(ffQuickTitle)}"><button>Add</button></form>`:''}
- <p id="ffTodayNotice" role="status">${esc(ffTodayNotice)}</p>${ffQuickRebind?'<button data-ff-new-draft>Start a new task with this title</button>':''}
+ <p id="ffTodayNotice" role="status">${todayFeedback()}</p>${ffQuickRebind?'<button data-ff-new-draft>Start a new task with this title</button>':''}
  </section><section class="desk-focus" aria-label="Focus session">${deskDial(label,clock,action,'<button id="deskDaily" data-ff-target title="Edit daily Focus goal"></button>',focus.remaining/60)}
  ${focus.active&&focus.status!=='elapsed'?'<button class="desk-subtle" data-act="timerLog">Log session</button>':''}</section></div>`;
 }

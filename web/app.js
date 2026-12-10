@@ -477,7 +477,7 @@ document.addEventListener('keydown',event=>{
 });
 document.addEventListener('fullscreenchange',()=>{const control=document.querySelector('[data-act=focusFullscreen]');if(control)control.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
 
-async function focusFirstCompleteTask(taskId){
+async function focusFirstCompleteTask(taskId,beforeComplete){
  if(blocked||conflict||deleting){setWorkspaceStatus('Your workspace changed. Reconnect before completing this task.');return false}
  if(focusView().task?.id===taskId){openFocusLog(true);return false}
  return withFocusLock(async()=>{
@@ -487,6 +487,7 @@ async function focusFirstCompleteTask(taskId){
   const expectedTask=JSON.stringify(task),completionScope=currentTimerKey(),id=await completionId(taskId);
   if(currentTimerKey()!==completionScope||blocked||conflict||deleting||JSON.stringify(state.queue.find(row=>row.id===taskId))!==expectedTask){setWorkspaceStatus('This task or workspace changed. Review it before completing.');return false}
   if(focusView().task?.id===taskId){openFocusLog(true);return false}
+  beforeComplete?.(task,id);
   if(!state.logs.some(row=>row.id===id))state.logs.push({id,type:task.type,topic:task.topic,title:task.title,date:dateKey(new Date()),minutes:0});
   state.queue=state.queue.filter(row=>row.id!==taskId);
   for(const goal of growth.goals)for(const ref of goal.taskRefs)if(ref.id===taskId){ref.status='completed';ref.title=task.title}

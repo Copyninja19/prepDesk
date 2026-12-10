@@ -245,6 +245,11 @@ async function requestWorkspace(method='GET',body){
   blocked=true;
   throw Error('Sign-in changed. Reload to reconnect. Saved drafts stay with the original account.');
  }
+ if(response.status===426&&method==='PUT'){
+  // Another tab may have enabled newer workspace fields after this draft began.
+  const latest=await requestWorkspace();
+  if(latest.data.revision!==body.revision||latest.data.generation!==body.generation)return {data:latest.data,collision:true};
+ }
  if(response.status===426)throw Error('This workspace needs a newer Prep Desk client. Reload to reconnect. Your local draft is preserved.');
  if(response.status===400)throw Error('Workspace data was rejected. Export your edits before making further changes.');
  if(!response.ok&&response.status!==409)throw Error('Changes pending sync. Reconnect or retry from Profile.');

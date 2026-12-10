@@ -189,5 +189,5 @@ async function undoTodayCompletion(){
  }
  if(!undo.hadLog)state.logs=state.logs.filter(row=>row.id!==undo.logId);
  const saved=save()&&await workspaceSettled();
- ffTodayNotice=saved?'Completion undone.':'Check workspace recovery before continuing.';render();
+ ffTodayNotice=saved&&!conflict?'Completion undone.':'Check workspace recovery before continuing.';render();
 }

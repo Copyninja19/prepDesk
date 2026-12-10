@@ -24,8 +24,8 @@ test('idle recent Focus sessions',async t=>{
     for(let i=1;i<=3;i++)state.logs.push({id:'tracked'+i,date:'2025-01-0'+i,title:i===3?'LongTitle'.repeat(16):'Older '+i,minutes:i,topic:'Test',type:'DSA',focus:{version:1,timeZone:'Asia/Kolkata',segments:[]}});
     save();render();
    });
-   await button('Start focus').tap();assert.equal(await disclosure.count(),0);
-   await button('Pause').tap();assert.equal(await disclosure.count(),0);
+   await button('Start focus').tap();await button('Pause').waitFor();assert.equal(await disclosure.count(),0);
+   await button('Pause').tap();await button('Resume').waitFor();assert.equal(await disclosure.count(),0);
    await button('Finish session').tap();
    await page.locator('#fields [name=title]').fill('Just saved');await page.locator('#fields [name=topic]').fill('Test');
    await page.locator('#fields [name=minutes]').fill('7');await page.locator('#form .actions button:last-child').tap();
